@@ -7,6 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -s -i -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36' 'https://neptun.az/index.php?route=product/search&limit=100&search=s%C3%BCd' | head -c 600; echo
-          curl -sL -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36' 'https://neptun.az/index.php?route=product/search&limit=100&search=s%C3%BCd' -o n.html; wc -c n.html; grep -c 'product-layout' n.html || true
-          python3 -c "t=open('n.html',encoding='utf-8',errors='replace').read();i=t.find('product-layout');print(repr(t[i:i+2500]) if i>=0 else repr(t[:1500]))"
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+          H=(-A "$UA" -H 'Accept: text/html,application/xhtml+xml,*/*;q=0.8' -H 'Accept-Language: az,en;q=0.8' -c j.txt -b j.txt)
+          curl -s "${H[@]}" https://neptun.az/ -o h.html; wc -c h.html; grep -o 'route=product/search[^"]\{0,80\}' h.html | head -3; grep -o 'name="search"[^>]\{0,80\}' h.html | head -2
+          for u in 'https://neptun.az/index.php?route=product/search&search=sud' 'https://neptun.az/index.php?route=product/search&limit=100&search=s%C3%BCd' 'https://neptun.az/index.php?route=product/search&search=s%C3%BCd&limit=100&page=1'; do
+            curl -s "${H[@]}" -e https://neptun.az/ "$u" -o n.html; echo "$u $(wc -c <n.html) $(grep -c product-layout n.html)"; done
+          python3 -c "t=open('n.html',encoding='utf-8',errors='replace').read();i=t.find('product-layout');print(repr(t[i:i+2000]) if i>=0 else 'none')"
