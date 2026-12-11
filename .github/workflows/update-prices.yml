@@ -1,0 +1,36 @@
+name: Gündəlik qiymət yeniləməsi
+on:
+  schedule:
+    - cron: "0 4 * * *"   # hər gün 08:00 Bakı vaxtı (UTC+4)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scraper/**", ".github/workflows/update-prices.yml"]
+permissions:
+  contents: write
+concurrency: { group: prices, cancel-in-progress: false }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Saytların əlçatanlığı
+        continue-on-error: true
+        run: |
+          for u in https://b7x9kq.arazmarket.az/api/products/category?per_page=1 https://bazarstore.az/ https://neptun.az/ https://oba.az/products/ https://consumer-api.wolt.com/; do
+            echo "$u -> $(curl -s -o /dev/null -m 20 -w '%{http_code}' -A 'Mozilla/5.0' "$u")"
+          done
+      - name: Qiymətləri yığ
+        run: python3 scraper/update_prices.py
+      - name: index.html-i yenilə
+        run: python3 build.py
+      - name: Commit et
+        run: |
+          git config user.name "ramos-maresto-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add prices.json index.html
+          git diff --cached --quiet || git commit -m "Qiymətlər yeniləndi $(date -u +%F)"
+          git pull --rebase -q && git push
