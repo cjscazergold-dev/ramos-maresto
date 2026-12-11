@@ -123,7 +123,7 @@ RULES = {
  "mal": ("dana əti", [K("dana|mal eti|mal"), KG], r"qiyme|fars|kolbasa|sosis|ciyer|dil|sardelka|konserv"),
  "qoyun": ("quzu əti", [K("quzu|qoyun"), KG], r"servelat|qiyme|fars|kolbasa|yem"),
  "qiyme": ("qiymə", [K("qiyme|qiymesi|fars|farsi")], r"toyuq|hindus|edviyyat|pelmeni"),
- "kolbasa": ("kolbasa", [K("kolbasa|kolbasasi")], r"baliq"),
+ "kolbasa": ("kolbasa", [K("kolbasa|kolbasasi")], r"baliq|eded|sendvic"),
  "baliq": ("balıq", [r"forel|kutum|sudak|qizilbaliq|skumbriya|capaq|xesem|losos|dorado|levrek|baliq|baligi", KG], r"yem|kraker|cubu|koreya|kolbasa|konserv|burger"),
  "kartof": ("kartof", [ST("kartof")], r"^$"),
  "sogan": ("soğan", [ST("sogan")], r"yasil|deste"),
@@ -144,7 +144,7 @@ RULES = {
  "tualet": ("tualet kağızı", [K("tualet kagizi")], r"^$"),
  "salfet": ("salfet", [K("salfet|salfeti|salfetka")], r"yas|nem|test"),
  "pamperss": ("uşaq bezi", [r"usaq bezi|pampers|huggies|molfix"], r"salfet"),
- "sokolad": ("şokolad", [K("sokolad|sokoladi"), r"([4-9]\d|\d{3}) ?(qr|q|gr|g)\b"], r"rulet|pudinq|krouassan|vanil|puding|pendir|isti|pasta|taxil|fitness|maccoffee|macchocolate|cornet|vafli|kruassan"),
+ "sokolad": ("şokolad", [K("sokolad|sokoladi"), r"([4-9]\d|\d{3}) ?(qr|q|gr|g)\b"], r"sirok|eskimo|dondurma|plombir|kdv|rulet|pudinq|krouassan|vanil|puding|pendir|isti|pasta|taxil|fitness|maccoffee|macchocolate|cornet|vafli|kruassan"),
  "pecenye": ("peçenye", [K("pecenye|pecenyesi|pecenya")], r"^$"),
  "bal": ("bal", [K("bal|bali"), G50], r"baton|bar|twin|albali|honey|dar|pretzel|xardal"),
 }
