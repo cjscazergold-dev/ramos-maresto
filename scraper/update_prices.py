@@ -84,6 +84,8 @@ def f_wolt(slug):
                 for i in j.get("items", []) if i.get("price") and not i.get("disabled_info")]
     return f
 
+# Rəsmi sayt GitHub serverlərindən açılmasa (Neptun xarici IP-lərə boş cavab verir), Wolt-a keçilir və "Wolt qiyməti" yazılır
+FALLBACK = {"neptun": "neptun-supermarket-28"}
 FETCH = {"araz": f_araz, "bazarstore": f_bazarstore, "neptun": f_neptun, "oba": f_oba,
          "bravo": f_wolt(WOLT_SLUG["bravo"]), "tamstore": f_wolt(WOLT_SLUG["tamstore"])}
 
@@ -95,16 +97,16 @@ G = re.compile(r"(suxar|xrus|kreker|cips|pisik|yemi(\s|$)|edviyyat|konfet|vermis
 KG, L1, L15, G50 = r"(kq|kg)", r"1 ?(l|lt|litr)\b", r"1[.,]5 ?(l|lt)\b", r"([5-9]\d|\d{3}) ?(qr|q|gr|g)\b"
 # id: (axtarış sözü, [mütləq uyğun gələn regexlər], istisna regex)
 RULES = {
- "sud": ("süd", [K("sud"), L1], r"kakao|sokolad|banan|ciyelek|kokos|badam|soya|qatil|quru|usaq|protein|kofe|laktoz|yulaf|ayran|tozu"),
+ "sud": ("süd", [K("sud"), L1], r"alpro|kakos|duyu|kakao|sokolad|banan|ciyelek|kokos|badam|soya|qatil|quru|usaq|protein|kofe|laktoz|yulaf|ayran|tozu"),
  "qatiq": ("qatıq", [K("qatiq|qatigi")], r"icmeli|meyveli"),
- "pendir": ("ağ pendir", [K("pendir|pendiri|brinza|motal")], r"yantar|qaymaq|eridilmis|tost|kesmik|holland|mozzarella|cheddar|parmezan|labne|sosis|joyzz|cheetos|chipsim|ball|poof|kreki"),
+ "pendir": ("ağ pendir", [K("pendir|pendiri|brinza|motal"), r"\b[1-9]\d{2} ?(qr|q|gr|g)\b|k(q|g)"], r"doritos|shots|flamin|yantar|qaymaq|eridilmis|tost|kesmik|holland|mozzarella|cheddar|parmezan|labne|sosis|joyzz|cheetos|chipsim|ball|poof|kreki"),
  "kere": ("kərə yağı", [K("kere yagi|kere yag")], r"spred"),
  "xama": ("xama", [K("xama")], r"^$"),
  "yumurta": ("yumurta", [K("yumurta|yumurtasi"), r"10"], r"bildircin|sokolad|1 ?ed|limit"),
  "corek": ("çörək", [K("corek|coreyi|baton")], r"burger|tost|lavas|qirinti|kruassan|doner|kepekli"),
  "lavash": ("lavaş", [K("lavas|lavasi|lavash")], r"tortilya"),
  "duyu": ("düyü", [K("duyu"), r"1 ?k"], r"usaq|yapon|sudsuz|nestle"),
- "qarabasaq": ("qarabaşaq", [K("qarabasaq")], r"corek|xlebci"),
+ "qarabasaq": ("qarabaşaq", [K("qarabasaq")], r"corek|xleb"),
  "makaron": ("makaron", [K("makaron|spagetti")], r"^$"),
  "un": ("un", [K("un"), r"(^|\D)[12] ?k(q|g)"], r"qarisiq|xemir"),
  "seker": ("şəkər tozu", [K("seker|seker tozu|saxar"), r"1 ?k"], r"pudra|qamis|kub|diet|sladk"),
@@ -112,7 +114,7 @@ RULES = {
  "yag": ("günəbaxan yağı", [K("gunebaxan yagi"), L1], r"^$"),
  "zeytunyagi": ("zeytun yağı", [K("zeytun yagi")], r"tumsuz|yagli|ton|yaginda|kosmet|gunebaxan"),
  "cay": ("qara çay", [K("cay|cayi"), r"qara|seylon|earl|hind", r"\d{2,3} ?(ed|eded|zerf|paket|qr|q|gr|g)\b"], r"soyuq|ice|yasil"),
- "qehve": ("qəhvə", [K("qehve|qehvesi|kofe"), G50], r"3/1|3v1|3-u|3in1|3u|1-de|ice|latte|kapucino|cappuccino|makiato|sokolad|plombir|soyuq"),
+ "qehve": ("qəhvə", [K("qehve|qehvesi|kofe"), G50], r"vafli|plom|3/1|3v1|3-u|3in1|3u|1-de|ice|latte|kapucino|cappuccino|makiato|sokolad|plombir|soyuq"),
  "su": ("su", [K("su"), L15], r"limon|qazli"),
  "sok": ("meyvə şirəsi", [K("siresi|sire|sok"), L1], r"^$"),
  "kola": ("coca-cola", [K("coca[- ]?cola|kola"), L15], r"zero"),
@@ -134,7 +136,7 @@ RULES = {
  "alma": ("alma", [ST("alma")], r"^$"),
  "banan": ("banan", [ST("banan")], r"^$"),
  "portagal": ("portağal", [ST("portagal")], r"^$"),
- "limon": ("limon", [ST("limon")], r"toz|duz"),
+ "limon": ("limon", [ST("limon")], r"toz|duz|lime|eded"),
  "nar": ("nar", [ST("nar")], r"serab|denelenmis|armudu|sire"),
  "sabun": ("maye sabun", [K("maye sabun|maye sabunu")], r"^$"),
  "toz": ("paltar yuyucu toz", [r"persil|ariel|tide|bimax|losk|yuyucu toz|paltar yuyucu"], r"usaq|gel|kapsul|maye"),
@@ -142,7 +144,7 @@ RULES = {
  "tualet": ("tualet kağızı", [K("tualet kagizi")], r"^$"),
  "salfet": ("salfet", [K("salfet|salfeti|salfetka")], r"yas|nem|test"),
  "pamperss": ("uşaq bezi", [r"usaq bezi|pampers|huggies|molfix"], r"salfet"),
- "sokolad": ("şokolad", [K("sokolad|sokoladi"), r"([4-9]\d|\d{3}) ?(qr|q|gr|g)\b"], r"puding|pendir|isti|pasta|taxil|fitness|maccoffee|macchocolate|cornet|vafli|kruassan"),
+ "sokolad": ("şokolad", [K("sokolad|sokoladi"), r"([4-9]\d|\d{3}) ?(qr|q|gr|g)\b"], r"rulet|pudinq|krouassan|vanil|puding|pendir|isti|pasta|taxil|fitness|maccoffee|macchocolate|cornet|vafli|kruassan"),
  "pecenye": ("peçenye", [K("pecenye|pecenyesi|pecenya")], r"^$"),
  "bal": ("bal", [K("bal|bali"), G50], r"baton|bar|twin|albali|honey|dar|pretzel|xardal"),
 }
@@ -160,7 +162,7 @@ def main(dry=False):
     byid = {p["id"]: p for p in data["products"]}
     promos, hits = list(data.get("promos", [])), 0
     stats = {}
-    for sid, fetch in FETCH.items():
+    def collect(sid, fetch):
         found, ok_calls = {}, 0
         for pid, rule in RULES.items():
             if pid not in byid:
@@ -174,9 +176,19 @@ def main(dry=False):
             if best:
                 found[pid] = best
             time.sleep(0.4)
-        stats[sid] = (ok_calls, len(found))
         print(f"{sid}: {ok_calls} sorğu uğurlu, {len(found)} məhsul tapıldı")
-        if ok_calls < len(RULES) // 2:
+        return found, ok_calls
+    src_used = {}
+    for sid, fetch in FETCH.items():
+        found, ok_calls = collect(sid, fetch)
+        src_used[sid] = SRC[sid]
+        if (ok_calls < len(RULES) // 2 or not found) and sid in FALLBACK:
+            print(f"! {sid}: rəsmi sayt alınmadı, Wolt-a keçilir", file=sys.stderr)
+            found, ok_calls = collect(sid, f_wolt(FALLBACK[sid]))
+            src_used[sid] = "Wolt qiyməti (rəsmi sayt bu gün açılmadı)"
+        stats[sid] = (ok_calls, len(found))
+        if ok_calls < len(RULES) // 2 or not found:
+            src_used.pop(sid)
             print(f"! {sid}: mənbə cavab vermədi, köhnə qiymətlər saxlanılır", file=sys.stderr); continue
         for pr in byid.values():  # bu market cavab verdi: tapılmayanları sil
             if pr["id"] not in found:
@@ -193,7 +205,7 @@ def main(dry=False):
     if not hits:
         print("Heç bir qiymət alınmadı; fayl dəyişdirilmədi."); return 1
     for s in data["stores"]:
-        s["src"] = SRC.get(s["id"], s.get("src", ""))
+        if s["id"] in src_used: s["src"] = src_used[s["id"]]
     now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=4)
     data.update(updated=now.strftime("%Y-%m-%d"), time=now.strftime("%H:%M"),
                 source="marketlərin rəsmi saytları (Tamstore: Wolt)",
