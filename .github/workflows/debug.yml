@@ -7,9 +7,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -s -A 'Mozilla/5.0' 'https://neptun.az/index.php?route=product/search&limit=100&search=s%C3%BCd' -o n.html
-          wc -c n.html; grep -c 'product-layout' n.html; grep -o 'product-layout.\{0,60\}' n.html | head -3
-          python3 - <<'P'
-          t=open('n.html',encoding='utf-8',errors='replace').read()
-          i=t.find('product-layout'); print(repr(t[i:i+2500]))
-          P
+          curl -s -i -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36' 'https://neptun.az/index.php?route=product/search&limit=100&search=s%C3%BCd' | head -c 600; echo
+          curl -sL -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36' 'https://neptun.az/index.php?route=product/search&limit=100&search=s%C3%BCd' -o n.html; wc -c n.html; grep -c 'product-layout' n.html || true
+          python3 -c "t=open('n.html',encoding='utf-8',errors='replace').read();i=t.find('product-layout');print(repr(t[i:i+2500]) if i>=0 else repr(t[:1500]))"
