@@ -34,7 +34,8 @@ def get(url, tries=3, ua=None):
         except Exception as e:
             if i == tries - 1:
                 raise
-            time.sleep(2 + 3 * i)
+            # Wolt sürətli sorğuda 429 qaytarır: daha uzun gözlə
+            time.sleep(30 * (i + 1) if "429" in str(e) else 2 + 3 * i)
 
 
 num = lambda x: round(float(str(x).replace(",", ".").replace(" ", "")), 2)
@@ -107,7 +108,7 @@ def oba():
 
 def wolt(slug):
     def run():
-        j = json.loads(get(WOLT + slug + "/assortment?language=az"))
+        j = json.loads(get(WOLT + slug + "/assortment?language=az", tries=6))
         leaves = []
         def walk(cs):
             for c in cs:
@@ -141,10 +142,10 @@ def wolt(slug):
                 u = WOLT + slug + f"/assortment/categories/slug/{cslug}?language=az"
                 if tok:
                     u += "&page_token=" + urllib.parse.quote(tok)
-                c = json.loads(get(u)); calls += 1
+                c = json.loads(get(u, tries=6)); calls += 1
                 add(c.get("items", []), cname)
                 tok = (c.get("metadata") or {}).get("next_page_token")
-                time.sleep(0.2)
+                time.sleep(0.6)
                 if not tok:
                     break
             if LIMIT and calls > LIMIT:

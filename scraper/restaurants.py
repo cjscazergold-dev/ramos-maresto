@@ -162,7 +162,11 @@ def osm():
 (nwr["amenity"~"^(restaurant|cafe|fast_food|food_court|bar|pub)$"]["name"](40.25,49.55,40.65,50.40););
 out center tags;"""
     j = None
-    for host in (OVERPASS, "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"):
+    hosts = (OVERPASS, "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+             "https://maps.mail.ru/osm/tools/overpass/api/interpreter")
+    for host in hosts * 2:  # serverlər tez-tez 502/504 verir: iki dövrə cəhd
+        if j is not None:
+            break
         req = urllib.request.Request(host, data=urllib.parse.urlencode({"data": q}).encode(),
                                      headers={"User-Agent": "RamosMaresto/1.0 (daily restaurant list refresh)",
                                               "Content-Type": "application/x-www-form-urlencoded", "Accept": "*/*"})
@@ -171,6 +175,7 @@ out center tags;"""
                 j = json.loads(r.read().decode("utf-8")); break
         except Exception as e:
             print(f"! overpass {host}: {e}", file=sys.stderr)
+            time.sleep(20)
     if j is None:
         raise RuntimeError("Overpass alınmadı")
     out = []
