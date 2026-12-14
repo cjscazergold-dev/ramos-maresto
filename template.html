@@ -242,6 +242,7 @@ footer{padding:24px max(4vw,14px) 40px;color:var(--mute);font-size:13px;text-ali
     <h3>Qiymətlər haradan gəlir</h3>
     <p id="dsrc"></p>
     <p>Market qiymətləri hər səhər marketlərin <b>öz rəsmi saytlarından</b> yığılır: arazmarket.az, bazarstore.az, oba.az və Bravo-nun rəsmi onlayn mağazası (Bravo Online). Neptun-un saytı xarici serverlərə cavab vermir, Tamstore-un saytında qiymət yoxdur; bu ikisinin qiymətləri Wolt-dandır və <b>"Wolt qiyməti"</b> nişanı ilə göstərilir, rəfdə ucuz ola bilər.</p>
+    <p><b>Sayt və rəf fərqi:</b> bəzən marketin saytındakı qiymət rəfdəkindən fərqli olur (məsələn, mağazadakı endirim sayta düşməyib). Belə hal görsən, məhsulun altındakı "Mağazada başqa qiymət gördüm" ilə qeyd et: o qiymət 3 gün hamıya göstərilir və müqayisədə istifadə olunur.</p>
     <p>Endirimlər marketlərin öz saytlarındakı köhnə və yeni qiymətdən hesablanır. Instagram-dakı kampaniya postlarını avtomatik oxumaq mümkün deyil (Instagram girişsiz baxmağa icazə vermir), ona görə hər marketin səhifəsində Instagram və kampaniya səhifəsinə birbaşa keçid var.</p>
    </div>
    <div class="card">
@@ -279,6 +280,24 @@ const STOREINFO={
  neptun:{ig:'neptunsupermarket',camp:'https://neptun.az/'},
  oba:{ig:'obamarketler',fb:'obamarket.az',camp:'https://oba.az/products/'},
  tamstore:{ig:'tamstore.az',fb:'tamstoremarket',camp:'https://www.tamstore.az/az/kampaniyalar'}};
+
+/* ---------- shop-reported prices (shared db) ---------- */
+let REP={},DB=null;const rkey=(s,n)=>s+'|'+norm(n);
+const today=()=>{const n=new Date(Date.now()+(4*60+new Date().getTimezoneOffset())*60000);return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+const fresh=r=>r&&(Date.now()-Date.parse(r.at))<3*864e5;
+function rep(s,n){const r=REP[rkey(s,n)];return fresh(r)?r:null}
+const eff=(s,n,p)=>{const r=rep(s,n);return r?r.price:p};
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;DB=await c.use('db');if(!DB)return;
+ DB.collection('reports').orderBy('at','desc').limit(500).onSnapshot(snap=>{const m={};for(const d of snap.docs){const x=d.data();if(!x||typeof x.price!=='number'||!x.store||!x.item)continue;const k=rkey(x.store,x.item);if(!m[k]||m[k].at<x.at)m[k]={...x}}REP=m;if($('#list').value.trim())run();renderCat(false)},()=>{})}catch{}})();
+function reportSheet(s,n,p){const st=SBY[s];openSheet(`<h2 id="shT">Mağazada başqa qiymət?</h2><p>${esc(st?.name||s)} · <b>${esc(n)}</b><br><span class="note">Saytdakı qiymət: ${azn(p)}</span></p>
+ <label for="rpP" style="font-weight:800">Mağazada gördüyün qiymət (₼)</label><input class="inp" id="rpP" inputmode="decimal" style="padding-left:14px;margin:6px 0 10px" placeholder="məsələn 0.99">
+ <label for="rpB" style="font-weight:800">Filial (istəyə görə)</label><input class="inp" id="rpB" style="padding-left:14px;margin:6px 0 12px" placeholder="məsələn Nərimanov">
+ <div class="row"><button class="btn" id="rpGo">Yadda saxla</button><span class="note" id="rpM"></span></div>
+ <p class="note">Bildirdiyin qiymət 3 gün ərzində bütün istifadəçilərə "mağazada görülüb" kimi göstərilir və müqayisədə saytdakı qiymətin yerinə istifadə olunur.</p>`);
+ $('#rpGo').onclick=async()=>{const v=parseFloat(String($('#rpP').value).replace(',','.'));if(!(v>0&&v<10000)){$('#rpM').textContent='Qiyməti rəqəmlə yaz.';return}
+  if(!DB){$('#rpM').textContent='Burada yadda saxlamaq olmur (hesaba daxil ol).';return}
+  try{$('#rpGo').disabled=true;const x={store:s,item:n,price:Math.round(v*100)/100,site:p,branch:$('#rpB').value.trim().slice(0,60),at:new Date().toISOString()};await DB.collection('reports').add(x);REP[rkey(s,n)]=x;$('#rpM').textContent='Saxlanıldı. Təşəkkürlər!';if($('#list').value.trim())run();renderCat(false)}catch(e){$('#rpM').textContent='Saxlamaq alınmadı.';$('#rpGo').disabled=false}}}
+const repTag=(s,n)=>{const r=rep(s,n);return r?` <span class="tag fix">mağazada ${azn(r.price)} (${esc(r.at.slice(8,10)+'.'+r.at.slice(5,7))}${r.branch?', '+esc(r.branch):''})</span>`:''};
 
 let D=JSON.parse($('#seed').textContent),STORES=[],SBY={},CAT=null,R=null,LOGO={},MENU={};
 const isWolt=sid=>/Wolt/.test((CAT?.stores?.[sid]?.src)||SBY[sid]?.src||'');
@@ -324,16 +343,16 @@ function run(){const raw=$('#list').value;ls.set('rm_list',raw);
  const lines=raw.split(/\n|;/).map(s=>s.trim()).filter(Boolean);
  if(!lines.length){$('#out').innerHTML=receipt('<div class="empty">Siyahı boşdur.</div>');return}
  const rows=lines.map(l=>{const {qty,text}=parse(l);const b=matchBasic(text);
-  if(b){const opts=Object.entries(b.p.prices).filter(([k])=>SBY[k]).sort((x,y)=>x[1]-y[1]);if(opts.length)return{text,qty,kind:'b',name:b.p.name,unit:b.p.unit,fixed:!b.exact,opts:opts.map(([s,p])=>({s,p,n:b.p.items?.[s]||''}))}}
+  if(b){const opts=Object.entries(b.p.prices).filter(([k])=>SBY[k]).sort((x,y)=>x[1]-y[1]);if(opts.length)return{text,qty,kind:'b',name:b.p.name,unit:b.p.unit,fixed:!b.exact,opts:opts.map(([s,p])=>({s,p:eff(s,b.p.items?.[s]||'',p),sp:p,n:b.p.items?.[s]||''})).sort((x,y)=>x.p-y.p)}}
   if(CI.length){const {res,fixed}=catSearch(text);if(res.length){const per={};for(const it of res){const c=per[it.s];if(!c||it.sc>c.sc+1||(it.sc>=c.sc-1&&it.p<c.p))per[it.s]=it}
-   const opts=Object.values(per).sort((x,y)=>x.p-y.p).map(it=>({s:it.s,p:it.p,n:it.n}));return{text,qty,kind:'c',name:text,fixed:fixed.length>0,fixWhat:fixed.map(f=>f[1]).join(' '),opts,count:res.length}}}
+   const opts=Object.values(per).map(it=>({s:it.s,p:eff(it.s,it.n,it.p),sp:it.p,n:it.n})).sort((x,y)=>x.p-y.p);return{text,qty,kind:'c',name:text,fixed:fixed.length>0,fixWhat:fixed.map(f=>f[1]).join(' '),opts,count:res.length}}}
   return{text,qty}});
  const found=rows.filter(r=>r.opts);let total=0;const groups={};
  for(const r of found){const o=r.opts[0];total+=o.p*r.qty;(groups[o.s]??=[]).push(r)}
  let h=rows.map((r,i)=>{if(!r.opts)return`<div class="li miss"><span class="nm">${esc(r.text)}</span><span class="tag no">tapılmadı</span><span class="sub">Heç bir marketin kataloqunda tapa bilmədik. Başqa cür yazmağa çalış.</span></div>`;
   const o=r.opts[0],s=SBY[o.s],alt=r.opts.slice(1,4).map(x=>`${esc(SBY[x.s]?.name||x.s)} ${azn(x.p)}${isWolt(x.s)?' (Wolt)':''}`).join(' · ');
   const fix=r.fixed?` <span class="tag fix">"${esc(r.text)}" → ${esc(r.kind==='b'?r.name:r.fixWhat)}</span>`:'';
-  return`<div class="li"><span class="nm">${r.qty!==1?esc(r.qty)+' × ':''}${esc(r.name)} <span class="note">${esc(r.unit||'')}</span>${fix}</span><span class="pr">${azn(o.p*r.qty)}</span><span class="sub"><span class="sdot" style="background:${esc(s.c)}"></span><b>${esc(s.name)}</b> ${azn(o.p)}${isWolt(o.s)?' <span class="tag w">Wolt qiyməti</span>':''}${o.n?' · '+esc(o.n):''}${alt?'<br>Digər: '+alt:''}${r.kind==='c'?`<br><button class="linkb" data-vq="${esc(r.text)}">Bütün ${r.count} variantı gör</button> <span>(ölçü və çəkiyə bax)</span>`:''}</span></div>`}).join('');
+  return`<div class="li"><span class="nm">${r.qty!==1?esc(r.qty)+' × ':''}${esc(r.name)} <span class="note">${esc(r.unit||'')}</span>${fix}</span><span class="pr">${azn(o.p*r.qty)}</span><span class="sub"><span class="sdot" style="background:${esc(s.c)}"></span><b>${esc(s.name)}</b> ${azn(o.p)}${isWolt(o.s)?' <span class="tag w">Wolt qiyməti</span>':''}${o.n?' · '+esc(o.n):''}${repTag(o.s,o.n)}${alt?'<br>Digər: '+alt:''}${o.n?`<br><button class="linkb" data-rep="${esc(o.s)}" data-rn="${esc(o.n)}" data-rp="${o.sp}">Mağazada başqa qiymət gördüm</button>`:''}${r.kind==='c'?`<br><button class="linkb" data-vq="${esc(r.text)}">Bütün ${r.count} variantı gör</button> <span>(ölçü və çəkiyə bax)</span>`:''}</span></div>`}).join('');
  h+=`<div class="total"><span>Cəmi</span><span>${azn(total)}</span></div><p class="note">${found.length} məhsul tapıldı${rows.length-found.length?`, ${rows.length-found.length} tapılmadı`:''}. Hər məhsul ən ucuz marketdən.</p>`;
  h+='<h3 style="margin-top:16px">Harada nə alım</h3>'+Object.entries(groups).sort((a,b)=>b[1].length-a[1].length).map(([sid,rs])=>{const s=SBY[sid];return`<div class="grp"><h3><span><span class="sdot" style="background:${esc(s.c)}"></span>${esc(s.name)}</span><span>${azn(rs.reduce((t,r)=>t+r.opts[0].p*r.qty,0))}</span></h3><ul>${rs.map(r=>`<li>${esc(r.opts[0].n||r.name)}${r.qty!==1?' × '+esc(r.qty):''}</li>`).join('')}</ul></div>`}).join('');
  const singles=STORES.map(s=>{let sum=0,miss=0;for(const r of found){const o=r.opts.find(x=>x.s===s.id);if(!o)miss++;else sum+=o.p*r.qty}return{s,sum,miss}}).sort((a,b)=>a.miss-b.miss||a.sum-b.sum);
@@ -342,11 +361,11 @@ function run(){const raw=$('#list').value;ls.set('rm_list',raw);
  $('#out').innerHTML=receipt(h);
  $('#cp').onclick=async()=>{const t=Object.entries(groups).map(([sid,rs])=>`${SBY[sid].name}:\n`+rs.map(r=>`- ${r.opts[0].n||r.name}${r.qty!==1?' x'+r.qty:''} (${azn(r.opts[0].p*r.qty)})`).join('\n')).join('\n\n')+(rows.some(r=>!r.opts)?'\n\nTapılmadı: '+rows.filter(r=>!r.opts).map(r=>r.text).join(', '):'')+`\n\nCəmi: ${azn(total)}`;
   try{await navigator.clipboard.writeText(t);$('#cpm').textContent='Kopyalandı'}catch{$('#cpm').textContent='Kopyalamaq alınmadı'}}}
-const receipt=b=>`<div class="receipt"><div class="rhead"><b>Ramo's Maresto</b><div class="note">${new Date().toLocaleDateString('az-AZ')} · qiymətlər ${esc(CAT?.updated||D.updated)}</div></div>${b}</div>`;
+const receipt=b=>`<div class="receipt"><div class="rhead"><b>Ramo's Maresto</b><div class="note">${new Date().toLocaleDateString('az-AZ')} · qiymətlər marketlərin saytında ${esc(CAT?.updated||D.updated)} ${esc(CAT?.time||D.time||'')}-da yoxlanıb</div></div>${b}</div>`;
 
 /* ---------- catalogue UI ---------- */
 let cStores=new Set(),cShown=40,cLast=[];
-const prow=(it,best)=>{const s=SBY[it.s]||{name:it.s};const pc=it.o?Math.round(100*(it.o-it.p)/it.o):0;return`<div class="prow ${best?'best':''}">${av(s)}<div class="n">${esc(it.n)}<small>${esc(s.name)}${it.c?' · '+esc(it.c):''}${isWolt(it.s)?' · <span class="tag w">Wolt qiyməti</span>':''}</small></div><div class="p"><b>${azn(it.p)}</b>${it.o?`<s>${azn(it.o)}</s> <span class="pct">−${pc}%</span>`:''}</div></div>`};
+const prow=(it,best)=>{const s=SBY[it.s]||{name:it.s};const pc=it.o?Math.round(100*(it.o-it.p)/it.o):0;return`<div class="prow ${best?'best':''}">${av(s)}<div class="n">${esc(it.n)}<small>${esc(s.name)}${it.c?' · '+esc(it.c):''}${isWolt(it.s)?' · <span class="tag w">Wolt qiyməti</span>':''}${repTag(it.s,it.n)} · <button class="linkb" style="font-weight:600" data-rep="${esc(it.s)}" data-rn="${esc(it.n)}" data-rp="${it.p}">başqa qiymət?</button></small></div><div class="p"><b>${azn(it.p)}</b>${it.o?`<s>${azn(it.o)}</s> <span class="pct">−${pc}%</span>`:''}</div></div>`};
 function renderCat(reset=true){const q=$('#cq').value.trim();if(reset)cShown=40;
  if(!CI.length){$('#cres').innerHTML='<div class="empty">Kataloq yüklənir…</div>';return}
  if(q.length<2&&!$('#conly').checked){$('#cres').innerHTML='<div class="empty">Axtarmaq istədiyin məhsulu yaz. Məsələn: yastıq, ədyal, kofe, şampun.</div>';$('#cmore').hidden=true;$('#cfix').textContent='';return}
@@ -500,7 +519,8 @@ function prepRestLoc(){const sel=$('#rloc');if(HERE&&HERE.custom&&!sel.querySele
 /* ---------- routing & events ---------- */
 function route(){$('#sres').classList.remove('on');const v=['marketler','restoranlar','diger'].includes(location.hash.slice(1))?location.hash.slice(1):'marketler';
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v))}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-s],[data-r],[data-rc],[data-cs],[data-ps],[data-gq],[data-vq],[data-sdisc]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-s],[data-r],[data-rc],[data-cs],[data-ps],[data-gq],[data-vq],[data-sdisc],[data-rep]');if(!t)return;
+ if(t.dataset.rep){reportSheet(t.dataset.rep,t.dataset.rn,+t.dataset.rp);return}
  if(t.dataset.rc!=null){rCat=rCat===t.dataset.rc?'':t.dataset.rc;renderRCats();renderRests();$('#rlistband').scrollIntoView({behavior:'smooth'});return}
  if(t.dataset.cs!=null){const k=t.dataset.cs;if(!k)cStores.clear();else cStores.has(k)?cStores.delete(k):cStores.add(k);renderCStores();renderCat();return}
  if(t.dataset.ps!=null){pStore=t.dataset.ps;renderPromos();return}
