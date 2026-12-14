@@ -247,7 +247,7 @@ footer{padding:24px max(4vw,14px) 40px;color:var(--mute);font-size:13px;text-ali
    <div class="card">
     <h3>Restoran məlumatı haradan gəlir</h3>
     <p id="rsrc"></p>
-    <p>Restoranların siyahısı, ünvanı, koordinatı, reytinqi (Wolt istifadəçilərinin 10 ballıq qiyməti), nömrəsi, iş saatları və menyusu Wolt-un açıq səhifələrindəndir. Restoranda qiymət bir az fərqli ola bilər. Uşaq məkanı haqqında heç bir açıq mənbədə məlumat yoxdur.</p>
+    <p>Wolt-dakı bütün Bakı restoranları: ünvan, koordinat, reytinq (Wolt istifadəçilərinin 10 ballıq qiyməti), nömrə, iş saatları və menyu. Wolt-da olmayan restoran və kafelər <b>OpenStreetMap</b>-dən (© OpenStreetMap iştirakçıları) əlavə olunur: ad, ünvan, nömrə, Instagram, iş saatı, bəzən uşaq məkanı. Restoranda qiymət bir az fərqli ola bilər. "Dənizkənarı" dəniz sahilinə 700 m-dək, "Şəhərkənarı" mərkəzdən 14 km-dən uzaq yerlərdir.</p>
     <p>Bu səhifə brauzerin yer (GPS) icazəsini ala bilmir. Ona görə yaxınlıq üçün metro/məhəllə seçirsən və ya Google Maps linkini yapışdırırsan. Seçimin bu cihazda yadda qalır.</p>
    </div>
   </div>
@@ -394,28 +394,40 @@ const RC=[
  ['healthy','Salat və sağlam',['salad','healthy','vegan','vegetarian','bowl','Health','vegetable'],'M4 12h16a8 8 0 01-16 0zM9 12c0-4 2-6 5-7M14 12c0-3 1-5 3-6'],
  ['soup','Şorba',['soup'],'M4 11h16a8 8 0 01-16 0zM9 3c-1 2 1 3 0 5M14 3c-1 2 1 3 0 5'],
  ['fast','Sendviç və fast-food',['sandwich','hotdog','snacks','street food','taco','burrito','american'],'M3 10h18l-2 4H5zM5 14v3h14v-3M7 10l1-4h8l1 4'],
+ ['sea','Dənizkənarı',[],'M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0M12 3l4 9H8z'],
+ ['suburb','Şəhərkənarı (Abşeron)',[],'M3 20l6-10 4 6 3-4 5 8zM17 6m-2 0a2 2 0 104 0 2 2 0 10-4 0'],
+ ['kids','Uşaq məkanı var',[],'M12 5m-2 0a2 2 0 104 0 2 2 0 10-4 0M8 21l2-7-3-3 5-2 5 2-3 3 2 7'],
 ];
+const COAST=[[40.338,49.838],[40.345,49.836],[40.352,49.837],[40.3585,49.8395],[40.364,49.841],[40.368,49.848],[40.3705,49.856],[40.372,49.864],[40.374,49.872],[40.376,49.88],[40.378,49.888],[40.377,49.898],[40.372,49.908],[40.365,49.92],[40.36,49.94],[40.534,49.76],[40.548,49.82],[40.56,49.88],[40.565,49.95],[40.575,50.0],[40.573,50.04],[40.55,50.09],[40.525,50.11],[40.51,50.15],[40.531,50.161],[40.495,50.21],[40.47,50.3],[40.33,49.83],[40.31,49.8]];
+const CENTER=[40.3706,49.8366];
 const LOCS=[['İçərişəhər',40.3659,49.8314],['Sahil',40.3717,49.8442],['28 May',40.3797,49.8486],['Gənclik',40.4003,49.8517],['Nəriman Nərimanov',40.4028,49.8706],['Bakmil',40.4148,49.879],['Ulduz',40.4149,49.8917],['Koroğlu',40.4209,49.9188],['Qara Qarayev',40.4174,49.9341],['Neftçilər',40.4106,49.9435],['Xalqlar Dostluğu',40.3976,49.9525],['Əhmədli',40.3858,49.9541],['Həzi Aslanov',40.3727,49.9531],['Xətai',40.383,49.8718],['Nizami',40.3795,49.8302],['Elmlər Akademiyası',40.3753,49.8152],['İnşaatçılar',40.3916,49.803],['20 Yanvar',40.4036,49.8085],['Memar Əcəmi',40.411,49.8148],['Nəsimi',40.4243,49.824],['Azadlıq prospekti',40.4258,49.8423],['Dərnəgül',40.4251,49.8613],['Avtovağzal',40.422,49.794],['8 Noyabr',40.4038,49.8197],['Ağ şəhər',40.384,49.887],['Port Baku / Dənizkənarı',40.374,49.861],['Bayıl',40.344,49.835],['Badamdar',40.343,49.807],['Binəqədi',40.466,49.828],['Xırdalan',40.448,49.755],['Masazır',40.488,49.756],['Bakıxanov',40.425,49.957],['Qaraçuxur',40.398,49.973],['Mərdəkan',40.493,50.143]];
 let RL=[],rCat='',rShown=30,HERE=null;
 try{HERE=JSON.parse(ls.get('rm_here','null'))}catch{}
 const dist=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])*r/2),y=(b[0]-a[0])*r;return 6371*Math.hypot(x,y)};
 const fmtKm=d=>d<1?Math.round(d*1000/10)*10+' m':d.toFixed(1)+' km';
 function bakuNow(){const n=new Date(Date.now()+(4*60+new Date().getTimezoneOffset())*60000);return{d:(n.getDay()+6)%7,m:n.getHours()*60+n.getMinutes()}}
-function isOpen(h){if(!h||!h.length)return null;const {d,m}=bakuNow();const ranges=(s)=>String(s||'').split(',').map(x=>x.match(/(\d\d):(\d\d)\s*[–-]\s*(\d\d):(\d\d)/)).filter(Boolean).map(x=>[+x[1]*60+ +x[2],+x[3]*60+ +x[4]]);
+function isOpen(h,oh){if(oh&&(!h||!h.length))return ohOpen(oh);if(!h||!h.length)return null;const {d,m}=bakuNow();const ranges=(s)=>String(s||'').split(',').map(x=>x.match(/(\d\d):(\d\d)\s*[–-]\s*(\d\d):(\d\d)/)).filter(Boolean).map(x=>[+x[1]*60+ +x[2],+x[3]*60+ +x[4]]);
  if(/24/.test(h[d]||'')&&!/\d\d:\d\d/.test(h[d]))return true;
  for(const [a,b] of ranges(h[d])){if(b>a?m>=a&&m<b:(m>=a))return true}
  for(const [a,b] of ranges(h[(d+6)%7])){if(b<=a&&m<b)return true}
  return h[d]?false:null}
-const catOf=r=>RC.filter(c=>r.t?.some(t=>c[2].includes(t))||c[2].some(t=>(r.c||[]).some(x=>norm(x)===norm(t)))).map(c=>c[0]);
-function prepRest(){RL=R.list.map(r=>({...r,k:norm(r.n+' '+(r.brand||'')),cats:catOf(r)}));$('#nrest').textContent=RL.length.toLocaleString('az');
+const catOf=r=>{const c=RC.filter(c=>c[2].length&&(r.t?.some(t=>c[2].includes(t))||c[2].some(t=>(r.c||[]).some(x=>norm(x)===norm(t))))).map(c=>c[0]);
+ if(Math.min(...COAST.map(p=>dist(p,r.l)))<.7)c.push('sea');if(dist(CENTER,r.l)>14)c.push('suburb');if(r.k===1)c.push('kids');return c};
+function ohOpen(oh){if(!oh)return null;if(/24\/7/.test(oh))return true;const {d,m}=bakuNow();const DN=['mo','tu','we','th','fr','sa','su'];let res=null;
+ for(const rule of oh.toLowerCase().split(';')){const mm=rule.trim().match(/^([a-z,\- ]+)?\s*([\d:,\- ]+|off|closed)$/);if(!mm)continue;let days=[0,1,2,3,4,5,6];
+  if(mm[1]&&mm[1].trim()){days=[];for(const part of mm[1].split(',')){const [a,b]=part.trim().split('-').map(x=>DN.indexOf(x.trim()));if(a<0)continue;if(b>=0){for(let i=a;;i=(i+1)%7){days.push(i);if(i===b)break}}else days.push(a)}}
+  if(!days.includes(d))continue;if(/off|closed/.test(mm[2])){res=false;continue}res=false;
+  for(const rg of mm[2].split(',')){const x=rg.match(/(\d\d?):(\d\d)\s*-\s*(\d\d?):(\d\d)/);if(!x)continue;const a=+x[1]*60+ +x[2],b=+x[3]*60+ +x[4];if(b>a?m>=a&&m<b:(m>=a||m<b))res=true}}
+ return res}
+function prepRest(){RL=R.list.map(r=>({...r,kk:norm(r.n+' '+(r.brand||'')),cats:catOf(r)}));$('#nrest').textContent=RL.length.toLocaleString('az');
  $('#rsrc').textContent=`Son yeniləmə: ${R.updated} ${R.time||''}. ${RL.length} restoran, ${RL.filter(r=>r.m>=0).length} menyu.`;
  const sel=$('#rloc');sel.innerHTML='<option value="">Yerini seç (yaxınlıq üçün)</option>'+(HERE&&HERE.custom?`<option value="c" selected>Xəritədən: ${esc(HERE.name)}</option>`:'')+LOCS.map(([n],i)=>`<option value="${i}" ${HERE&&!HERE.custom&&HERE.name===n?'selected':''}>${esc(n)}</option>`).join('');
  renderRCats();renderRests();loadLogos()}
-function renderRCats(){$('#rcats').innerHTML=RC.map(([k,n,,d])=>{const c=RL.filter(r=>r.cats.includes(k)).length;return`<button class="cat" data-rc="${k}" aria-pressed="${rCat===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg><b>${esc(n)}</b><span>${c} restoran</span></button>`}).join('')}
+function renderRCats(){$('#rcats').innerHTML=RC.map(([k,n,,d])=>{const c=RL.filter(r=>r.cats.includes(k)).length;if(!c)return'';return`<button class="cat" data-rc="${k}" aria-pressed="${rCat===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg><b>${esc(n)}</b><span>${c} restoran</span></button>`}).join('')}
 function rFilter(){const q=norm($('#rq').value);let L=RL;
  if(rCat)L=L.filter(r=>r.cats.includes(rCat));
- if(q){const toks=q.split(' ');L=L.filter(r=>toks.every(t=>r.k.includes(t)||(t.length>=4&&r.t?.some(x=>norm(x).includes(t)))));if(!L.length)L=RL.filter(r=>sim(q,r.k.slice(0,q.length))>=.75)}
- if($('#ropen').checked)L=L.filter(r=>isOpen(r.h)===true);
+ if(q){const toks=q.split(' ');L=L.filter(r=>toks.every(t=>r.kk.includes(t)||(t.length>=4&&r.t?.some(x=>norm(x).includes(t)))));if(!L.length)L=RL.filter(r=>sim(q,r.kk.slice(0,q.length))>=.75)}
+ if($('#ropen').checked)L=L.filter(r=>isOpen(r.h,r.oh)===true);
  if($('#rgood').checked)L=L.filter(r=>r.r>=9);
  for(const r of L)r.dd=HERE?dist(HERE.p,r.l):null;
  const s=$('#rsort').value;const rs=r=>(r.r||0)*Math.min(1,Math.log10(1+(r.v||0))/2.5);
@@ -426,15 +438,15 @@ function renderRests(reset=true){if(!R){$('#rlist').innerHTML='<div class="empty
  if(reset)rShown=30;const L=rFilter();const q=$('#rq').value.trim();
  $('#rtitle').textContent=q?`"${q}" üzrə`:(rCat?RC.find(c=>c[0]===rCat)[1]:($('#rsort').value==='d'&&HERE?`${HERE.name} yaxınlığında`:'Ən yüksək reytinqlilər'));
  $('#rcount').textContent=`${L.length} restoran`;
- $('#rlist').innerHTML=L.slice(0,rShown).map(r=>{const o=isOpen(r.h);return`<button class="rc" data-r="${esc(r.s)}">${logoImg(r)}<span><span class="nm">${esc(r.n)}</span><br><span class="note">${esc(r.a)}</span></span><span class="meta">${r.r?`<span class="star">★ ${esc(r.r)}</span><span>${(r.v||0).toLocaleString('az')} rəy</span>`:'<span>Reytinq yoxdur</span>'}${r.p?`<span>${'₼'.repeat(r.p)}</span>`:''}${r.dd!=null?`<span>${fmtKm(r.dd)}</span>`:''}${o===true?'<span class="open">Açıqdır</span>':o===false?'<span class="closed">Bağlıdır</span>':''}<span>${esc(r.cats.map(c=>RC.find(x=>x[0]===c)[1]).slice(0,2).join(', '))}</span></span></button>`}).join('')||'<div class="empty">Heç nə tapılmadı. Başqa ad və ya kateqoriya yoxla.</div>';
+ $('#rlist').innerHTML=L.slice(0,rShown).map(r=>{const o=isOpen(r.h,r.oh);return`<button class="rc" data-r="${esc(r.s)}">${logoImg(r)}<span><span class="nm">${esc(r.n)}</span><br><span class="note">${esc(r.a)}</span></span><span class="meta">${r.r?`<span class="star">★ ${esc(r.r)}</span><span>${(r.v||0).toLocaleString('az')} rəy</span>`:'<span>Reytinq yoxdur</span>'}${r.p?`<span>${'₼'.repeat(r.p)}</span>`:''}${r.dd!=null?`<span>${fmtKm(r.dd)}</span>`:''}${o===true?'<span class="open">Açıqdır</span>':o===false?'<span class="closed">Bağlıdır</span>':''}<span>${esc(r.cats.map(c=>RC.find(x=>x[0]===c)[1]).slice(0,2).join(', '))}</span></span></button>`}).join('')||'<div class="empty">Heç nə tapılmadı. Başqa ad və ya kateqoriya yoxla.</div>';
  $('#rmore').hidden=L.length<=rShown;
  const near=HERE?RL.filter(r=>dist(HERE.p,r.l)<=1.5).length:0;
- $('#rkpi').innerHTML=`<div><b>${RL.length.toLocaleString('az')}</b><span>restoran</span></div><div><b>${RL.filter(r=>isOpen(r.h)===true).length.toLocaleString('az')}</b><span>indi açıq</span></div><div><b>${RL.filter(r=>r.r>=9).length.toLocaleString('az')}</b><span>reytinqi 9+</span></div>${HERE?`<div><b>${near}</b><span>${esc(HERE.name)} ətrafında 1.5 km-də</span></div>`:'<div><b>'+RL.filter(r=>r.m>=0).length.toLocaleString('az')+'</b><span>tam menyu</span></div>'}`}
+ $('#rkpi').innerHTML=`<div><b>${RL.length.toLocaleString('az')}</b><span>restoran</span></div><div><b>${RL.filter(r=>isOpen(r.h,r.oh)===true).length.toLocaleString('az')}</b><span>indi açıq</span></div><div><b>${RL.filter(r=>r.r>=9).length.toLocaleString('az')}</b><span>reytinqi 9+</span></div>${HERE?`<div><b>${near}</b><span>${esc(HERE.name)} ətrafında 1.5 km-də</span></div>`:'<div><b>'+RL.filter(r=>r.m>=0).length.toLocaleString('az')+'</b><span>tam menyu</span></div>'}`}
 async function loadLogos(){const need=[...new Set(RL.map(r=>r.lf).filter(x=>x!=null))];await Promise.all(need.map(async k=>{try{const j=await (await fetch(`data/logos/${String(k).padStart(2,'0')}.json`)).json();Object.assign(LOGO,j)}catch{}}));
  document.querySelectorAll('[data-lg]').forEach(e=>{const u=LOGO[e.dataset.lg];if(u){e.removeAttribute('style');e.removeAttribute('data-lg');e.innerHTML=`<img src="${esc(u)}" alt="">`}})}
 async function getMenu(k){const f=String(k).padStart(2,'0');if(!MENU[f])MENU[f]=fetch(`data/menus/${f}.json`).then(r=>r.json()).catch(()=>({}));return MENU[f]}
 const DAYN=['B.e','Ç.a','Ç','C.a','C','Ş','B'];
-async function restSheet(slug){const r=RL.find(x=>x.s===slug);if(!r)return;const ph=tel(r.ph),o=isOpen(r.h),{d}=bakuNow();
+async function restSheet(slug){const r=RL.find(x=>x.s===slug);if(!r)return;const ph=tel(r.ph),o=isOpen(r.h,r.oh),{d}=bakuNow();
  const branches=r.brand?RL.filter(x=>x.brand===r.brand&&x.s!==r.s):[];if(HERE)branches.forEach(b=>b.dd=dist(HERE.p,b.l));branches.sort((a,b)=>(a.dd??0)-(b.dd??0));
  openSheet(`<div class="row">${logoImg(r).replace('class="av"','class="av big"')}<div><h2 id="shT">${esc(r.n)}</h2><div class="note">${esc(r.cats.map(c=>RC.find(x=>x[0]===c)[1]).join(' · ')||(r.t||[]).join(', '))}</div></div></div>
  ${r.d||r.sd?`<p>${esc(r.d||r.sd)}</p>`:''}
@@ -442,11 +454,13 @@ async function restSheet(slug){const r=RL.find(x=>x.s===slug);if(!r)return;const
  <dt>Ünvan</dt><dd>${esc(r.a)}${HERE?` · ${fmtKm(dist(HERE.p,r.l))} (${esc(HERE.name)})`:''}</dd>
  <dt>Nömrə</dt><dd>${ph?`<a href="tel:${ph}">${ph}</a>`:'Qeyd olunmayıb'}</dd>
  <dt>Qiymət</dt><dd>${r.p?'₼'.repeat(r.p)+' ':''}${r.e?`· çatdırılma ${esc(r.e)} dəq`:''}</dd>
- <dt>İş saatı</dt><dd>${o===true?'<span class="open">İndi açıqdır</span>':o===false?'<span class="closed">İndi bağlıdır</span>':''}${r.h&&r.h.some(Boolean)?`<div class="hours" style="margin-top:6px">${r.h.map((x,i)=>`<span class="${i===d?'td':''}">${DAYN[i]}</span><span class="${i===d?'td':''}">${esc(x||'—')}</span>`).join('')}</div>`:'Məlumat yoxdur'}</dd></dl>
- <div class="links"><a class="main" href="${gdir(r.l[0],r.l[1])}" target="_blank" rel="noopener">Marşrut</a><a href="${gmap(r.n+' '+r.a+' Baku')}" target="_blank" rel="noopener">Xəritədə</a><a href="https://wolt.com/az/aze/baku/restaurant/${esc(r.s)}" target="_blank" rel="noopener">Wolt səhifəsi</a>${r.w&&/^https?:\/\//.test(r.w)&&!/wolt\.com/.test(r.w)?`<a href="${esc(r.w)}" target="_blank" rel="noopener">Sayt</a>`:''}<a href="https://www.google.com/search?q=${encodeURIComponent((r.brand||r.n)+' Baku instagram')}" target="_blank" rel="noopener">Instagram-da tap</a></div>
+ <dt>İş saatı</dt><dd>${o===true?'<span class="open">İndi açıqdır</span>':o===false?'<span class="closed">İndi bağlıdır</span>':''}${r.h&&r.h.some(Boolean)?`<div class="hours" style="margin-top:6px">${r.h.map((x,i)=>`<span class="${i===d?'td':''}">${DAYN[i]}</span><span class="${i===d?'td':''}">${esc(x||'—')}</span>`).join('')}</div>`:r.oh?`<div style="margin-top:4px">${esc(r.oh)}</div>`:'Məlumat yoxdur'}</dd>
+ <dt>Uşaq məkanı</dt><dd>${r.k===1?'Var':r.k===0?'Yoxdur':'Məlumat yoxdur, zəng edib soruş'}</dd>
+ <dt>Mənbə</dt><dd>${r.src==='osm'?'OpenStreetMap (Wolt-da yoxdur, reytinq və menyu yoxdur)':'Wolt'}</dd></dl>
+ <div class="links"><a class="main" href="${gdir(r.l[0],r.l[1])}" target="_blank" rel="noopener">Marşrut</a><a href="${gmap(r.n+' '+r.a+' Baku')}" target="_blank" rel="noopener">Xəritədə</a>${r.src==='osm'?'':`<a href="https://wolt.com/az/aze/baku/restaurant/${esc(r.s)}" target="_blank" rel="noopener">Wolt səhifəsi</a>`}${r.w&&/^https?:\/\//.test(r.w)&&!/wolt\.com/.test(r.w)?`<a href="${esc(r.w)}" target="_blank" rel="noopener">Sayt</a>`:''}${r.ig&&/^[\w.]+$/.test(r.ig)?`<a href="https://www.instagram.com/${esc(r.ig)}/" target="_blank" rel="noopener">Instagram</a>`:`<a href="https://www.google.com/search?q=${encodeURIComponent((r.brand||r.n)+' Baku instagram')}" target="_blank" rel="noopener">Instagram-da tap</a>`}</div>
  ${branches.length?`<h3 style="margin-top:18px">Digər filiallar (${branches.length})</h3><div class="plist" style="margin-top:8px">${branches.slice(0,6).map(b=>`<button class="linkb" style="display:block;padding:6px 0" data-r="${esc(b.s)}">${esc(b.n)} · ${esc(b.a)}${b.dd!=null?' · '+fmtKm(b.dd):''}</button>`).join('')}</div>`:''}
  <h3 style="margin-top:18px">Menyu</h3><div class="iw" style="margin:8px 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="inp" id="mq" type="search" placeholder="Menyuda axtar" aria-label="Menyuda axtar"></div><div id="menu"><div class="empty">Menyu yüklənir…</div></div>`);
- if(r.m<0){$('#menu').innerHTML='<div class="empty">Bu restoranın menyusu hələ yığılmayıb.</div>';return}
+ if(r.m<0){$('#menu').innerHTML=`<div class="empty">${r.src==='osm'?'Bu restoran Wolt-da olmadığı üçün menyusu yoxdur. Zəng edib soruşa bilərsən.':'Bu restoranın menyusu hələ yığılmayıb.'}</div>`;return}
  const all=(await getMenu(r.m))[r.s];if(!all){$('#menu').innerHTML='<div class="empty">Menyu tapılmadı.</div>';return}
  const draw=()=>{const q=norm($('#mq')?.value||'');$('#menu').innerHTML=all.map(([c,items],i)=>{const it=q?items.filter(x=>norm(x[0]).includes(q)):items;if(!it.length)return'';return`<details class="mc" ${q||i<2?'open':''}><summary>${esc(c)} <span class="note">${it.length}</span></summary>${it.map(x=>`<div class="mi"><span>${esc(x[0])}</span><b>${x[2]?`<s class="note">${azn(x[2])}</s> `:''}${azn(x[1])}</b></div>`).join('')}</details>`}).join('')||'<div class="empty">Uyğun yemək yoxdur.</div>'};
  draw();$('#mq').addEventListener('input',draw)}
@@ -467,7 +481,7 @@ async function dishCompare(){const q=norm($('#dq').value);if(q.length<3||dishBus
 function search(){const raw=$('#q').value.trim(),q=norm(raw),box=$('#sres');if(q.length<2){box.classList.remove('on');return}
  let h='';
  if(CI.length){const {res}=catSearch(raw);res.sort((a,b)=>a.p-b.p);if(res.length)h+=`<h4>Marketlərdə (${res.length})</h4>`+res.slice(0,5).map(it=>`<button data-gq="${esc(raw)}"><span>${esc(it.n)}</span><span><b>${azn(it.p)}</b> <span class="note">${esc(SBY[it.s]?.name||'')}</span></span></button>`).join('')+(res.length>5?`<button data-gq="${esc(raw)}"><span class="note">Hamısını kataloqda göstər</span><span>›</span></button>`:'')}
- if(RL.length){const rs=RL.filter(r=>r.k.includes(q)).slice(0,6);if(rs.length)h+=`<h4>Restoranlar</h4>`+rs.map(r=>`<button data-r="${esc(r.s)}"><span>${esc(r.n)}</span><span class="note">${r.r?'★ '+esc(r.r):''}</span></button>`).join('')}
+ if(RL.length){const rs=RL.filter(r=>r.kk.includes(q)).slice(0,6);if(rs.length)h+=`<h4>Restoranlar</h4>`+rs.map(r=>`<button data-r="${esc(r.s)}"><span>${esc(r.n)}</span><span class="note">${r.r?'★ '+esc(r.r):''}</span></button>`).join('')}
  const ss=STORES.filter(s=>norm(s.full).includes(q));if(ss.length)h+='<h4>Marketlər</h4>'+ss.map(s=>`<button data-s="${s.id}"><span>${esc(s.full)}</span><span class="note">market</span></button>`).join('');
  box.innerHTML=h||'<div class="empty">Heç nə tapılmadı</div>';box.classList.add('on')}
 
