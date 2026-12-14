@@ -26,10 +26,10 @@ WOLT = "https://consumer-api.wolt.com/consumer-api/consumer-assortment/v1/venues
 LIMIT = int(__import__("os").environ.get("LIMIT", "0"))  # test üçün: hər mağazadan maksimum sorğu
 
 
-def get(url, tries=3):
+def get(url, tries=3, ua=None):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=ua or UA), timeout=40) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:
             if i == tries - 1:
@@ -61,7 +61,7 @@ def araz():
 def bazarstore():
     out, seen, page = [], set(), 1
     while True:
-        t = get(f"https://bazarstore.az/b%C3%BCt%C3%BCn-m%C9%99hsullar?pagesize=20&pagenumber={page}")
+        t = get(f"https://bazarstore.az/b%C3%BCt%C3%BCn-m%C9%99hsullar?pagesize=20&pagenumber={page}", ua={"User-Agent": "Mozilla/5.0 (RamosMaresto price helper)"})
         cards = t.split('<article class="pcard')[1:]
         new_ids = 0
         for c in cards:
@@ -119,7 +119,7 @@ def wolt(slug):
         out, seen, calls = [], set(), 0
         def add(items, cat):
             for i in items:
-                if i["id"] in seen or not i.get("price") or i.get("disabled_info"):
+                if i["id"] in seen or not i.get("price") or i.get("disabled_info") or re.fullmatch(r"[\d\s]+", i.get("name", "")):
                     continue
                 seen.add(i["id"])
                 n, o = i["price"] / 100, (i.get("original_price") or 0) / 100

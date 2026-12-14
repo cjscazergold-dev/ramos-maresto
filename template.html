@@ -4,107 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ramo's Maresto</title>
-<meta name="claude:search" content="Ramo's Maresto is a mobile-first guide to Baku supermarkets and restaurants. Paste a whole shopping list, typos included, and it finds the cheapest market for each item, marks items it cannot find, and shows current promotions. A restaurant section filters by fish, meat, pizza, burger and kids area, and compares dish prices. Similar to a grocery price comparison app.">
+<meta name="claude:search" content="Ramo's Maresto is a mobile-first guide to Baku supermarkets and restaurants. Search the full catalogues of six supermarket chains, paste a shopping list to find the cheapest store for each item, and browse daily discounts. Browse thousands of Baku restaurants by name, category and nearby area, with ratings, phone, hours and full menus with prices, and compare a dish's price across restaurants. Black and turquoise design; like a grocery price comparison and a food delivery browser without ordering.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, quick, confident; a pocket helper for the weekly shop in Baku.
-   IDEA: a bazaar receipt (çek). Your list goes in, a perforated receipt comes out, split by market.
-   PICTURE: the list tool itself, the receipt glowing on a black field.
-   COLOUR and TYPE: black and turquoise, one palette in every theme; Unbounded for titles, Manrope for text.
-   LAYOUT: sticky top bar with three icon tabs and search; one column on phones, two above 900px. */
-:root{color-scheme:dark;--bg:#07090a;--paper:#11181a;--ink:#e9f7f5;--mute:#8aa3a1;
---nar:#1fd1c1;--nar2:#000000;--saf:#1fd1c1;--ok:#1fd1c1;--bad:#ff6b6b;--dk:#00211e;
---line:#22302f;--chip:#182325}
+/* Black + turquoise, one palette in every theme. Unbounded for titles, Manrope for text. */
+:root{color-scheme:dark;--bg:#07090a;--paper:#11181a;--paper2:#0c1214;--ink:#e9f7f5;--mute:#8aa3a1;--tq:#1fd1c1;--dk:#00211e;--bad:#ff6b6b;--line:#22302f;--chip:#182325;--gold:#ffd166}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:clamp(22px,4.6vw,32px)}h3{font-size:17px}
+h2{font-size:clamp(22px,4.4vw,32px)}h3{font-size:17px}
 a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
-.top{position:sticky;top:0;z-index:20;background:var(--nar2);border-bottom:1px solid #1fd1c133;color:#fff;padding:10px max(4vw,12px,calc((100% - 1240px)/2)) 0;box-shadow:0 6px 20px #0003}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;flex:none}
-.brand h1{font-size:19px;letter-spacing:-.01em}.brand small{display:block;font:600 12px Manrope;opacity:.8}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid #1fd1c133;padding:10px max(4vw,12px,calc((100% - 1240px)/2)) 0}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:38px;height:38px;flex:none}
+.brand h1{font-size:19px}.brand small{display:block;font:600 12px Manrope;color:var(--mute)}
 .srch{position:relative;margin:10px 0 8px}
-.srch input{width:100%;height:46px;border-radius:14px;border:0;padding:0 14px 0 42px;background:#ffffff1f;color:#fff;font-size:16px}
-.srch input::placeholder{color:#ffffffb0}.srch svg{position:absolute;left:13px;top:13px;opacity:.85}
+.srch input,.inp{width:100%;height:48px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px 0 42px;background:#ffffff14;font-size:16px}
+.srch input::placeholder,.inp::placeholder{color:#ffffff90}.srch>svg,.iw>svg{position:absolute;left:13px;top:14px;opacity:.85;pointer-events:none}
+.iw{position:relative}
 nav.tabs{display:flex;gap:4px}
-nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;text-decoration:none;font-weight:700;font-size:13px;border-radius:12px 12px 0 0;opacity:.78}
-nav.tabs a[aria-current]{background:var(--bg);color:var(--nar);opacity:1}
-main{}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;text-decoration:none;font-weight:700;font-size:13px;border-radius:12px 12px 0 0;color:#cfe}
+nav.tabs a[aria-current]{background:var(--bg);color:var(--tq)}
 .band{padding:clamp(18px,3.5vw,40px) max(4vw,14px,calc((100% - 1240px)/2))}
-.hero{background:radial-gradient(120% 90% at 85% 0%,#0f4a45 0%,#07201e 45%,#000 80%);color:#fff;padding-bottom:28px;border-bottom:1px solid #1fd1c133}
-.hero h2 b{color:var(--nar);font-weight:700}
-.hero p{margin:.4em 0 0;opacity:.9;max-width:60ch}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#0f4a45 0%,#07201e 45%,#000 80%);border-bottom:1px solid #1fd1c133}
+.hero h2 b{color:var(--tq)}
+.hero p{margin:.4em 0 0;max-width:62ch;color:#d5ecea}
 .grid2{display:grid;gap:18px;align-items:start;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.grid2{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
-.card{background:var(--paper);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line),0 10px 30px #3a0a1514}
-textarea{width:100%;min-height:190px;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);font-size:16px;resize:vertical}
-.btn{min-height:46px;border:0;border-radius:14px;padding:0 18px;font-weight:800;cursor:pointer;background:var(--saf);color:var(--dk);display:inline-flex;align-items:center;gap:8px}
-.btn.ghost{background:var(--chip);color:var(--ink)}
+.card{background:var(--paper);border-radius:18px;padding:16px;border:1px solid var(--line)}
+textarea{width:100%;min-height:180px;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);font-size:16px;resize:vertical}
+.btn{min-height:46px;border:0;border-radius:14px;padding:0 18px;font-weight:800;cursor:pointer;background:var(--tq);color:var(--dk);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.ghost{background:var(--chip);color:var(--ink)}.btn.sm{min-height:40px;padding:0 12px;font-size:14px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
 .note{font-size:13px;color:var(--mute)}
-.hero .note{color:#ffffffc0}
-.receipt{position:relative;background:#f4fbfa;color:#0b1716;--ink:#0b1716;--mute:#55706d;--line:#cfe3e0;--chip:#e3f2f0;--bad:#d03b3b;border-radius:6px;padding:18px 16px 22px;font-variant-numeric:tabular-nums;
- -webkit-mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) top/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 50% -1px/18px 100% repeat-x;box-shadow:0 10px 30px #0003}
-.rhead{text-align:center;border-bottom:2px dashed var(--line);padding:6px 0 10px;margin-bottom:8px}
-.rhead b{font-family:Unbounded;font-size:18px}
+.stamp{display:inline-flex;gap:6px;align-items:center;background:#ffffff1c;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}
+.receipt{position:relative;background:#f4fbfa;color:#0b1716;--ink:#0b1716;--mute:#55706d;--line:#cfe3e0;--chip:#e3f2f0;--bad:#c53030;border-radius:6px;padding:18px 16px 22px;font-variant-numeric:tabular-nums;
+ -webkit-mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 50% -1px/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 50% -1px/18px 100% repeat-x}
+.receipt .btn.ghost{background:#dff0ee;color:#0b1716}
+.rhead{text-align:center;border-bottom:2px dashed var(--line);padding:6px 0 10px;margin-bottom:8px}.rhead b{font-family:Unbounded;font-size:18px}
 .li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-bottom:1px dashed var(--line)}
 .li .nm{font-weight:700}.li .sub{grid-column:1/-1;font-size:13px;color:var(--mute)}
 .pr{font-weight:800;white-space:nowrap;text-align:right}
-.miss .nm{color:var(--bad)}.tag{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--chip);white-space:nowrap}
-.tag.fix{background:color-mix(in srgb,var(--saf) 28%,transparent)}.tag.no{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.miss .nm{color:var(--bad)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--chip);white-space:nowrap}
+.tag.fix{background:color-mix(in srgb,var(--tq) 30%,transparent)}.tag.no{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.tag.w{background:#ffd16640;color:inherit}
+.linkb{all:unset;cursor:pointer;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .sdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .total{display:flex;justify-content:space-between;font-family:Unbounded;font-size:20px;padding-top:12px}
 .grp{margin-top:14px;padding:12px;border-radius:12px;background:var(--chip)}
-.grp h3{display:flex;justify-content:space-between;gap:8px;font-size:15px}
-.grp ul{margin:6px 0 0;padding-left:18px}
+.grp h3{display:flex;justify-content:space-between;gap:8px;font-size:15px}.grp ul{margin:6px 0 0;padding-left:18px}
 .bars .b{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.2em;gap:8px;align-items:center;margin:7px 0;font-size:14px}
-.bars .t{height:12px;border-radius:99px;background:var(--chip);overflow:hidden}.bars .t i{display:block;height:100%;background:#3a5250;border-radius:99px}
-.bars .b.best .t i{background:var(--ok)}.bars .note{font-size:12px}.bars .v{text-align:right;font-weight:800;white-space:nowrap}
-.scroller{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
-.promo{scroll-snap-align:start;flex:0 0 min(240px,72vw);background:var(--paper);border-radius:16px;padding:14px;border:1px solid var(--line);position:relative}
-.promo .pct{position:absolute;top:10px;right:10px;background:var(--saf);color:var(--dk);font-weight:800;border-radius:10px;padding:2px 8px}
-.promo s{color:var(--mute)}.promo .new{font:700 22px Unbounded;color:var(--nar)}
-.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.bars .t{height:12px;border-radius:99px;background:#cfe3e0;overflow:hidden}.bars .t i{display:block;height:100%;background:#7fa19e;border-radius:99px}
+.bars .b.best .t i{background:#0fa597}.bars .v{text-align:right;font-weight:800;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.chips button{flex:none;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--paper);padding:0 14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chips button[aria-pressed=true]{background:var(--tq);color:var(--dk);border-color:var(--tq)}
+.chips button img{width:22px;height:22px;border-radius:6px;background:#fff}
+select{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:0 10px;font-size:16px;max-width:100%}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 .tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--paper);border-radius:18px;padding:14px;border:1px solid var(--line);display:flex;gap:12px;align-items:center;min-height:76px}
-.tile:focus-visible{outline:3px solid var(--saf)}
+.tile:hover{border-color:#1fd1c166}.tile:focus-visible{outline:3px solid var(--tq)}
+.tile b{display:block}.tile span{font-size:13px;color:var(--mute)}
 .av{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font:700 17px Unbounded;overflow:hidden;background:#fff}
-.av img{width:100%;height:100%;object-fit:cover;display:block}
-.tile b{display:block}.tile span{font-size:13px;color:var(--mute)}.tile .av{color:#fff;font-size:17px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
-.chips button{flex:none;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--paper);padding:0 14px;font-weight:700;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--nar);color:var(--dk);border-color:var(--nar)}
-select{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);padding:0 10px;font-size:16px}
-.sheet{position:fixed;inset:0;z-index:50;display:none;background:#0008;align-items:flex-end;justify-content:center}
+.av img{width:100%;height:100%;object-fit:contain;display:block}
+.av.big{width:64px;height:64px;border-radius:18px}
+/* catalogue / product rows */
+.plist{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.prow .av{width:36px;height:36px;border-radius:10px;font-size:13px}
+.prow .n{font-weight:700;line-height:1.3}.prow .n small{display:block;font-weight:600;color:var(--mute);font-size:12.5px}
+.prow .p{text-align:right;white-space:nowrap}.prow .p b{font:700 17px Unbounded;color:var(--tq)}.prow .p s{display:block;font-size:12.5px;color:var(--mute)}
+.prow.best{border-color:var(--tq)}
+.pct{background:var(--tq);color:var(--dk);font-weight:800;border-radius:8px;padding:1px 7px;font-size:12.5px}
+.scroller{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.promo{scroll-snap-align:start;flex:0 0 min(230px,70vw);background:var(--paper);border-radius:16px;padding:14px;border:1px solid var(--line);position:relative;display:flex;flex-direction:column;gap:6px}
+.promo .pct{position:absolute;top:12px;right:12px}
+.promo .new{font:700 22px Unbounded;color:var(--tq)}.promo s{color:var(--mute)}
+.promo .av{width:36px;height:36px;border-radius:10px}
+/* restaurants */
+.cats{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr))}
+.cat{all:unset;box-sizing:border-box;cursor:pointer;border-radius:18px;padding:14px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#123b38,#0b1a19);border:1px solid #1fd1c133}
+.cat svg{width:36px;height:36px;color:var(--tq)}.cat b{font-family:Unbounded;font-size:15px}.cat span{font-size:12.5px;color:var(--mute)}
+.cat[aria-pressed=true]{background:var(--tq);color:var(--dk)}.cat[aria-pressed=true] svg,.cat[aria-pressed=true] span{color:var(--dk)}
+.ctrl{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.ctrl{grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr)}}
+.rlist{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.rc{all:unset;box-sizing:border-box;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.rc:hover{border-color:#1fd1c166}.rc:focus-visible{outline:3px solid var(--tq)}
+.rc .nm{font-weight:800;font-size:16px;line-height:1.25}
+.rc .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mute)}
+.star{color:var(--gold);font-weight:800}
+.open{color:var(--tq);font-weight:800}.closed{color:var(--bad);font-weight:800}
+.sheet{position:fixed;inset:0;z-index:50;display:none;background:#000a;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
-.sheet .in{background:var(--paper);width:min(640px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 28px;animation:up .25s ease}
-@media(min-width:700px){.sheet{align-items:center}.sheet .in{border-radius:22px}}
+.sheet .in{background:var(--paper);width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px 28px;animation:up .25s ease}
+@media(min-width:760px){.sheet{align-items:center}.sheet .in{border-radius:22px}}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.sheet .in{animation:none}}
 .kv{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px;margin:14px 0}.kv dt{color:var(--mute);font-size:14px}.kv dd{margin:0;font-weight:600}
-.x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);cursor:pointer;font-size:20px}
+.x{float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);cursor:pointer;font-size:22px}
 .links{display:flex;flex-wrap:wrap;gap:8px}.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--chip);text-decoration:none;font-weight:700}
-.links a.main{background:var(--nar);color:var(--dk)}
-.sres{background:var(--paper);color:var(--ink);border-radius:14px;margin:-2px 0 10px;max-height:60vh;overflow:auto;display:none}
-.sres.on{display:block}.sres button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer}
-.sres button:focus-visible{background:var(--chip)}
+.links a.main{background:var(--tq);color:var(--dk)}
+.hours{display:grid;grid-template-columns:3em minmax(0,1fr);gap:2px 10px;font-size:14px}.hours .td{color:var(--tq);font-weight:800}
+details.mc{border-top:1px solid var(--line)}details.mc summary{cursor:pointer;padding:12px 0;font-weight:800;list-style:none;display:flex;justify-content:space-between}
+details.mc summary::after{content:'+';color:var(--tq)}details.mc[open] summary::after{content:'–'}
+.mi{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px}.mi b{white-space:nowrap}
+.sres{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:-2px 0 10px;max-height:65vh;overflow:auto;display:none}
+.sres.on{display:block}.sres h4{margin:0;padding:10px 14px 4px;font-size:12.5px;color:var(--mute)}
+.sres button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;width:100%;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;align-items:center}
+.sres button:hover,.sres button:focus-visible{background:var(--chip)}
 .view{display:none}.view.on{display:block}
 .empty{padding:26px;text-align:center;color:var(--mute)}
+.more{display:flex;justify-content:center;margin-top:14px}
+.prog{height:6px;border-radius:99px;background:var(--chip);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--tq);width:0}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(46%,150px),1fr));margin-top:16px}
+.kpis div{background:#ffffff10;border-radius:14px;padding:10px 12px}.kpis b{display:block;font:700 24px Unbounded;color:var(--tq)}.kpis span{font-size:13px;color:#cfe}
 footer{padding:24px max(4vw,14px) 40px;color:var(--mute);font-size:13px;text-align:center}
-.stamp{display:inline-flex;gap:6px;align-items:center;background:#ffffff26;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}
+.sec{margin-top:clamp(24px,4vw,40px)}
 </style>
 </head>
 <body>
 <header class="top">
  <div class="brand">
-  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="#1fd1c1"/><path d="M15 34V14h10a6 6 0 010 12h-10m9 0l8 8" fill="none" stroke="#00211e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="14" fill="#1fd1c1"/><path d="M15 34V14h10a6 6 0 010 12h-10m9 0l8 8" fill="none" stroke="#00211e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div><h1>Ramo's Maresto</h1><small>Bakıda market və restoran bələdçisi</small></div>
  </div>
  <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-  <input id="q" type="search" placeholder="Məhsul, market və ya restoran axtar" autocomplete="off" aria-label="Axtarış"></div>
- <div id="sres" class="sres" role="listbox"></div>
+  <input id="q" type="search" placeholder="Məhsul (yastıq, süd...) və ya restoran axtar" autocomplete="off" aria-label="Axtarış"></div>
+ <div id="sres" class="sres"></div>
  <nav class="tabs" aria-label="Bölmələr">
   <a href="#marketler" data-v="marketler"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>Marketlər</a>
   <a href="#restoranlar" data-v="restoranlar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3v8m-3-8v5a3 3 0 006 0V3M7 11v10M17 21V3c-2.5 1-4 4-4 8h4"/></svg>Restoranlar</a>
@@ -112,18 +143,19 @@ footer{padding:24px max(4vw,14px) 40px;color:var(--mute);font-size:13px;text-ali
  </nav>
 </header>
 <main>
+<!-- ================= MARKETLƏR ================= -->
 <section id="v-marketler" class="view">
  <div class="band hero">
   <h2>Siyahını at, <b>ən ucuz</b> marketi biz tapaq</h2>
-  <p>Bütün alış siyahını bir dəfəyə yapışdır. Səhv yazılışı düzəldirik, tapmadığımızı göstəririk, hər məhsul üçün ən ucuz marketi seçirik.</p>
+  <p>Altı marketin bütün kataloqu: <b id="ncat">…</b> məhsul. Siyahını bir dəfəyə yapışdır: səhv yazılışı düzəldirik, tapmadığımızı göstəririk, hər məhsul üçün ən ucuz marketi seçirik.</p>
   <p><span class="stamp" id="stamp">Qiymətlər yüklənir</span></p>
   <div class="grid2" style="margin-top:16px">
    <div class="card">
     <label for="list" style="font-weight:800">Alış siyahısı</label>
-    <textarea id="list" placeholder="Hər sətirdə bir məhsul, məsələn:&#10;2 sud&#10;corek&#10;1 kq kartop&#10;yumurda&#10;toyug filesi"></textarea>
+    <textarea id="list" placeholder="Hər sətirdə bir məhsul, məsələn:&#10;2 sud&#10;corek&#10;yastiq&#10;yumurda&#10;toyug filesi"></textarea>
     <div class="row" style="margin-top:10px">
      <button class="btn" id="go">Ən sərfəlini tap</button>
-     <button class="btn ghost" id="ex">Nümunə siyahı</button>
+     <button class="btn ghost" id="ex">Nümunə</button>
      <button class="btn ghost" id="clr">Təmizlə</button>
     </div>
     <p class="note">Sayı yaza bilərsən: "2 süd", "süd x2", "1.5 kq kartof". Siyahın bu cihazda yadda qalır.</p>
@@ -131,45 +163,93 @@ footer{padding:24px max(4vw,14px) 40px;color:var(--mute);font-size:13px;text-ali
    <div id="out"><div class="receipt"><div class="rhead"><b>Ramo's Maresto</b><div class="note">Çek burada çıxacaq</div></div><div class="empty">Siyahını yazıb "Ən sərfəlini tap" düyməsinə bas.</div></div></div>
   </div>
  </div>
- <div class="band">
-  <div class="row" style="justify-content:space-between"><h2>Son endirimlər</h2><div class="row"><button class="btn ghost" id="pp" aria-label="Əvvəlki">‹</button><button class="btn ghost" id="pn" aria-label="Növbəti">›</button></div></div>
-  <div class="scroller" id="promos" tabindex="0"></div>
+
+ <div class="band" id="katalog">
+  <div class="row sp"><h2>Kataloqda axtar</h2><span class="note" id="catinfo"></span></div>
+  <div class="ctrl" style="margin-top:12px">
+   <div class="iw"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="inp" id="cq" type="search" placeholder="Məsələn: yastıq, pampers 4, zeytun yağı" aria-label="Kataloqda axtar"></div>
+   <select id="csort" aria-label="Sırala"><option value="p">Ucuzdan bahaya</option><option value="m">Uyğunluğa görə</option><option value="d">Endirim faizinə görə</option></select>
+   <label class="row note"><input type="checkbox" id="conly"> Yalnız endirimlilər</label>
+  </div>
+  <div class="chips" id="cstores" style="margin-top:10px"></div>
+  <p class="note" id="cfix"></p>
+  <div class="plist" id="cres"></div>
+  <div class="more"><button class="btn ghost" id="cmore" hidden>Daha çox göstər</button></div>
+ </div>
+
+ <div class="band" style="padding-top:0">
+  <div class="row sp"><h2>Son endirimlər</h2><div class="row"><button class="btn ghost sm" id="pp" aria-label="Əvvəlki">‹</button><button class="btn ghost sm" id="pn" aria-label="Növbəti">›</button></div></div>
+  <div class="chips" id="pstores" style="margin-top:10px"></div>
+  <div class="scroller" id="promos" tabindex="0" aria-label="Endirimlər"></div>
   <p class="note" id="pnote"></p>
  </div>
+
  <div class="band" style="padding-top:0">
-  <h2>Marketlər</h2><p class="note">Üzərinə bas: haqqında, ünvan, əlaqə, sosial media, ən yaxın filial.</p>
+  <h2>Marketlər</h2><p class="note">Üzərinə bas: haqqında, əlaqə, Instagram, kampaniyalar, ən yaxın filial.</p>
   <div class="tiles" id="stores"></div>
  </div>
 </section>
 
+<!-- ================= RESTORANLAR ================= -->
 <section id="v-restoranlar" class="view">
- <div class="band">
-  <h2>Restoranlar</h2>
-  <div class="chips" id="rchips" style="margin-top:12px"></div>
-  <div class="tiles" id="rests" style="margin-top:8px"></div>
-  <p class="note">Ünvan, nömrə, reytinq (Wolt istifadəçilərinin 10 ballıq qiyməti) və menyu qiymətləri restoranların Wolt səhifələrindəndir. Restoranda qiymət bir az fərqli ola bilər.</p>
+ <div class="band hero">
+  <h2>Bakının <b id="nrest">…</b> restoranı, bir yerdə</h2>
+  <p>Adla axtar, kateqoriya seç, yaxınlığındakıları tap. Reytinq, nömrə, iş saatı, tam menyu və qiymətlər. Sifariş yoxdur, sadəcə seçim.</p>
+  <div class="ctrl" style="margin-top:16px">
+   <div class="iw"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="inp" id="rq" type="search" placeholder="Restoranın adı, məsələn: Mangal, Sushi, KFC" aria-label="Restoran axtar"></div>
+   <select id="rloc" aria-label="Harada olduğunu seç"><option value="">Yerini seç (yaxınlıq üçün)</option></select>
+   <select id="rsort" aria-label="Sırala"><option value="r">Reytinqə görə</option><option value="d">Yaxınlığa görə</option><option value="v">Rəy sayına görə</option><option value="c">Ucuzdan bahaya</option><option value="n">Ada görə</option></select>
+  </div>
+  <div class="row" style="margin-top:10px">
+   <label class="row note"><input type="checkbox" id="ropen"> İndi açıqdır</label>
+   <label class="row note"><input type="checkbox" id="rgood"> Reytinq 9+</label>
+   <button class="btn ghost sm" id="rlink">Xəritə linki ilə yer göstər</button>
+  </div>
+  <div id="rlinkbox" hidden style="margin-top:10px"><div class="row"><input class="inp" id="rlinkin" style="padding-left:14px;flex:1 1 260px" placeholder="Google Maps linkini və ya 40.40, 49.86 yapışdır" aria-label="Xəritə linki"><button class="btn sm" id="rlinkgo">Təsdiqlə</button></div><p class="note" id="rlinkmsg">Google Maps-də olduğun yeri aç, "Paylaş" → linki kopyala və bura yapışdır.</p></div>
+  <div class="kpis" id="rkpi"></div>
  </div>
- <div class="band" style="padding-top:0">
+ <div class="band">
+  <h2>Kateqoriyalar</h2>
+  <div class="cats" id="rcats" style="margin-top:12px"></div>
+ </div>
+ <div class="band" style="padding-top:0" id="rlistband">
+  <div class="row sp"><h2 id="rtitle">Ən yüksək reytinqlilər</h2><span class="note" id="rcount"></span></div>
+  <div class="rlist" id="rlist" style="margin-top:12px"></div>
+  <div class="more"><button class="btn ghost" id="rmore" hidden>Daha çox göstər</button></div>
+ </div>
+ <div class="band" style="padding-top:0" id="dishband">
   <div class="card">
-   <h2>Qiymət müqayisəsi</h2>
-   <div class="row" style="margin:12px 0"><label for="dish" class="note">Yemək</label><select id="dish"></select></div>
-   <div class="bars" id="cmp"></div>
-   <p class="note" id="cmpn">Hər restoranın Wolt menyusundakı ən ucuz uyğun yemək, AZN. Turkuaz xətt ən ucuzdur.</p>
+   <h2>Yemək qiymətini müqayisə et</h2>
+   <p class="note">Bir yeməyin adını yaz, bütün restoranların menyusunda axtarıb ən ucuzdan bahaya düzək. Yer seçmisənsə, yaxınlıqdakılar üstdə.</p>
+   <div class="row" style="margin-top:10px"><div class="iw" style="flex:1 1 260px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="inp" id="dq" type="search" placeholder="Məsələn: lülə kabab, margarita, cheeseburger" aria-label="Yemək"></div>
+    <select id="drad" aria-label="Məsafə"><option value="0">Bütün şəhər</option><option value="2">2 km-dək</option><option value="5">5 km-dək</option><option value="10">10 km-dək</option></select>
+    <button class="btn" id="dgo">Müqayisə et</button></div>
+   <div class="prog" id="dprog" hidden><i></i></div>
+   <div id="dres" class="plist" style="margin-top:12px"></div>
   </div>
  </div>
 </section>
 
+<!-- ================= DİGƏR ================= -->
 <section id="v-diger" class="view">
  <div class="band">
   <h2>Digər</h2>
   <div class="tiles" style="margin-top:14px" id="near"></div>
  </div>
  <div class="band" style="padding-top:0">
-  <div class="card">
-   <h3>Qiymətlər haradan gəlir</h3>
-   <p id="dsrc"></p>
-   <p>Hər marketin yanında qiymətin haradan götürüldüyü yazılır. Hər məhsul üçün həmin marketdəki ən ucuz uyğun variant seçilir və çekdə dəqiq adı yazılır ki, rəfdə eyni məhsulu tapasan.</p>
-   <p>Qiymətlər marketlərin <b>öz rəsmi saytlarından</b> götürülür: arazmarket.az, bazarstore.az, neptun.az, oba.az və Bravo-nun rəsmi onlayn mağazası (Bravo Online). Tamstore-un saytında qiymət yoxdur, ona görə onun qiymətləri Wolt-dandır və <b>"Wolt qiyməti"</b> nişanı ilə göstərilir; rəfdəki qiymətdən baha ola bilər. Rəsmi saytda tapılmayan məhsul həmin marketdə göstərilmir. Onlayn qiymət ilə mağaza qiyməti arasında kiçik fərq ola bilər.</p>
+  <div class="grid2">
+   <div class="card">
+    <h3>Qiymətlər haradan gəlir</h3>
+    <p id="dsrc"></p>
+    <p>Market qiymətləri hər səhər marketlərin <b>öz rəsmi saytlarından</b> yığılır: arazmarket.az, bazarstore.az, oba.az və Bravo-nun rəsmi onlayn mağazası (Bravo Online). Neptun-un saytı xarici serverlərə cavab vermir, Tamstore-un saytında qiymət yoxdur; bu ikisinin qiymətləri Wolt-dandır və <b>"Wolt qiyməti"</b> nişanı ilə göstərilir, rəfdə ucuz ola bilər.</p>
+    <p>Endirimlər marketlərin öz saytlarındakı köhnə və yeni qiymətdən hesablanır. Instagram-dakı kampaniya postlarını avtomatik oxumaq mümkün deyil (Instagram girişsiz baxmağa icazə vermir), ona görə hər marketin səhifəsində Instagram və kampaniya səhifəsinə birbaşa keçid var.</p>
+   </div>
+   <div class="card">
+    <h3>Restoran məlumatı haradan gəlir</h3>
+    <p id="rsrc"></p>
+    <p>Restoranların siyahısı, ünvanı, koordinatı, reytinqi (Wolt istifadəçilərinin 10 ballıq qiyməti), nömrəsi, iş saatları və menyusu Wolt-un açıq səhifələrindəndir. Restoranda qiymət bir az fərqli ola bilər. Uşaq məkanı haqqında heç bir açıq mənbədə məlumat yoxdur.</p>
+    <p>Bu səhifə brauzerin yer (GPS) icazəsini ala bilmir. Ona görə yaxınlıq üçün metro/məhəllə seçirsən və ya Google Maps linkini yapışdırırsan. Seçimin bu cihazda yadda qalır.</p>
+   </div>
   </div>
  </div>
 </section>
@@ -183,126 +263,265 @@ footer{padding:24px max(4vw,14px) 40px;color:var(--mute);font-size:13px;text-ali
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const azn=n=>n.toFixed(2)+' ₼';
+const azn=n=>(+n).toFixed(2)+' ₼';
 const gmap=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-const CATS=[['all','Hamısı'],['fish','Balıq'],['meat','Ət'],['pizza','Pizza'],['burger','Burger'],['kids','Uşaq məkanı var'],['nokids','Uşaq məkanı yoxdur']];
-let STORES=[],SBY={},RESTS=[],DISH={};
-const av=(x)=>x.logo?`<span class="av"><img src="${esc(x.logo)}" alt="${esc(x.name)} loqosu"></span>`:`<span class="av" style="background:${esc(x.c||'#1fd1c1')}">${esc(x.name[0])}</span>`;
-const tel=p=>p&&/^\+994\d{9}$/.test(p)?p:'';
-function derive(){STORES=D.stores;SBY=Object.fromEntries(STORES.map(s=>[s.id,s]));RESTS=D.restaurants;DISH={};
- for(const r of RESTS)for(const [k,v] of Object.entries(r.dishes||{}))(DISH[k]??={})[r.id]=v;
- for(const k of Object.keys(DISH))if(Object.keys(DISH[k]).length<2)delete DISH[k]}
-let D=JSON.parse($('#seed').textContent);
-const store={get(k,d){try{return localStorage.getItem(k)??d}catch{return d}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-
-// ---------- fuzzy matching ----------
-const AZ={'ə':'e','ı':'i','ö':'o','ü':'u','ş':'s','ç':'c','ğ':'g','İ':'i','I':'i'};
-const norm=s=>s.replace(/[əıöüşçğİI]/g,c=>AZ[c]).toLowerCase().replace(/[^a-zа-яё0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
-function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m||n;let p=[...Array(n+1).keys()],c=[];for(let i=1;i<=m;i++){c=[i];for(let j=1;j<=n;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));}p=c}return p[n]}
+const gdir=(la,lo)=>`https://www.google.com/maps/dir/?api=1&destination=${la},${lo}`;
+const tel=p=>{p=String(p||'').replace(/[\s()-]/g,'');return /^\+994\d{9}$/.test(p)?p:''};
+const ls={get(k,d){try{return localStorage.getItem(k)??d}catch{return d}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const AZ={'ə':'e','ı':'i','ö':'o','ü':'u','ş':'s','ç':'c','ğ':'g','İ':'i','I':'i','Ə':'e','Ö':'o','Ü':'u','Ş':'s','Ç':'c','Ğ':'g'};
+const norm=s=>String(s||'').replace(/[əıöüşçğİIƏÖÜŞÇĞ]/g,c=>AZ[c]).toLowerCase().replace(/[^a-zа-яё0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return m||n;let p=[...Array(n+1).keys()],c;for(let i=1;i<=m;i++){c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 const sim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length);
+const STOREINFO={
+ araz:{ig:'arazsupermarket',fb:'arazsupermarket',camp:'https://arazmarket.az/az'},
+ bazarstore:{ig:'bazarstore_supermarket',fb:'bazarstoresupermarket',camp:'https://bazarstore.az/endirimli-m%C9%99hsullar'},
+ bravo:{ig:'bravosupermarketaz',fb:'BravoSupermarketAz',camp:'https://www.bravosupermarket.az/special-offers/'},
+ neptun:{ig:'neptunsupermarket',camp:'https://neptun.az/'},
+ oba:{ig:'obamarketler',fb:'obamarket.az',camp:'https://oba.az/products/'},
+ tamstore:{ig:'tamstore.az',fb:'tamstoremarket',camp:'https://www.tamstore.az/az/kampaniyalar'}};
+
+let D=JSON.parse($('#seed').textContent),STORES=[],SBY={},CAT=null,R=null,LOGO={},MENU={};
+const isWolt=sid=>/Wolt/.test((CAT?.stores?.[sid]?.src)||SBY[sid]?.src||'');
+const av=(x,cls='')=>x.logo?`<span class="av ${cls}"><img src="${esc(x.logo)}" alt=""></span>`:`<span class="av ${cls}" style="background:${esc(x.c||'#1fd1c1')}">${esc((x.name||'?')[0])}</span>`;
+function derive(){STORES=D.stores.map(s=>({...s,...STOREINFO[s.id]}));SBY=Object.fromEntries(STORES.map(s=>[s.id,s]));buildIdx()}
+
+/* ---------- curated basics (exact comparable products) ---------- */
 let IDX=[];
 function buildIdx(){IDX=[];for(const p of D.products)for(const a of [p.name,...p.aliases])IDX.push({p,a:norm(a)})}
-function parse(line){
- let t=line.replace(/^\s*(?:[-•*·]+|\d+[.)](?!\d))\s*/,'').trim();
- let qty=1,m;
- if(m=t.match(/^(\d+(?:[.,]\d+)?)\s*(kq|kg|kilo|l|litr|ed|əd|ədəd|eded|dene|dənə|x|ш?т)?\.?\s+(.+)$/i)){qty=parseFloat(m[1].replace(',','.'));t=m[3]}
+function parse(line){let t=line.replace(/^\s*(?:[-•*·]+|\d+[.)](?!\d))\s*/,'').trim(),qty=1,m;
+ if(m=t.match(/^(\d+(?:[.,]\d+)?)\s*(kq|kg|kilo|l|litr|ed|əd|ədəd|eded|dene|dənə|x|шт)?\.?\s+(.+)$/i)){qty=parseFloat(m[1].replace(',','.'));t=m[3]}
  else if(m=t.match(/^(.+?)\s*[x×*]\s*(\d+(?:[.,]\d+)?)$/i)){qty=parseFloat(m[2].replace(',','.'));t=m[1]}
- else if(m=t.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(kq|kg|l|litr|əd|ed|ədəd|dənə|dene)?$/i)){qty=parseFloat(m[2].replace(',','.'));t=m[1]}
- return{qty:qty>0&&qty<100?qty:1,text:t.trim()}
-}
-function match(text){
- const q=norm(text);if(!q)return null;let best=null,score=0,bex=false;
+ else if(m=t.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(kq|kg|l|litr|əd|ed|ədəd|dənə|dene)$/i)){qty=parseFloat(m[2].replace(',','.'));t=m[1]}
+ return{qty:qty>0&&qty<100?qty:1,text:t.trim()}}
+function matchBasic(text){const q=norm(text);if(!q)return null;let best=null,score=0,bex=false;
  for(const {p,a} of IDX){let s,ex=false;
-  if(q===a){s=1;ex=true}
-  else if(a.length>=3&&(` ${q} `.includes(` ${a} `))){s=.9-(q.length-a.length)*.01;ex=true}
-  else{s=sim(q,a);for(const w of q.split(' '))if(w.length>=3)s=Math.max(s,sim(w,a)-.04)}
+  if(q===a){s=1;ex=true}else if(a.length>=3&&` ${q} `.includes(` ${a} `)&&q.split(' ').length<=2){s=.9-(q.length-a.length)*.01;ex=true}
+  else s=sim(q,a);
   if(s>score){score=s;best=p;bex=ex}}
- return score>=.7?{p:best,score,exact:bex||score>=.94}:null;
-}
-// ---------- shopping list ----------
-function run(){
- const raw=$('#list').value;store.set('rm_list',raw);
- const lines=raw.split(/\n|,|;/).map(s=>s.trim()).filter(Boolean);
+ return score>=.78?{p:best,score,exact:bex||score>=.94}:null}
+
+/* ---------- full catalogue search ---------- */
+let CI=[],VOC=new Map();
+function prepCat(){CI=CAT.items.map((r,i)=>({s:r[0],n:r[1],p:r[2],o:r[3],c:CAT.cats[r[4]]||'',k:' '+norm(r[1])+' '}));
+ VOC=new Map();for(const it of CI)for(const w of it.k.split(' '))if(w.length>=3)VOC.set(w,(VOC.get(w)||0)+1);
+ $('#ncat').textContent=CI.length.toLocaleString('az');$('#catinfo').textContent=`${CI.length.toLocaleString('az')} məhsul · ${CAT.updated} ${CAT.time||''}`}
+const SYN={pampers:'usaq bezi',memmi:'usaq bezi',fairy:'qabyuyan',ferri:'qabyuyan',tualet:'tualet kagizi',salfetka:'salfet',moloko:'sud',xleb:'corek',kartop:'kartof',kartoska:'kartof',yumurda:'yumurta',makarona:'makaron',podushka:'yastiq',yastix:'yastiq'};
+function fixTokens(q){const out=[],fixed=[];for(let w of norm(q).split(' ').filter(Boolean)){if(SYN[w]){const s=SYN[w];out.push(...s.split(' '));if(s!==w)fixed.push([w,s]);continue}
+  if(w.length<3||/^\d/.test(w)){out.push(w);continue}
+  let ok=false;for(const v of VOC.keys())if(v.startsWith(w)){ok=true;break}
+  if(ok){out.push(w);continue}
+  let best=null,bs=0;const lim=w.length<=5?1:2;for(const [v,c] of VOC){if(Math.abs(v.length-w.length)>2)continue;const d=lev(w,v.slice(0,Math.max(w.length,Math.min(v.length,w.length+1))));if(d<=lim){const s=c/(1+d*50);if(s>bs){bs=s;best=v}}}
+  if(best){out.push(best);fixed.push([w,best])}else out.push(w)}
+ return{toks:out,fixed}}
+function catSearch(q,{stores=null,onlyDisc=false}={}){const {toks,fixed}=fixTokens(q);if(!toks.length)return{res:[],fixed};
+ const res=[];for(const it of CI){if(stores&&!stores.has(it.s))continue;if(onlyDisc&&!it.o)continue;let sc=0,ok=true;
+  for(const t of toks){const i=it.k.indexOf(' '+t);if(i<0){ok=false;break}sc+=(i===0?3:1)+(it.k.startsWith(' '+t+' ',i)?1:0)}
+  if(ok)res.push({...it,sc})}
+ return{res,fixed,toks}}
+
+/* ---------- shopping list ---------- */
+function run(){const raw=$('#list').value;ls.set('rm_list',raw);
+ const lines=raw.split(/\n|;/).map(s=>s.trim()).filter(Boolean);
  if(!lines.length){$('#out').innerHTML=receipt('<div class="empty">Siyahı boşdur.</div>');return}
- const rows=lines.map(l=>{const {qty,text}=parse(l);const m=match(text);if(!m||!Object.keys(m.p.prices).some(k=>SBY[k]))return{l,text,qty};
-  const opts=Object.entries(m.p.prices).filter(([k])=>SBY[k]).sort((a,b)=>a[1]-b[1]);return{l,text,qty,m,opts}});
- const found=rows.filter(r=>r.m);let total=0;const groups={};
- for(const r of found){const [sid,pr]=r.opts[0];total+=pr*r.qty;(groups[sid]??=[]).push(r)}
- const singles=STORES.map(s=>{let sum=0,miss=0;for(const r of found){const v=r.m.p.prices[s.id];if(v==null)miss++;else sum+=v*r.qty}return{s,sum,miss}}).filter(x=>found.length).sort((a,b)=>a.miss-b.miss||a.sum-b.sum);
- let h=rows.map(r=>{if(!r.m)return`<div class="li miss"><span class="nm">${esc(r.text)}</span><span class="tag no">tapılmadı</span><span class="sub">Bu məhsulu tapa bilmədik. Başqa cür yazmağa çalış.</span></div>`;
-  const [sid,pr]=r.opts[0],s=SBY[sid],alt=r.opts.slice(1,4).map(([i,v])=>`${esc(SBY[i]?.name||i)} ${azn(v)}${/Wolt/.test(SBY[i]?.src||'')?' (Wolt)':''}`).join(' · ');
-  const fix=!r.m.exact?` <span class="tag fix">"${esc(r.text)}" → düzəldildi</span>`:'';
-  return`<div class="li"><span class="nm">${r.qty!==1?esc(r.qty)+' × ':''}${esc(r.m.p.name)} <span class="note">${esc(r.m.p.unit)}</span>${fix}</span><span class="pr">${azn(pr*r.qty)}</span><span class="sub"><span class="sdot" style="background:${esc(s.c)}"></span><b>${esc(s.name)}</b> ${azn(pr)}${/Wolt/.test(s.src||'')?' <span class="tag fix">Wolt qiyməti</span>':''}${r.m.p.items?.[sid]?' · '+esc(r.m.p.items[sid]):''}${alt?'<br>Digər: '+alt:''}</span></div>`}).join('');
+ const rows=lines.map(l=>{const {qty,text}=parse(l);const b=matchBasic(text);
+  if(b){const opts=Object.entries(b.p.prices).filter(([k])=>SBY[k]).sort((x,y)=>x[1]-y[1]);if(opts.length)return{text,qty,kind:'b',name:b.p.name,unit:b.p.unit,fixed:!b.exact,opts:opts.map(([s,p])=>({s,p,n:b.p.items?.[s]||''}))}}
+  if(CI.length){const {res,fixed}=catSearch(text);if(res.length){const per={};for(const it of res){const c=per[it.s];if(!c||it.sc>c.sc+1||(it.sc>=c.sc-1&&it.p<c.p))per[it.s]=it}
+   const opts=Object.values(per).sort((x,y)=>x.p-y.p).map(it=>({s:it.s,p:it.p,n:it.n}));return{text,qty,kind:'c',name:text,fixed:fixed.length>0,fixWhat:fixed.map(f=>f[1]).join(' '),opts,count:res.length}}}
+  return{text,qty}});
+ const found=rows.filter(r=>r.opts);let total=0;const groups={};
+ for(const r of found){const o=r.opts[0];total+=o.p*r.qty;(groups[o.s]??=[]).push(r)}
+ let h=rows.map((r,i)=>{if(!r.opts)return`<div class="li miss"><span class="nm">${esc(r.text)}</span><span class="tag no">tapılmadı</span><span class="sub">Heç bir marketin kataloqunda tapa bilmədik. Başqa cür yazmağa çalış.</span></div>`;
+  const o=r.opts[0],s=SBY[o.s],alt=r.opts.slice(1,4).map(x=>`${esc(SBY[x.s]?.name||x.s)} ${azn(x.p)}${isWolt(x.s)?' (Wolt)':''}`).join(' · ');
+  const fix=r.fixed?` <span class="tag fix">"${esc(r.text)}" → ${esc(r.kind==='b'?r.name:r.fixWhat)}</span>`:'';
+  return`<div class="li"><span class="nm">${r.qty!==1?esc(r.qty)+' × ':''}${esc(r.name)} <span class="note">${esc(r.unit||'')}</span>${fix}</span><span class="pr">${azn(o.p*r.qty)}</span><span class="sub"><span class="sdot" style="background:${esc(s.c)}"></span><b>${esc(s.name)}</b> ${azn(o.p)}${isWolt(o.s)?' <span class="tag w">Wolt qiyməti</span>':''}${o.n?' · '+esc(o.n):''}${alt?'<br>Digər: '+alt:''}${r.kind==='c'?`<br><button class="linkb" data-vq="${esc(r.text)}">Bütün ${r.count} variantı gör</button> <span>(ölçü və çəkiyə bax)</span>`:''}</span></div>`}).join('');
  h+=`<div class="total"><span>Cəmi</span><span>${azn(total)}</span></div><p class="note">${found.length} məhsul tapıldı${rows.length-found.length?`, ${rows.length-found.length} tapılmadı`:''}. Hər məhsul ən ucuz marketdən.</p>`;
- h+='<h3 style="margin-top:16px">Harada nə alım</h3>'+Object.entries(groups).sort((a,b)=>b[1].length-a[1].length).map(([sid,rs])=>{const s=SBY[sid];return`<div class="grp"><h3><span><span class="sdot" style="background:${esc(s.c)}"></span>${esc(s.name)}</span><span>${azn(rs.reduce((t,r)=>t+r.m.p.prices[sid]*r.qty,0))}</span></h3><ul>${rs.map(r=>`<li>${esc(r.m.p.name)}${r.qty!==1?' × '+esc(r.qty):''}</li>`).join('')}</ul></div>`}).join('');
- if(singles.length){const b=singles[0];h+=`<div class="grp"><h3>Hamısını bir marketdən alsan</h3><div class="bars">${singles.slice(0,5).map((x,i)=>`<div class="b ${i?'':'best'}"><span>${esc(x.s.name)}${x.miss?` <span class="note">(${x.miss} yox)</span>`:''}</span><span class="t"><i style="width:${Math.round(100*x.sum/Math.max(...singles.map(y=>y.sum)))}%"></i></span><span class="v">${azn(x.sum)}</span></div>`).join('')}</div><p class="note">Bir yerə getmək istəsən: <b>${esc(b.s.name)}</b>. Bölüb alsan qənaət: <b>${azn(Math.max(0,b.sum-total))}</b>${b.miss?' (bəzi məhsullar orada yoxdur)':''}.</p></div>`}
+ h+='<h3 style="margin-top:16px">Harada nə alım</h3>'+Object.entries(groups).sort((a,b)=>b[1].length-a[1].length).map(([sid,rs])=>{const s=SBY[sid];return`<div class="grp"><h3><span><span class="sdot" style="background:${esc(s.c)}"></span>${esc(s.name)}</span><span>${azn(rs.reduce((t,r)=>t+r.opts[0].p*r.qty,0))}</span></h3><ul>${rs.map(r=>`<li>${esc(r.opts[0].n||r.name)}${r.qty!==1?' × '+esc(r.qty):''}</li>`).join('')}</ul></div>`}).join('');
+ const singles=STORES.map(s=>{let sum=0,miss=0;for(const r of found){const o=r.opts.find(x=>x.s===s.id);if(!o)miss++;else sum+=o.p*r.qty}return{s,sum,miss}}).sort((a,b)=>a.miss-b.miss||a.sum-b.sum);
+ if(found.length){const b=singles[0],mx=Math.max(...singles.map(y=>y.sum),1);h+=`<div class="grp"><h3>Hamısını bir marketdən alsan</h3><div class="bars">${singles.map((x,i)=>`<div class="b ${i?'':'best'}"><span>${esc(x.s.name)}${x.miss?` <span class="note">(${x.miss} yox)</span>`:''}</span><span class="t"><i style="width:${Math.round(100*x.sum/mx)}%"></i></span><span class="v">${azn(x.sum)}</span></div>`).join('')}</div><p class="note">Bir yerə getmək istəsən: <b>${esc(b.s.name)}</b>. Bölüb alsan qənaət: <b>${azn(Math.max(0,b.sum-total))}</b>${b.miss?' (bəzi məhsullar orada yoxdur)':''}.</p></div>`}
  h+=`<div class="row" style="margin-top:14px"><button class="btn ghost" id="cp">Siyahını kopyala</button><span class="note" id="cpm"></span></div>`;
  $('#out').innerHTML=receipt(h);
- $('#cp').onclick=async()=>{const t=Object.entries(groups).map(([sid,rs])=>`${SBY[sid].name}:\n`+rs.map(r=>`- ${r.m.p.name}${r.qty!==1?' x'+r.qty:''} (${azn(r.m.p.prices[sid]*r.qty)})`).join('\n')).join('\n\n')+(rows.some(r=>!r.m)?'\n\nTapılmadı: '+rows.filter(r=>!r.m).map(r=>r.text).join(', '):'')+`\n\nCəmi: ${azn(total)}`;
-  try{await navigator.clipboard.writeText(t);$('#cpm').textContent='Kopyalandı'}catch{$('#cpm').textContent='Kopyalamaq alınmadı'}};
-}
-const receipt=b=>`<div class="receipt"><div class="rhead"><b>Ramo's Maresto</b><div class="note">${new Date().toLocaleDateString('az-AZ')} · ${D.source==='sample'?'təxmini qiymətlər':'qiymətlər '+esc(D.updated)}</div></div>${b}</div>`;
+ $('#cp').onclick=async()=>{const t=Object.entries(groups).map(([sid,rs])=>`${SBY[sid].name}:\n`+rs.map(r=>`- ${r.opts[0].n||r.name}${r.qty!==1?' x'+r.qty:''} (${azn(r.opts[0].p*r.qty)})`).join('\n')).join('\n\n')+(rows.some(r=>!r.opts)?'\n\nTapılmadı: '+rows.filter(r=>!r.opts).map(r=>r.text).join(', '):'')+`\n\nCəmi: ${azn(total)}`;
+  try{await navigator.clipboard.writeText(t);$('#cpm').textContent='Kopyalandı'}catch{$('#cpm').textContent='Kopyalamaq alınmadı'}}}
+const receipt=b=>`<div class="receipt"><div class="rhead"><b>Ramo's Maresto</b><div class="note">${new Date().toLocaleDateString('az-AZ')} · qiymətlər ${esc(CAT?.updated||D.updated)}</div></div>${b}</div>`;
 
-// ---------- renderers ----------
-function renderMarkets(){
- $('#stamp').textContent=D.source==='sample'?`Nümunə (təxmini) qiymətlər · ${D.updated}`:`Real qiymətlər · ${D.updated} · mənbə hər marketin yanında yazılıb`;
- $('#fupd').textContent='Qiymət bazası: '+D.updated;
- $('#promos').innerHTML=D.promos.map(x=>{const p=D.products.find(y=>y.id===x.product),s=SBY[x.store];if(!p||!s)return'';
-  return`<article class="promo"><span class="pct">−${esc(x.pct)}%</span><div class="note">${av(s)}<b style="display:block;margin-top:8px">${esc(x.name||p.name)}</b><div><span class="new">${azn(+x.new)}</span> <s>${azn(+x.old)}</s></div></article>`}).join('')||'<div class="empty">Hazırda endirim yoxdur.</div>';
- $('#pnote').textContent=D.source==='sample'?'Nümunə endirimlər.':`Real endirimlər (köhnə və yeni qiymət), ${D.updated} tarixinə. Mənbə: ${D.source}.`;
- $('#stores').innerHTML=STORES.map(s=>{const n=D.products.filter(p=>p.prices[s.id]!=null).length;return`<button class="tile" data-s="${esc(s.id)}">${av(s)}<span><b>${esc(s.full)}</b><span>${n} məhsul · ${esc(s.src||'')}</span></span></button>`}).join('');
-}
-let rcat='all';
-function renderRests(){
- $('#rchips').innerHTML=CATS.map(([k,v])=>`<button data-c="${k}" aria-pressed="${k===rcat}">${v}</button>`).join('');
- const list=RESTS.filter(r=>rcat==='all'||(rcat==='kids'?r.kids===true:rcat==='nokids'?r.kids===false:r.cat.includes(rcat)));
- $('#rests').innerHTML=list.map(r=>`<button class="tile" data-r="${esc(r.id)}">${av(r)}<span><b>${esc(r.name)}</b><span>${r.cat.map(c=>CATS.find(x=>x[0]===c)[1]).join(', ')}${r.score?' · ★ '+esc(r.score)+'/10':''} · ${'₼'.repeat(r.price_range||2)}${r.kids?' · uşaq məkanı':''}</span></span></button>`).join('')||(rcat==='kids'||rcat==='nokids'?'<div class="empty">Uşaq məkanı məlumatı hələ toplanmayıb. Restorana zəng edib soruşmaq olar.</div>':'<div class="empty">Bu kateqoriyada restoran yoxdur.</div>');
-}
-function renderCmp(){const d=DISH[$('#dish').value];if(!d){$('#cmp').innerHTML='<div class="empty">Məlumat yoxdur</div>';return}const e=Object.entries(d).sort((a,b)=>a[1].p-b[1].p),mx=e.at(-1)[1].p;
- $('#cmp').innerHTML=e.map(([id,v],i)=>`<div class="b ${i?'':'best'}"><span>${esc(RESTS.find(r=>r.id===id)?.name||id)}<br><span class="note">${esc(v.n)}</span></span><span class="t"><i style="width:${Math.round(100*v.p/mx)}%"></i></span><span class="v">${azn(v.p)}</span></div>`).join('')+`<p class="note">Fərq: ən ucuz ilə ən baha arasında ${azn(mx-e[0][1].p)}.</p>`}
+/* ---------- catalogue UI ---------- */
+let cStores=new Set(),cShown=40,cLast=[];
+const prow=(it,best)=>{const s=SBY[it.s]||{name:it.s};const pc=it.o?Math.round(100*(it.o-it.p)/it.o):0;return`<div class="prow ${best?'best':''}">${av(s)}<div class="n">${esc(it.n)}<small>${esc(s.name)}${it.c?' · '+esc(it.c):''}${isWolt(it.s)?' · <span class="tag w">Wolt qiyməti</span>':''}</small></div><div class="p"><b>${azn(it.p)}</b>${it.o?`<s>${azn(it.o)}</s> <span class="pct">−${pc}%</span>`:''}</div></div>`};
+function renderCat(reset=true){const q=$('#cq').value.trim();if(reset)cShown=40;
+ if(!CI.length){$('#cres').innerHTML='<div class="empty">Kataloq yüklənir…</div>';return}
+ if(q.length<2&&!$('#conly').checked){$('#cres').innerHTML='<div class="empty">Axtarmaq istədiyin məhsulu yaz. Məsələn: yastıq, ədyal, kofe, şampun.</div>';$('#cmore').hidden=true;$('#cfix').textContent='';return}
+ let res,fixed=[];if(q.length>=2)({res,fixed}=catSearch(q,{stores:cStores.size?cStores:null,onlyDisc:$('#conly').checked}));else res=CI.filter(it=>it.o&&(!cStores.size||cStores.has(it.s)));
+ const so=$('#csort').value;res.sort(so==='m'?(a,b)=>(b.sc||0)-(a.sc||0)||a.p-b.p:so==='d'?(a,b)=>(b.o?(b.o-b.p)/b.o:0)-(a.o?(a.o-a.p)/a.o:0):(a,b)=>a.p-b.p);
+ cLast=res;$('#cfix').innerHTML=(fixed.length?`Düzəldildi: ${fixed.map(f=>`"${esc(f[0])}" → <b>${esc(f[1])}</b>`).join(', ')}. `:'')+`${res.length} nəticə.`;
+ const per={};for(const it of res)per[it.s]=(per[it.s]||0)+1;
+ $('#cres').innerHTML=res.slice(0,cShown).map((it,i)=>prow(it,i===0&&so==='p')).join('')||'<div class="empty">Heç nə tapılmadı. Başqa söz yoxla.</div>';
+ $('#cmore').hidden=res.length<=cShown}
+function renderCStores(){$('#cstores').innerHTML=`<button data-cs="" aria-pressed="${!cStores.size}">Bütün marketlər</button>`+STORES.map(s=>`<button data-cs="${s.id}" aria-pressed="${cStores.has(s.id)}">${s.logo?`<img src="${esc(s.logo)}" alt="">`:''}${esc(s.name)}</button>`).join('')}
+
+/* ---------- promos ---------- */
+let pStore='';
+function renderPromos(){const src=CI.length?CI.filter(it=>it.o&&it.o>it.p&&(!pStore||it.s===pStore)):[];
+ src.sort((a,b)=>(b.o-b.p)/b.o-(a.o-a.p)/a.o);const top=src.filter(it=>(it.o-it.p)/it.o<.9).slice(0,60);
+ $('#pstores').innerHTML=`<button data-ps="" aria-pressed="${!pStore}">Hamısı</button>`+STORES.map(s=>`<button data-ps="${s.id}" aria-pressed="${pStore===s.id}">${s.logo?`<img src="${esc(s.logo)}" alt="">`:''}${esc(s.name)}</button>`).join('');
+ $('#promos').innerHTML=top.map(it=>{const s=SBY[it.s];return`<article class="promo"><span class="pct">−${Math.round(100*(it.o-it.p)/it.o)}%</span>${av(s)}<b>${esc(it.n)}</b><div><span class="new">${azn(it.p)}</span> <s>${azn(it.o)}</s></div><span class="note">${esc(s.name)}${isWolt(it.s)?' · Wolt qiyməti':''}</span></article>`}).join('')||'<div class="empty">Endirimlər yüklənir…</div>';
+ $('#pnote').textContent=CI.length?`Bu gün ${src.length.toLocaleString('az')} endirimli məhsul var${pStore?' ('+SBY[pStore].name+')':''}. Hamısını görmək üçün kataloqda "Yalnız endirimlilər"i seç.`:''}
+
+/* ---------- stores ---------- */
+function renderStores(){$('#stores').innerHTML=STORES.map(s=>{const n=CAT?.stores?.[s.id]?.n;return`<button class="tile" data-s="${esc(s.id)}">${av(s)}<span><b>${esc(s.full)}</b><span>${n?n.toLocaleString('az')+' məhsul · ':''}${esc(CAT?.stores?.[s.id]?.src||s.src||'')}</span></span></button>`}).join('')}
+function storeSheet(id){const s=SBY[id],ph=tel(s.phone),n=CI.filter(it=>it.s===id).length,disc=CI.filter(it=>it.s===id&&it.o).length;
+ openSheet(`<div class="row">${av(s,'big')}<h2 id="shT">${esc(s.full)}</h2></div>
+ <dl class="kv"><dt>Haqqında</dt><dd>${esc(s.about)}</dd><dt>Kataloq</dt><dd>${n.toLocaleString('az')} məhsul, ${disc} endirimli</dd><dt>Qiymət mənbəyi</dt><dd>${esc(CAT?.stores?.[id]?.src||s.src||'')}</dd><dt>Nömrə</dt><dd>${s.hotline?'Qaynar xətt '+esc(s.hotline):''}${ph?(s.hotline?' · ':'')+`<a href="tel:${ph}">${ph}</a>`:''}${!s.hotline&&!ph?'Qeyd olunmayıb':''}</dd><dt>Reytinq</dt><dd>${s.score?'★ '+esc(s.score)+'/10 (Wolt) · ':''}<a href="${gmap(s.full+' Baku')}" target="_blank" rel="noopener">Google reytinqi</a></dd></dl>
+ <div class="links"><a class="main" href="${gmap(s.full+' near me')}" target="_blank" rel="noopener">Ən yaxın filial</a>${s.ig?`<a href="https://www.instagram.com/${esc(s.ig)}/" target="_blank" rel="noopener">Instagram</a>`:''}${s.camp?`<a href="${esc(s.camp)}" target="_blank" rel="noopener">Kampaniyalar</a>`:''}${s.fb?`<a href="https://www.facebook.com/${esc(s.fb)}" target="_blank" rel="noopener">Facebook</a>`:''}${s.site?`<a href="${esc(s.site)}" target="_blank" rel="noopener">Sayt</a>`:''}</div>
+ <p class="note" style="margin-top:14px">Endirimləri görmək üçün:</p><div class="row"><button class="btn ghost sm" data-sdisc="${esc(id)}">${esc(s.name)} endirimlərini göstər</button></div>`)}
+
+/* ---------- restaurants ---------- */
+const RC=[
+ ['burger','Burger',['burger','hamburger'],'M4 10a8 6 0 0116 0zM3 13h18M4 16h16a3 3 0 01-3 3H7a3 3 0 01-3-3z'],
+ ['pizza','Pizza',['pizza'],'M12 21L3 6a14 10 0 0118 0zM9 9h.01M14 11h.01M11 15h.01'],
+ ['sushi','Suşi',['sushi','japanese','tempura'],'M4 12a8 4 0 0016 0V9a8 4 0 00-16 0zM4 9a8 4 0 0016 0M12 9h.01'],
+ ['fish','Balıq və dəniz',['fish','seafood'],'M3 12c4-6 12-6 15 0-3 6-11 6-15 0zm15 0l3-3v6zM8 11h.01'],
+ ['kebab','Kabab və manqal',['kebab','grill','bbq','steak'],'M3 21L21 3M7 13l4 4M10 10l4 4M13 7l4 4'],
+ ['doner','Dönər və şaurma',['doner','shawarma','wrap'],'M8 3h8l-2 18h-4zM9 8h6M9.5 13h5'],
+ ['chicken','Toyuq',['chicken','fried chicken','wings'],'M15 4a5 5 0 014 8l-5 1-3 3-2 3-3-3 3-2 3-3 1-5a5 5 0 012-2z'],
+ ['az','Azərbaycan mətbəxi',['azerbaijan','local'],'M4 15h16M6 15a6 6 0 0112 0M12 7v2M3 19h18'],
+ ['turk','Türk mətbəxi',['turkish'],'M12 3a9 9 0 100 18 7 7 0 010-18zM16 9l1 2 2 .3-1.5 1.4.4 2.3-1.9-1-1.9 1 .4-2.3L13 11.3l2-.3z'],
+ ['asian','Asiya və Çin',['asian','chinese','noodles','wok','fried rice','indian','curry'],'M4 11h16a8 8 0 01-16 0zM8 3l2 8M16 3l-2 8'],
+ ['italian','İtalyan və pasta',['italian','pasta','european'],'M4 7h16M4 11h16M6 15c2 3 10 3 12 0'],
+ ['georgian','Gürcü (xaçapuri)',['georgian','khachapuri'],'M3 12c3-6 15-6 18 0-3 6-15 6-18 0zM12 12h.01'],
+ ['coffee','Kofe və çay',['coffee','café','tea','bubble tea'],'M4 8h12v6a5 5 0 01-5 5H9a5 5 0 01-5-5zM16 10h2a2 2 0 010 4h-2M8 3v2M12 3v2'],
+ ['dessert','Şirniyyat',['dessert','cake','sweets','pastry','bakery','ice cream','crepes','pancakes','La Goffre','milkshake'],'M4 13h16l-2 8H6zM6 13a6 6 0 0112 0M12 4v3'],
+ ['breakfast','Səhər yeməyi',['breakfast'],'M12 12m-7 0a7 7 0 1014 0 7 7 0 10-14 0M12 12m-2.5 0a2.5 2.5 0 105 0 2.5 2.5 0 10-5 0'],
+ ['healthy','Salat və sağlam',['salad','healthy','vegan','vegetarian','bowl','Health','vegetable'],'M4 12h16a8 8 0 01-16 0zM9 12c0-4 2-6 5-7M14 12c0-3 1-5 3-6'],
+ ['soup','Şorba',['soup'],'M4 11h16a8 8 0 01-16 0zM9 3c-1 2 1 3 0 5M14 3c-1 2 1 3 0 5'],
+ ['fast','Sendviç və fast-food',['sandwich','hotdog','snacks','street food','taco','burrito','american'],'M3 10h18l-2 4H5zM5 14v3h14v-3M7 10l1-4h8l1 4'],
+];
+const LOCS=[['İçərişəhər',40.3659,49.8314],['Sahil',40.3717,49.8442],['28 May',40.3797,49.8486],['Gənclik',40.4003,49.8517],['Nəriman Nərimanov',40.4028,49.8706],['Bakmil',40.4148,49.879],['Ulduz',40.4149,49.8917],['Koroğlu',40.4209,49.9188],['Qara Qarayev',40.4174,49.9341],['Neftçilər',40.4106,49.9435],['Xalqlar Dostluğu',40.3976,49.9525],['Əhmədli',40.3858,49.9541],['Həzi Aslanov',40.3727,49.9531],['Xətai',40.383,49.8718],['Nizami',40.3795,49.8302],['Elmlər Akademiyası',40.3753,49.8152],['İnşaatçılar',40.3916,49.803],['20 Yanvar',40.4036,49.8085],['Memar Əcəmi',40.411,49.8148],['Nəsimi',40.4243,49.824],['Azadlıq prospekti',40.4258,49.8423],['Dərnəgül',40.4251,49.8613],['Avtovağzal',40.422,49.794],['8 Noyabr',40.4038,49.8197],['Ağ şəhər',40.384,49.887],['Port Baku / Dənizkənarı',40.374,49.861],['Bayıl',40.344,49.835],['Badamdar',40.343,49.807],['Binəqədi',40.466,49.828],['Xırdalan',40.448,49.755],['Masazır',40.488,49.756],['Bakıxanov',40.425,49.957],['Qaraçuxur',40.398,49.973],['Mərdəkan',40.493,50.143]];
+let RL=[],rCat='',rShown=30,HERE=null;
+try{HERE=JSON.parse(ls.get('rm_here','null'))}catch{}
+const dist=(a,b)=>{const r=Math.PI/180,x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])*r/2),y=(b[0]-a[0])*r;return 6371*Math.hypot(x,y)};
+const fmtKm=d=>d<1?Math.round(d*1000/10)*10+' m':d.toFixed(1)+' km';
+function bakuNow(){const n=new Date(Date.now()+(4*60+new Date().getTimezoneOffset())*60000);return{d:(n.getDay()+6)%7,m:n.getHours()*60+n.getMinutes()}}
+function isOpen(h){if(!h||!h.length)return null;const {d,m}=bakuNow();const ranges=(s)=>String(s||'').split(',').map(x=>x.match(/(\d\d):(\d\d)\s*[–-]\s*(\d\d):(\d\d)/)).filter(Boolean).map(x=>[+x[1]*60+ +x[2],+x[3]*60+ +x[4]]);
+ if(/24/.test(h[d]||'')&&!/\d\d:\d\d/.test(h[d]))return true;
+ for(const [a,b] of ranges(h[d])){if(b>a?m>=a&&m<b:(m>=a))return true}
+ for(const [a,b] of ranges(h[(d+6)%7])){if(b<=a&&m<b)return true}
+ return h[d]?false:null}
+const catOf=r=>RC.filter(c=>r.t?.some(t=>c[2].includes(t))||c[2].some(t=>(r.c||[]).some(x=>norm(x)===norm(t)))).map(c=>c[0]);
+function prepRest(){RL=R.list.map(r=>({...r,k:norm(r.n+' '+(r.brand||'')),cats:catOf(r)}));$('#nrest').textContent=RL.length.toLocaleString('az');
+ $('#rsrc').textContent=`Son yeniləmə: ${R.updated} ${R.time||''}. ${RL.length} restoran, ${RL.filter(r=>r.m>=0).length} menyu.`;
+ const sel=$('#rloc');sel.innerHTML='<option value="">Yerini seç (yaxınlıq üçün)</option>'+(HERE&&HERE.custom?`<option value="c" selected>Xəritədən: ${esc(HERE.name)}</option>`:'')+LOCS.map(([n],i)=>`<option value="${i}" ${HERE&&!HERE.custom&&HERE.name===n?'selected':''}>${esc(n)}</option>`).join('');
+ renderRCats();renderRests();loadLogos()}
+function renderRCats(){$('#rcats').innerHTML=RC.map(([k,n,,d])=>{const c=RL.filter(r=>r.cats.includes(k)).length;return`<button class="cat" data-rc="${k}" aria-pressed="${rCat===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg><b>${esc(n)}</b><span>${c} restoran</span></button>`}).join('')}
+function rFilter(){const q=norm($('#rq').value);let L=RL;
+ if(rCat)L=L.filter(r=>r.cats.includes(rCat));
+ if(q){const toks=q.split(' ');L=L.filter(r=>toks.every(t=>r.k.includes(t)||(t.length>=4&&r.t?.some(x=>norm(x).includes(t)))));if(!L.length)L=RL.filter(r=>sim(q,r.k.slice(0,q.length))>=.75)}
+ if($('#ropen').checked)L=L.filter(r=>isOpen(r.h)===true);
+ if($('#rgood').checked)L=L.filter(r=>r.r>=9);
+ for(const r of L)r.dd=HERE?dist(HERE.p,r.l):null;
+ const s=$('#rsort').value;const rs=r=>(r.r||0)*Math.min(1,Math.log10(1+(r.v||0))/2.5);
+ L=[...L].sort(s==='d'&&HERE?(a,b)=>a.dd-b.dd:s==='v'?(a,b)=>b.v-a.v:s==='c'?(a,b)=>(a.p||9)-(b.p||9)||rs(b)-rs(a):s==='n'?(a,b)=>a.n.localeCompare(b.n,'az'):(a,b)=>rs(b)-rs(a));
+ return L}
+const logoImg=r=>r.lg&&LOGO[r.lg]?`<span class="av"><img src="${esc(LOGO[r.lg])}" alt=""></span>`:`<span class="av" data-lg="${esc(r.lg||'')}" style="background:#123b38;color:#1fd1c1">${esc(r.n[0]||'?')}</span>`;
+function renderRests(reset=true){if(!R){$('#rlist').innerHTML='<div class="empty">Restoranlar yüklənir…</div>';return}
+ if(reset)rShown=30;const L=rFilter();const q=$('#rq').value.trim();
+ $('#rtitle').textContent=q?`"${q}" üzrə`:(rCat?RC.find(c=>c[0]===rCat)[1]:($('#rsort').value==='d'&&HERE?`${HERE.name} yaxınlığında`:'Ən yüksək reytinqlilər'));
+ $('#rcount').textContent=`${L.length} restoran`;
+ $('#rlist').innerHTML=L.slice(0,rShown).map(r=>{const o=isOpen(r.h);return`<button class="rc" data-r="${esc(r.s)}">${logoImg(r)}<span><span class="nm">${esc(r.n)}</span><br><span class="note">${esc(r.a)}</span></span><span class="meta">${r.r?`<span class="star">★ ${esc(r.r)}</span><span>${(r.v||0).toLocaleString('az')} rəy</span>`:'<span>Reytinq yoxdur</span>'}${r.p?`<span>${'₼'.repeat(r.p)}</span>`:''}${r.dd!=null?`<span>${fmtKm(r.dd)}</span>`:''}${o===true?'<span class="open">Açıqdır</span>':o===false?'<span class="closed">Bağlıdır</span>':''}<span>${esc(r.cats.map(c=>RC.find(x=>x[0]===c)[1]).slice(0,2).join(', '))}</span></span></button>`}).join('')||'<div class="empty">Heç nə tapılmadı. Başqa ad və ya kateqoriya yoxla.</div>';
+ $('#rmore').hidden=L.length<=rShown;
+ const near=HERE?RL.filter(r=>dist(HERE.p,r.l)<=1.5).length:0;
+ $('#rkpi').innerHTML=`<div><b>${RL.length.toLocaleString('az')}</b><span>restoran</span></div><div><b>${RL.filter(r=>isOpen(r.h)===true).length.toLocaleString('az')}</b><span>indi açıq</span></div><div><b>${RL.filter(r=>r.r>=9).length.toLocaleString('az')}</b><span>reytinqi 9+</span></div>${HERE?`<div><b>${near}</b><span>${esc(HERE.name)} ətrafında 1.5 km-də</span></div>`:'<div><b>'+RL.filter(r=>r.m>=0).length.toLocaleString('az')+'</b><span>tam menyu</span></div>'}`}
+async function loadLogos(){const need=[...new Set(RL.map(r=>r.lf).filter(x=>x!=null))];await Promise.all(need.map(async k=>{try{const j=await (await fetch(`data/logos/${String(k).padStart(2,'0')}.json`)).json();Object.assign(LOGO,j)}catch{}}));
+ document.querySelectorAll('[data-lg]').forEach(e=>{const u=LOGO[e.dataset.lg];if(u){e.removeAttribute('style');e.removeAttribute('data-lg');e.innerHTML=`<img src="${esc(u)}" alt="">`}})}
+async function getMenu(k){const f=String(k).padStart(2,'0');if(!MENU[f])MENU[f]=fetch(`data/menus/${f}.json`).then(r=>r.json()).catch(()=>({}));return MENU[f]}
+const DAYN=['B.e','Ç.a','Ç','C.a','C','Ş','B'];
+async function restSheet(slug){const r=RL.find(x=>x.s===slug);if(!r)return;const ph=tel(r.ph),o=isOpen(r.h),{d}=bakuNow();
+ const branches=r.brand?RL.filter(x=>x.brand===r.brand&&x.s!==r.s):[];if(HERE)branches.forEach(b=>b.dd=dist(HERE.p,b.l));branches.sort((a,b)=>(a.dd??0)-(b.dd??0));
+ openSheet(`<div class="row">${logoImg(r).replace('class="av"','class="av big"')}<div><h2 id="shT">${esc(r.n)}</h2><div class="note">${esc(r.cats.map(c=>RC.find(x=>x[0]===c)[1]).join(' · ')||(r.t||[]).join(', '))}</div></div></div>
+ ${r.d||r.sd?`<p>${esc(r.d||r.sd)}</p>`:''}
+ <dl class="kv"><dt>Reytinq</dt><dd>${r.r?`<span class="star">★ ${esc(r.r)}/10</span> · ${(r.v||0).toLocaleString('az')} rəy (Wolt)`:'Hələ yoxdur'} · <a href="${gmap(r.n+' '+r.a+' Baku')}" target="_blank" rel="noopener">Google rəyləri</a></dd>
+ <dt>Ünvan</dt><dd>${esc(r.a)}${HERE?` · ${fmtKm(dist(HERE.p,r.l))} (${esc(HERE.name)})`:''}</dd>
+ <dt>Nömrə</dt><dd>${ph?`<a href="tel:${ph}">${ph}</a>`:'Qeyd olunmayıb'}</dd>
+ <dt>Qiymət</dt><dd>${r.p?'₼'.repeat(r.p)+' ':''}${r.e?`· çatdırılma ${esc(r.e)} dəq`:''}</dd>
+ <dt>İş saatı</dt><dd>${o===true?'<span class="open">İndi açıqdır</span>':o===false?'<span class="closed">İndi bağlıdır</span>':''}${r.h&&r.h.some(Boolean)?`<div class="hours" style="margin-top:6px">${r.h.map((x,i)=>`<span class="${i===d?'td':''}">${DAYN[i]}</span><span class="${i===d?'td':''}">${esc(x||'—')}</span>`).join('')}</div>`:'Məlumat yoxdur'}</dd></dl>
+ <div class="links"><a class="main" href="${gdir(r.l[0],r.l[1])}" target="_blank" rel="noopener">Marşrut</a><a href="${gmap(r.n+' '+r.a+' Baku')}" target="_blank" rel="noopener">Xəritədə</a><a href="https://wolt.com/az/aze/baku/restaurant/${esc(r.s)}" target="_blank" rel="noopener">Wolt səhifəsi</a>${r.w&&/^https?:\/\//.test(r.w)&&!/wolt\.com/.test(r.w)?`<a href="${esc(r.w)}" target="_blank" rel="noopener">Sayt</a>`:''}<a href="https://www.google.com/search?q=${encodeURIComponent((r.brand||r.n)+' Baku instagram')}" target="_blank" rel="noopener">Instagram-da tap</a></div>
+ ${branches.length?`<h3 style="margin-top:18px">Digər filiallar (${branches.length})</h3><div class="plist" style="margin-top:8px">${branches.slice(0,6).map(b=>`<button class="linkb" style="display:block;padding:6px 0" data-r="${esc(b.s)}">${esc(b.n)} · ${esc(b.a)}${b.dd!=null?' · '+fmtKm(b.dd):''}</button>`).join('')}</div>`:''}
+ <h3 style="margin-top:18px">Menyu</h3><div class="iw" style="margin:8px 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="inp" id="mq" type="search" placeholder="Menyuda axtar" aria-label="Menyuda axtar"></div><div id="menu"><div class="empty">Menyu yüklənir…</div></div>`);
+ if(r.m<0){$('#menu').innerHTML='<div class="empty">Bu restoranın menyusu hələ yığılmayıb.</div>';return}
+ const all=(await getMenu(r.m))[r.s];if(!all){$('#menu').innerHTML='<div class="empty">Menyu tapılmadı.</div>';return}
+ const draw=()=>{const q=norm($('#mq')?.value||'');$('#menu').innerHTML=all.map(([c,items],i)=>{const it=q?items.filter(x=>norm(x[0]).includes(q)):items;if(!it.length)return'';return`<details class="mc" ${q||i<2?'open':''}><summary>${esc(c)} <span class="note">${it.length}</span></summary>${it.map(x=>`<div class="mi"><span>${esc(x[0])}</span><b>${x[2]?`<s class="note">${azn(x[2])}</s> `:''}${azn(x[1])}</b></div>`).join('')}</details>`}).join('')||'<div class="empty">Uyğun yemək yoxdur.</div>'};
+ draw();$('#mq').addEventListener('input',draw)}
+/* dish comparison */
+let dishBusy=false;
+async function dishCompare(){const q=norm($('#dq').value);if(q.length<3||dishBusy){if(q.length<3)$('#dres').innerHTML='<div class="empty">Ən azı 3 hərf yaz.</div>';return}
+ dishBusy=true;const files=[...new Set(RL.filter(r=>r.m>=0).map(r=>r.m))];$('#dprog').hidden=false;let done=0;
+ await Promise.all(files.map(f=>getMenu(f).then(()=>{done++;$('#dprog i').style.width=Math.round(100*done/files.length)+'%'})));
+ const toks=q.split(' '),rad=+$('#drad').value,out=[];
+ for(const r of RL){if(r.m<0)continue;if(rad&&HERE&&dist(HERE.p,r.l)>rad)continue;const m=(await getMenu(r.m))[r.s];if(!m)continue;let best=null;
+  for(const [,items] of m)for(const x of items){const k=' '+norm(x[0]);if(toks.every(t=>k.includes(' '+t)||k.includes(t)&&t.length>=5)&&(!best||x[1]<best[1]))best=x}
+  if(best)out.push({r,x:best})}
+ out.sort((a,b)=>a.x[1]-b.x[1]);$('#dprog').hidden=true;dishBusy=false;
+ const mx=out.length?out[Math.min(out.length-1,39)].x[1]:1;
+ $('#dres').innerHTML=out.length?`<p class="note">${out.length} restoranda tapıldı${rad&&HERE?` (${esc(HERE.name)} ətrafında ${rad} km)`:''}. Ən ucuz 40-ı:</p>`+out.slice(0,40).map((o,i)=>`<button class="prow ${i?'':'best'}" style="all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--paper);border:1px solid ${i?'var(--line)':'var(--tq)'};border-radius:14px;padding:10px 12px;cursor:pointer" data-r="${esc(o.r.s)}">${logoImg(o.r)}<div class="n" style="font-weight:700">${esc(o.x[0])}<small style="display:block;color:var(--mute);font-size:12.5px">${esc(o.r.n)}${o.r.r?' · ★ '+esc(o.r.r):''}${HERE?' · '+fmtKm(dist(HERE.p,o.r.l)):''}</small></div><div class="p" style="text-align:right"><b style="font:700 17px Unbounded;color:var(--tq)">${azn(o.x[1])}</b></div></button>`).join(''):'<div class="empty">Heç bir menyuda tapılmadı. Başqa ad yoxla.</div>'}
+
+/* ---------- global search ---------- */
+function search(){const raw=$('#q').value.trim(),q=norm(raw),box=$('#sres');if(q.length<2){box.classList.remove('on');return}
+ let h='';
+ if(CI.length){const {res}=catSearch(raw);res.sort((a,b)=>a.p-b.p);if(res.length)h+=`<h4>Marketlərdə (${res.length})</h4>`+res.slice(0,5).map(it=>`<button data-gq="${esc(raw)}"><span>${esc(it.n)}</span><span><b>${azn(it.p)}</b> <span class="note">${esc(SBY[it.s]?.name||'')}</span></span></button>`).join('')+(res.length>5?`<button data-gq="${esc(raw)}"><span class="note">Hamısını kataloqda göstər</span><span>›</span></button>`:'')}
+ if(RL.length){const rs=RL.filter(r=>r.k.includes(q)).slice(0,6);if(rs.length)h+=`<h4>Restoranlar</h4>`+rs.map(r=>`<button data-r="${esc(r.s)}"><span>${esc(r.n)}</span><span class="note">${r.r?'★ '+esc(r.r):''}</span></button>`).join('')}
+ const ss=STORES.filter(s=>norm(s.full).includes(q));if(ss.length)h+='<h4>Marketlər</h4>'+ss.map(s=>`<button data-s="${s.id}"><span>${esc(s.full)}</span><span class="note">market</span></button>`).join('');
+ box.innerHTML=h||'<div class="empty">Heç nə tapılmadı</div>';box.classList.add('on')}
+
+/* ---------- other ---------- */
 function renderNear(){const N=[['Ən yaxın market','supermarket'],['Ən yaxın restoran','restaurant'],['Ən yaxın aptek','pharmacy'],['Ən yaxın bankomat','ATM'],['Ən yaxın yanacaq','gas station'],['Ən yaxın kafe','cafe']];
- $('#near').innerHTML=N.map(([t,q],i)=>`<a class="tile" style="text-decoration:none" href="${gmap(q+' near me')}" target="_blank" rel="noopener"><span class="av" style="background:${['#9e1631','#0f6e74','#1e8a3c','#1062b5','#b8860b','#6b2fa3'][i]}">${esc(t.split(' ')[2][0].toUpperCase())}</span><span><b>${esc(t)}</b><span>Xəritədə aç</span></span></a>`).join('');
- $('#dsrc').textContent=D.source==='sample'?`Hazırda nümunə (təxmini) qiymətlər göstərilir, tarix ${D.updated}.`:`Son yeniləmə: ${D.updated} ${D.time||''}. Mənbə: ${D.source}.`}
+ $('#near').innerHTML=N.map(([t,q])=>`<a class="tile" style="text-decoration:none" href="${gmap(q+' near me')}" target="_blank" rel="noopener"><span class="av" style="background:#123b38;color:#1fd1c1">${esc(t.split(' ')[2][0].toUpperCase())}</span><span><b>${esc(t)}</b><span>Xəritədə aç</span></span></a>`).join('');
+ $('#dsrc').textContent=CAT?`Kataloq: ${CAT.updated} ${CAT.time||''}, ${CI.length.toLocaleString('az')} məhsul. Əsas məhsulların müqayisəsi: ${D.updated}.`:`Əsas məhsullar: ${D.updated}.`;
+ $('#fupd').textContent=`Qiymətlər: ${CAT?.updated||D.updated}${R?' · Restoranlar: '+R.updated:''}`}
+function stampMarkets(){$('#stamp').textContent=`Real qiymətlər · ${CAT?.updated||D.updated} ${CAT?.time||''} · hər səhər yenilənir`}
 
-function openSheet(h){$('#shIn').innerHTML=`<button class="x" id="shX" aria-label="Bağla">×</button>`+h;$('#sheet').classList.add('on');$('#shX').focus();$('#shX').onclick=closeSheet}
+function openSheet(h){$('#shIn').innerHTML=`<button class="x" id="shX" aria-label="Bağla">×</button>`+h;$('#sheet').classList.add('on');$('#shIn').scrollTop=0;$('#shX').focus();$('#shX').onclick=closeSheet}
 function closeSheet(){$('#sheet').classList.remove('on')}
-function storeSheet(id){const s=SBY[id],cheap=D.products.filter(p=>p.prices[id]!=null&&Object.entries(p.prices).filter(([k])=>SBY[k]).every(([,v])=>v>=p.prices[id])).map(p=>p.name),ph=tel(s.phone);
- openSheet(`<div class="row">${av(s)}<h2 id="shT">${esc(s.full)}</h2></div>
- <dl class="kv"><dt>Haqqında</dt><dd>${esc(s.about)}</dd><dt>Qiymət mənbəyi</dt><dd>${esc(s.src||'')}${s.branch?' · '+esc(s.branch)+' filialı':''}</dd><dt>Nömrə</dt><dd>${s.hotline?'Qaynar xətt '+esc(s.hotline)+(ph?' · ':''):''}${ph?`<a href="tel:${ph}">${ph}</a> (filial)`:(s.hotline?'':'Qeyd olunmayıb')}</dd><dt>Reytinq</dt><dd>${s.score?'★ '+esc(s.score)+'/10 (Wolt istifadəçiləri) · ':''}<a href="${gmap(s.full+' Baku')}" target="_blank" rel="noopener">Google reytinqi</a></dd><dt>Ən ucuz burada</dt><dd>${cheap.length?esc(cheap.join(', ')):'Yoxdur'}</dd></dl>
- <div class="links"><a class="main" href="${gmap(s.full+' near me')}" target="_blank" rel="noopener">Ən yaxın filial</a>${s.site?`<a href="${esc(s.site)}" target="_blank" rel="noopener">Sayt</a>`:''}${s.ig?`<a href="https://instagram.com/${esc(s.ig)}" target="_blank" rel="noopener">Instagram</a>`:''}${s.fb?`<a href="https://facebook.com/${esc(s.fb)}" target="_blank" rel="noopener">Facebook</a>`:''}${s.slug?`<a href="https://wolt.com/az/aze/baku/venue/${esc(s.slug)}" target="_blank" rel="noopener">Wolt</a>`:''}</div>`)}
-function restSheet(id){const r=RESTS.find(x=>x.id===id),ph=tel(r.phone);const dishes=Object.entries(r.dishes||{}).map(([k,v])=>`${v.n}: ${azn(v.p)}`);
- openSheet(`<div class="row">${av(r)}<h2 id="shT">${esc(r.name)}</h2></div>
- <dl class="kv"><dt>Haqqında</dt><dd>${esc(r.about)}</dd><dt>Ünvan</dt><dd>${esc(r.address)}</dd><dt>Nömrə</dt><dd>${ph?`<a href="tel:${ph}">${ph}</a>`:'Qeyd olunmayıb'}</dd><dt>Reytinq</dt><dd>${r.score?'★ '+esc(r.score)+'/10 (Wolt istifadəçiləri)':'Hələ yoxdur'}</dd><dt>Uşaq məkanı</dt><dd>${r.kids===true?'Var':r.kids===false?'Yoxdur':'Məlumat yoxdur, zəng edib soruş'}</dd>${dishes.length?`<dt>Menyudan</dt><dd>${esc(dishes.join(' · '))}</dd>`:''}</dl>
- <div class="links"><a class="main" href="${gmap(r.name+' '+(r.address||'')+' Baku')}" target="_blank" rel="noopener">Xəritədə aç</a>${r.ig?`<a href="https://instagram.com/${esc(r.ig)}" target="_blank" rel="noopener">Instagram</a>`:''}<a href="https://wolt.com/az/aze/baku/venue/${esc(r.slug)}" target="_blank" rel="noopener">Wolt menyusu</a><a href="${gmap(r.name+' Baku near me')}" target="_blank" rel="noopener">Ən yaxın</a></div>`)}
+function setHere(h){HERE=h;ls.set('rm_here',JSON.stringify(h));if(h&&$('#rsort').value!=='d')$('#rsort').value='d';prepRestLoc();renderRests()}
+function prepRestLoc(){const sel=$('#rloc');if(HERE&&HERE.custom&&!sel.querySelector('option[value=c]'))sel.insertAdjacentHTML('beforeend',`<option value="c">Xəritədən: ${esc(HERE.name)}</option>`);if(HERE&&HERE.custom)sel.value='c'}
 
-// ---------- search ----------
-function search(){const q=norm($('#q').value),box=$('#sres');if(q.length<2){box.classList.remove('on');return}
- const ps=D.products.filter(p=>[p.name,...p.aliases].some(a=>norm(a).includes(q)||sim(q,norm(a))>=.7)).slice(0,6);
- const ss=STORES.filter(s=>norm(s.full).includes(q)||sim(q,norm(s.name))>=.7),rs=RESTS.filter(r=>norm(r.name).includes(q)||r.cat.some(c=>norm(CATS.find(x=>x[0]===c)[1]).includes(q))||sim(q,norm(r.name))>=.7);
- box.innerHTML=ps.map(p=>{const [sid,v]=Object.entries(p.prices).sort((a,b)=>a[1]-b[1])[0];return`<button data-add="${p.id}"><span>${esc(p.name)} <span class="note">${esc(p.unit)}</span></span><span><b>${azn(v)}</b> <span class="note">${esc(SBY[sid].name)}</span></span></button>`}).join('')+ss.map(s=>`<button data-s="${s.id}"><span>${esc(s.full)}</span><span class="note">market</span></button>`).join('')+rs.map(r=>`<button data-r="${r.id}"><span>${esc(r.name)}</span><span class="note">restoran</span></button>`).join('')||'<div class="empty">Heç nə tapılmadı</div>';
- box.classList.add('on')}
-
-// ---------- routing & events ----------
+/* ---------- routing & events ---------- */
 function route(){const v=['marketler','restoranlar','diger'].includes(location.hash.slice(1))?location.hash.slice(1):'marketler';
- document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v));}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-s],[data-r],[data-c],[data-add]');if(!t)return;
- if(t.dataset.c){rcat=t.dataset.c;renderRests();return}
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v))}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-s],[data-r],[data-rc],[data-cs],[data-ps],[data-gq],[data-vq],[data-sdisc]');if(!t)return;
+ if(t.dataset.rc!=null){rCat=rCat===t.dataset.rc?'':t.dataset.rc;renderRCats();renderRests();$('#rlistband').scrollIntoView({behavior:'smooth'});return}
+ if(t.dataset.cs!=null){const k=t.dataset.cs;if(!k)cStores.clear();else cStores.has(k)?cStores.delete(k):cStores.add(k);renderCStores();renderCat();return}
+ if(t.dataset.ps!=null){pStore=t.dataset.ps;renderPromos();return}
  $('#sres').classList.remove('on');
- if(t.dataset.add){const p=D.products.find(x=>x.id===t.dataset.add);$('#list').value=($('#list').value.trim()+'\n'+p.name).trim();location.hash='marketler';run();$('#q').value='';return}
- t.dataset.s?storeSheet(t.dataset.s):restSheet(t.dataset.r)});
+ if(t.dataset.gq!=null||t.dataset.vq!=null){closeSheet();$('#cq').value=t.dataset.gq??t.dataset.vq;location.hash='marketler';route();renderCat();$('#katalog').scrollIntoView({behavior:'smooth'});$('#q').value='';return}
+ if(t.dataset.sdisc){closeSheet();cStores=new Set([t.dataset.sdisc]);$('#conly').checked=true;$('#cq').value='';$('#csort').value='d';renderCStores();renderCat();$('#katalog').scrollIntoView({behavior:'smooth'});return}
+ if(t.dataset.s){storeSheet(t.dataset.s);return}
+ if(t.dataset.r){if(location.hash!=='#restoranlar'&&!$('#sheet').classList.contains('on')){location.hash='restoranlar';route()}restSheet(t.dataset.r);$('#q').value=''}});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('#sres').classList.remove('on')}});
-$('#q').addEventListener('input',search);
-$('#go').onclick=run;$('#clr').onclick=()=>{$('#list').value='';store.set('rm_list','');run()};
-$('#ex').onclick=()=>{$('#list').value='2 sud\ncorek\nkartop\nyumurda\ntoyug filesi\npomidr\nqara cay\nfairy\nkerə yagi\nmakarona\ndinozavr əti';run()};
-$('#pp').onclick=()=>$('#promos').scrollBy({left:-260,behavior:'smooth'});$('#pn').onclick=()=>$('#promos').scrollBy({left:260,behavior:'smooth'});
+let st;$('#q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(search,150)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const v=$('#q').value.trim();if(!v)return;$('#sres').classList.remove('on');if(location.hash==='#restoranlar'){$('#rq').value=v;renderRests()}else{$('#cq').value=v;location.hash='marketler';route();renderCat();$('#katalog').scrollIntoView({behavior:'smooth'})}}});
+let ct;$('#cq').addEventListener('input',()=>{clearTimeout(ct);ct=setTimeout(renderCat,200)});
+$('#csort').onchange=()=>renderCat();$('#conly').onchange=()=>renderCat();$('#cmore').onclick=()=>{cShown+=40;renderCat(false)};
+$('#go').onclick=run;$('#clr').onclick=()=>{$('#list').value='';ls.set('rm_list','');run()};
+$('#ex').onclick=()=>{$('#list').value='2 sud\ncorek\nkartop\nyumurda\ntoyug filesi\npomidr\nqara cay\nyastiq\nfairy\nkerə yagi\ndinozavr əti';run()};
+$('#pp').onclick=()=>$('#promos').scrollBy({left:-250,behavior:'smooth'});$('#pn').onclick=()=>$('#promos').scrollBy({left:250,behavior:'smooth'});
 $('#promos').addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#pn').click();if(e.key==='ArrowLeft')$('#pp').click()});
-$('#dish').onchange=renderCmp;
-addEventListener('hashchange',route);
-function all(){derive();buildIdx();$('#dish').innerHTML=Object.keys(DISH).map(k=>`<option>${esc(k)}</option>`).join('');renderMarkets();renderRests();renderCmp();renderNear();if($('#list').value.trim())run()}
-$('#list').value=store.get('rm_list','');route();all();
-// try fresher prices.json shipped next to the page (updated daily by the scraper)
-fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.products&&j.updated>=D.updated){D=j;all()}}).catch(()=>{});
+let rt;$('#rq').addEventListener('input',()=>{clearTimeout(rt);rt=setTimeout(renderRests,150)});
+['#rsort','#ropen','#rgood'].forEach(s=>$(s).addEventListener('change',()=>renderRests()));
+$('#rmore').onclick=()=>{rShown+=30;renderRests(false)};
+$('#rloc').onchange=e=>{const v=e.target.value;if(v==='')setHere(null);else if(v!=='c'){const [n,a,b]=LOCS[+v];setHere({name:n,p:[a,b]})}};
+$('#rlink').onclick=()=>{$('#rlinkbox').hidden=!$('#rlinkbox').hidden};
+$('#rlinkgo').onclick=()=>{const s=$('#rlinkin').value;const m=s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/[?&](?:q|query|ll)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||s.match(/(-?\d{2}\.\d+)\s*,\s*(-?\d{2}\.\d+)/);
+ if(!m){$('#rlinkmsg').textContent='Linkdə koordinat tapmadım. Google Maps-də yerə uzun bas, çıxan "40.xx, 49.xx" rəqəmlərini kopyala və bura yapışdır.';return}
+ const p=[+m[1],+m[2]];if(p[0]<39||p[0]>42||p[1]<48||p[1]>51){$('#rlinkmsg').textContent='Bu koordinat Bakı ətrafında deyil.';return}
+ setHere({name:p[0].toFixed(4)+', '+p[1].toFixed(4),p,custom:1});$('#rlinkmsg').textContent='Yer təyin edildi. Siyahı yaxınlığa görə düzüldü.'};
+$('#dgo').onclick=dishCompare;$('#dq').addEventListener('keydown',e=>{if(e.key==='Enter')dishCompare()});
+window.addEventListener('hashchange',route);
+
+derive();route();renderNear();stampMarkets();renderStores();renderCStores();renderPromos();renderCat();renderRests();
+$('#list').value=ls.get('rm_list','');if($('#list').value.trim())run();
+fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.products){D=j;derive();renderStores();if($('#list').value.trim())run()}}).catch(()=>{});
+fetch('data/catalog.json').then(r=>r.json()).then(j=>{CAT=j;prepCat();stampMarkets();renderStores();renderPromos();renderCat();renderNear();if($('#list').value.trim())run()}).catch(()=>{$('#cres').innerHTML='<div class="empty">Kataloq yüklənmədi. Səhifəni yenilə.</div>'});
+fetch('data/restaurants.json').then(r=>r.json()).then(j=>{R=j;prepRest();renderNear()}).catch(()=>{$('#rlist').innerHTML='<div class="empty">Restoranlar yüklənmədi. Səhifəni yenilə.</div>'});
 }
 </script>
 </body>
