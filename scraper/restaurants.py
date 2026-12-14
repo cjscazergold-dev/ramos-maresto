@@ -87,7 +87,7 @@ def details(slug):
     hours = [""] * 7
     for d in v.get("opening_times_schedule") or []:
         if d.get("day") in DAYS:
-            hours[DAYS[d["day"]]] = (d.get("formatted_times") or "").replace("Closed", "Bağlı")
+            hours[DAYS[d["day"]]] = (d.get("formatted_times") or "").replace("Closed", "Bağlı").replace("All day", "00:00–24:00")
     raw = json.loads(t).get("venue_raw", {})
     return {
         "ph": v.get("phone") or "",
@@ -161,7 +161,18 @@ def osm():
     q = """[out:json][timeout:120];
 (nwr["amenity"~"^(restaurant|cafe|fast_food|food_court|bar|pub)$"]["name"](40.25,49.55,40.65,50.40););
 out center tags;"""
-    j = json.loads(get(OVERPASS, data=("data=" + urllib.parse.quote(q)).encode(), lang="az"))
+    j = None
+    for host in (OVERPASS, "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"):
+        req = urllib.request.Request(host, data=urllib.parse.urlencode({"data": q}).encode(),
+                                     headers={"User-Agent": "RamosMaresto/1.0 (daily restaurant list refresh)",
+                                              "Content-Type": "application/x-www-form-urlencoded", "Accept": "*/*"})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                j = json.loads(r.read().decode("utf-8")); break
+        except Exception as e:
+            print(f"! overpass {host}: {e}", file=sys.stderr)
+    if j is None:
+        raise RuntimeError("Overpass alınmadı")
     out = []
     for e in j.get("elements", []):
         tg = e.get("tags", {})
