@@ -453,14 +453,14 @@ async function restSheet(slug){const r=RL.find(x=>x.s===slug);if(!r)return;const
  <dl class="kv"><dt>Reytinq</dt><dd>${r.r?`<span class="star">★ ${esc(r.r)}/10</span> · ${(r.v||0).toLocaleString('az')} rəy (Wolt)`:'Hələ yoxdur'} · <a href="${gmap(r.n+' '+r.a+' Baku')}" target="_blank" rel="noopener">Google rəyləri</a></dd>
  <dt>Ünvan</dt><dd>${esc(r.a)}${HERE?` · ${fmtKm(dist(HERE.p,r.l))} (${esc(HERE.name)})`:''}</dd>
  <dt>Nömrə</dt><dd>${ph?`<a href="tel:${ph}">${ph}</a>`:'Qeyd olunmayıb'}</dd>
- <dt>Qiymət</dt><dd>${r.p?'₼'.repeat(r.p)+' ':''}${r.e?`· çatdırılma ${esc(r.e)} dəq`:''}</dd>
+ ${r.p||r.e?`<dt>Qiymət</dt><dd>${r.p?'₼'.repeat(r.p)+' ':''}${r.e?`· çatdırılma ${esc(r.e)} dəq`:''}</dd>`:''}
  <dt>İş saatı</dt><dd>${o===true?'<span class="open">İndi açıqdır</span>':o===false?'<span class="closed">İndi bağlıdır</span>':''}${r.h&&r.h.some(Boolean)?`<div class="hours" style="margin-top:6px">${r.h.map((x,i)=>`<span class="${i===d?'td':''}">${DAYN[i]}</span><span class="${i===d?'td':''}">${esc(x||'—')}</span>`).join('')}</div>`:r.oh?`<div style="margin-top:4px">${esc(r.oh)}</div>`:'Məlumat yoxdur'}</dd>
  <dt>Uşaq məkanı</dt><dd>${r.k===1?'Var':r.k===0?'Yoxdur':'Məlumat yoxdur, zəng edib soruş'}</dd>
  <dt>Mənbə</dt><dd>${r.src==='osm'?'OpenStreetMap (Wolt-da yoxdur, reytinq və menyu yoxdur)':'Wolt'}</dd></dl>
  <div class="links"><a class="main" href="${gdir(r.l[0],r.l[1])}" target="_blank" rel="noopener">Marşrut</a><a href="${gmap(r.n+' '+r.a+' Baku')}" target="_blank" rel="noopener">Xəritədə</a>${r.src==='osm'?'':`<a href="https://wolt.com/az/aze/baku/restaurant/${esc(r.s)}" target="_blank" rel="noopener">Wolt səhifəsi</a>`}${r.w&&/^https?:\/\//.test(r.w)&&!/wolt\.com/.test(r.w)?`<a href="${esc(r.w)}" target="_blank" rel="noopener">Sayt</a>`:''}${r.ig&&/^[\w.]+$/.test(r.ig)?`<a href="https://www.instagram.com/${esc(r.ig)}/" target="_blank" rel="noopener">Instagram</a>`:`<a href="https://www.google.com/search?q=${encodeURIComponent((r.brand||r.n)+' Baku instagram')}" target="_blank" rel="noopener">Instagram-da tap</a>`}</div>
  ${branches.length?`<h3 style="margin-top:18px">Digər filiallar (${branches.length})</h3><div class="plist" style="margin-top:8px">${branches.slice(0,6).map(b=>`<button class="linkb" style="display:block;padding:6px 0" data-r="${esc(b.s)}">${esc(b.n)} · ${esc(b.a)}${b.dd!=null?' · '+fmtKm(b.dd):''}</button>`).join('')}</div>`:''}
  <h3 style="margin-top:18px">Menyu</h3><div class="iw" style="margin:8px 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input class="inp" id="mq" type="search" placeholder="Menyuda axtar" aria-label="Menyuda axtar"></div><div id="menu"><div class="empty">Menyu yüklənir…</div></div>`);
- if(r.m<0){$('#menu').innerHTML=`<div class="empty">${r.src==='osm'?'Bu restoran Wolt-da olmadığı üçün menyusu yoxdur. Zəng edib soruşa bilərsən.':'Bu restoranın menyusu hələ yığılmayıb.'}</div>`;return}
+ if(!(r.m>=0)){$('#menu').innerHTML=`<div class="empty">${r.src==='osm'?'Bu restoran Wolt-da olmadığı üçün menyusu yoxdur. Zəng edib soruşa bilərsən.':'Bu restoranın menyusu hələ yığılmayıb.'}</div>`;return}
  const all=(await getMenu(r.m))[r.s];if(!all){$('#menu').innerHTML='<div class="empty">Menyu tapılmadı.</div>';return}
  const draw=()=>{const q=norm($('#mq')?.value||'');$('#menu').innerHTML=all.map(([c,items],i)=>{const it=q?items.filter(x=>norm(x[0]).includes(q)):items;if(!it.length)return'';return`<details class="mc" ${q||i<2?'open':''}><summary>${esc(c)} <span class="note">${it.length}</span></summary>${it.map(x=>`<div class="mi"><span>${esc(x[0])}</span><b>${x[2]?`<s class="note">${azn(x[2])}</s> `:''}${azn(x[1])}</b></div>`).join('')}</details>`}).join('')||'<div class="empty">Uyğun yemək yoxdur.</div>'};
  draw();$('#mq').addEventListener('input',draw)}
@@ -498,7 +498,7 @@ function setHere(h){HERE=h;ls.set('rm_here',JSON.stringify(h));if(h&&$('#rsort')
 function prepRestLoc(){const sel=$('#rloc');if(HERE&&HERE.custom&&!sel.querySelector('option[value=c]'))sel.insertAdjacentHTML('beforeend',`<option value="c">Xəritədən: ${esc(HERE.name)}</option>`);if(HERE&&HERE.custom)sel.value='c'}
 
 /* ---------- routing & events ---------- */
-function route(){const v=['marketler','restoranlar','diger'].includes(location.hash.slice(1))?location.hash.slice(1):'marketler';
+function route(){$('#sres').classList.remove('on');const v=['marketler','restoranlar','diger'].includes(location.hash.slice(1))?location.hash.slice(1):'marketler';
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v))}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-s],[data-r],[data-rc],[data-cs],[data-ps],[data-gq],[data-vq],[data-sdisc]');if(!t)return;
  if(t.dataset.rc!=null){rCat=rCat===t.dataset.rc?'':t.dataset.rc;renderRCats();renderRests();$('#rlistband').scrollIntoView({behavior:'smooth'});return}
