@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Abram Sinema</title>
-<meta name="claude:search" content="Abram Sinema is a personal film and TV series watchlist with posters, IMDb ratings, trailers and where-to-watch links, grouped by country (Hollywood, Turkish, Korean, Iranian, Indian, European) and genre. You search the list, mark titles as watched or urgent, and add new films by typing or pasting any text, which Claude identifies online. Dark black and turquoise streaming-app look, like a Netflix-style home screen.">
+<title>AbRam Cinema</title>
+<meta name="claude:search" content="AbRam Cinema is a personal film and TV series watchlist with posters, IMDb ratings, trailers and where-to-watch links, grouped by country (Hollywood, Turkish, Korean, Iranian, Indian, European) and genre. You search the list, mark titles as watched or urgent, and add new films by typing or pasting any text, which Claude identifies online. Dark black and turquoise streaming-app look, like a Netflix-style home screen.">
 <meta name="theme-color" content="#030607">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -191,19 +191,82 @@ html.tv .dock{bottom:24px}html.tv .dock button{height:58px;font-size:17px}html.t
 @media(max-width:620px){html:not(.tv) .tvb{display:none}}
 .web{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:16px;border-radius:16px;background:linear-gradient(120deg,#0b2a27,#0a1517);border:1px solid #1d3a3d}
 .web b{display:block;font-size:16px}.web small{color:var(--mute);font-size:13.5px;font-weight:600}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- wow ---- */
+body::before{content:"";position:fixed;inset:-20vh -20vw auto;height:80vh;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 20% 0%,#18e0cc22,transparent 70%),radial-gradient(35% 45% at 90% 10%,#0fa99a1c,transparent 70%)}
+.hero{display:block;min-height:min(78vh,680px);position:relative;overflow:hidden;isolation:isolate}
+.hero::after{display:none}
+.sl{position:absolute;inset:0;display:flex;align-items:flex-end;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s 1s}
+.sl.on{opacity:1;visibility:visible;transition:opacity 1s ease;position:relative;min-height:min(78vh,680px)}
+.sl .bg{position:absolute;inset:-60px;background-size:cover;background-position:center 25%;filter:blur(40px) saturate(1.5) brightness(.45);z-index:-3}
+.sl .bp{position:absolute;top:0;bottom:0;right:0;width:min(62%,900px);background-size:cover;background-position:center 20%;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 35%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 35%);mask-composite:intersect;opacity:.85}
+.sl.on .bp{animation:kb 14s ease-out both}
+@keyframes kb{from{transform:scale(1.18) translateX(30px)}to{transform:scale(1.02)}}
+.sl::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#030607 6%,#030607d0 38%,#03060700 70%),linear-gradient(0deg,#030607 0%,#03060700 40%),linear-gradient(180deg,#03060799,transparent 25%)}
+.sl .htx>*{opacity:0;transform:translateY(18px)}
+.sl.on .htx>*{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.sl.on .htx>:nth-child(2){animation-delay:.08s}.sl.on .htx>:nth-child(3){animation-delay:.16s}.sl.on .htx>:nth-child(4){animation-delay:.24s}.sl.on .htx>:nth-child(5){animation-delay:.32s}
+@keyframes up{to{opacity:1;transform:none}}
+.hero h1{font-size:clamp(36px,7vw,80px);text-shadow:0 4px 40px #000;background:linear-gradient(180deg,#fff 55%,#c9fbf4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .pst{position:relative;padding:0;border:0;transform:perspective(900px) rotateY(-10deg);box-shadow:0 40px 80px #000d,0 0 0 1px #ffffff1a,0 0 70px #18e0cc33;transition:transform .5s}
+.hero .pst:hover,.hero .pst:focus{transform:perspective(900px) rotateY(0) scale(1.03)}
+.hero .pst img{width:100%;height:100%;object-fit:cover}
+.shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff40 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.sl.on .shine{animation:sh 2.2s 1s ease both}
+@keyframes sh{to{transform:translateX(120%)}}
+.kick .g{background:var(--tq);box-shadow:0 0 12px var(--tq)}
+.kick span{animation:pu 1.6s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(1.5);opacity:.6}}
+.dots{position:absolute;z-index:3;left:max(16px,calc(50% - 604px));bottom:14px;display:flex;gap:6px}
+.dots button{width:44px;height:30px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots i{display:block;width:26px;height:4px;border-radius:2px;background:#ffffff33;overflow:hidden;position:relative}
+.dots button[aria-pressed=true] i::after{content:"";position:absolute;inset:0;background:var(--tq);transform-origin:left;animation:bar 7s linear both;box-shadow:0 0 10px var(--tq)}
+@keyframes bar{from{transform:scaleX(0)}}
+.btn.p{background:linear-gradient(135deg,#3ff5e0,#13c9b6);position:relative;overflow:hidden}
+.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff70 50%,transparent 70%);transform:translateX(-130%);transition:transform .7s}
+.btn.p:hover::after,.btn.p:focus::after{transform:translateX(130%)}
+.btn{transition:transform .2s,box-shadow .2s,background .2s}.btn:active{transform:scale(.96)}
+.cd .im::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff2e 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}
+.cd:hover .im::after,.cd:focus .im::after{transform:translateX(120%)}
+.cd:hover .im,.cd:focus-visible .im{transform:translateY(-6px) scale(1.03);box-shadow:0 0 0 2px var(--tq),0 18px 40px #000c,0 0 40px #18e0cc40}
+.cd .im{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.sec{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.sec.in{opacity:1;transform:none}
+.sec h2{position:relative}
+.row.top{grid-auto-columns:clamp(170px,22vw,250px);padding-top:6px}
+.tn{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.tn>b{font:800 clamp(90px,12vw,150px)/.78 Unbounded,sans-serif;color:var(--bg);-webkit-text-stroke:2px var(--tq);margin-right:-18px;letter-spacing:-.08em;filter:drop-shadow(0 0 14px #18e0cc66);position:relative;z-index:0;padding-bottom:46px}
+.tn .cd{position:relative;z-index:1}
+.st{transition:transform .3s}.st b{text-shadow:0 0 24px #18e0cc66}
+.dtb{position:absolute;inset:0 0 auto;height:260px;background-size:cover;background-position:center 20%;filter:blur(30px) saturate(1.4) brightness(.5);opacity:.9;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);pointer-events:none;border-radius:22px 22px 0 0}
+.sheet{overflow-x:hidden}.sheet>.grab,.sheet>.dt{position:relative}
+.dtop .pst{box-shadow:0 20px 40px #000c,0 0 40px #18e0cc30}
+.splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .6s .1s,visibility 0s .7s}
+.splash.off{opacity:0;visibility:hidden}
+.sp-in{display:flex;align-items:center;gap:14px;font:800 clamp(28px,7vw,54px)/1 Unbounded,sans-serif;letter-spacing:-.03em;animation:zi 1.1s cubic-bezier(.2,.8,.2,1) both}
+.sp-in b{color:var(--tq);text-shadow:0 0 30px #18e0cc99}
+.sp-in i{width:1.3em;height:1.3em;border-radius:.3em;background:conic-gradient(from 200deg,var(--tq),#0a6f66,var(--tq));display:grid;place-items:center;font-style:normal;color:#012;font-size:.6em;box-shadow:0 0 60px #18e0cc99;animation:spn 1.1s ease both}
+@keyframes zi{from{opacity:0;transform:scale(.85);filter:blur(10px)}}
+@keyframes spn{from{transform:rotate(-120deg) scale(.4)}}
+.logo i{animation:gl 4s ease-in-out infinite}
+@keyframes gl{50%{box-shadow:0 0 34px #18e0cc99}}
+@media(max-width:620px){.hero,.sl.on{min-height:0}.sl .bp{width:100%;opacity:.45;-webkit-mask-image:linear-gradient(0deg,transparent 30%,#000);mask-image:linear-gradient(0deg,transparent 30%,#000)}.sl::after{background:linear-gradient(0deg,#030607 30%,#030607aa 60%,#03060755)}.hero .pst{transform:none}.dots{left:16px;bottom:4px}.hin{padding-bottom:38px}.tn>b{-webkit-text-stroke-width:1.5px;margin-right:-12px;padding-bottom:42px}}
+html.tv .hero,html.tv .sl.on{min-height:min(80vh,760px)}
+html.tv .tn>b{font-size:170px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sec,.sl .htx>*{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <a class="logo" href="#"><i>▶</i><span>Abram <b>Sinema</b></span></a>
+    <a class="logo" href="#"><i>▶</i><span>AbRam <b>Cinema</b></span></a>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Film, serial, aktyor axtar, siyahıda və internetdə…" autocomplete="off" enterkeyhint="search" aria-label="Axtar"></label>
     <button class="tvb" id="tvb" aria-pressed="false" title="TV rejimi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg><span>TV</span></button>
   </div>
   <nav class="tabs" id="tabs"></nav>
 </header>
-<div id="app"><div class="load">Abram Sinema yüklənir…</div></div>
+<div class="splash" id="splash"><div class="sp-in"><i>▶</i><div>AbRam <b>Cinema</b></div></div></div>
+<div id="app"><div class="load">AbRam Cinema yüklənir…</div></div>
 
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Film"></section>
@@ -217,9 +280,9 @@ html.tv .dock{bottom:24px}html.tv .dock button{height:58px;font-size:17px}html.t
     <div class="btns" style="margin-top:12px"><button class="btn p" id="addgo">İnternetdə tap</button><button class="btn s" id="addraw">Olduğu kimi əlavə et</button></div>
     <div class="res" id="addres"></div>
     <div class="how">
-      <div><i>1</i><span>Bu səhifəni telefonda aç, brauzerin “Paylaş” menyusundan <b>Ana ekrana əlavə et</b> seç. Abram Sinema tətbiq kimi ekranda olacaq.</span></div>
+      <div><i>1</i><span>Bu səhifəni telefonda aç, brauzerin “Paylaş” menyusundan <b>Ana ekrana əlavə et</b> seç. AbRam Cinema tətbiq kimi ekranda olacaq.</span></div>
       <div><i>2</i><span>Instagram, TikTok, Google və ya mail-də film görəndə adını və ya yazını <b>kopyala</b>.</span></div>
-      <div><i>3</i><span>Abram Sinema-nı aç, aşağıdakı <b>+</b> düyməsinə bas, yapışdır, “İnternetdə tap”. Film posteri, reytinqi ilə siyahıya düşür və bütün cihazlarında görünür.</span></div>
+      <div><i>3</i><span>AbRam Cinema-nı aç, aşağıdakı <b>+</b> düyməsinə bas, yapışdır, “İnternetdə tap”. Film posteri, reytinqi ilə siyahıya düşür və bütün cihazlarında görünür.</span></div>
     </div>
   </div>
 </section>
@@ -286,7 +349,7 @@ function paint(root=document){
     if(src){im.src=src;im.classList.add('ok');im.closest('.cd,.pst,.bgw')?.classList.add('hasimg')}
     else{const f=byId(id);if(f&&f.pc!=null)loadChunk(f.pc)}
   });
-  const hb=$('.hero .bg');if(hb&&PCACHE[hb.dataset.id])hb.style.backgroundImage='url('+PCACHE[hb.dataset.id]+')';
+  document.querySelectorAll('.hero .bg,.hero .bp,.dtb').forEach(hb=>{const u=PCACHE[hb.dataset.id];if(u&&!hb.style.backgroundImage)hb.style.backgroundImage='url('+u+')'});
 }
 const IDX={};const byId=id=>IDX[id]||ADDED[id];
 
@@ -305,14 +368,28 @@ function chips(){
   return `<div class="chips" id="chips">${C.map(([k,l,n])=>`<button class="chip" data-chip="${esc(k)}" aria-pressed="${chip===k}">${esc(l)} <em>${n}</em></button>`).join('')}</div>`;
 }
 
+let heroPool=[],heroIx=0,heroT=null;
+function slide(f,k){
+  const s=st(f);
+  return `<div class="sl${k===heroIx?' on':''}" data-k="${k}"><div class="bg" data-id="${esc(f.id)}"></div><div class="bp" data-id="${esc(f.id)}"></div><div class="hin"><div class="htx"><div class="kick">${isUrg(f)?'<span></span>Təcili izlə':+f.rating>=8?'<span class="g"></span>Şah əsər · IMDb '+esc(f.rating):'<span class="g"></span>Bu axşam üçün'}</div><h1>${esc(f.title)}</h1><div class="meta">${f.rating?`<span class="imdb"><b>IMDb</b>${esc(f.rating)}</span>`:''}<span>${esc(yr(f))}</span><span>${kindL(f)}</span><span>${esc(REG[f.reg]||'')}</span><span>${esc(gl(f).slice(0,3).join(', '))}</span></div><p class="plot">${esc(f.plot||'')}</p><div class="btns"><button class="btn p" data-open="${esc(f.id)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Harada izləyim</button>${trailerA(f,'btn s')}<button class="btn s${s.s==='want'?' on':''}" data-want="${esc(f.id)}">${s.s==='want'?'✓ Siyahıda':'+ İzləyəcəm'}</button></div></div><button class="pst cd hasimg" data-open="${esc(f.id)}" aria-label="${esc(f.title)}"><img data-id="${esc(f.id)}" alt=""><i class="shine"></i></button></div></div>`;
+}
 function hero(L){
   const pool=L.filter(f=>f.poster&&!isSeen(f));
   if(!pool.length)return'';
-  let f=byId(heroId);
-  if(!f||!pool.includes(f)){const u=pool.filter(isUrg);const p=u.length?u:pool.filter(x=>+x.rating>=7.5);f=(p.length?p:pool)[Math.floor(Math.random()*(p.length||pool.length))];heroId=f.id}
-  const s=st(f);
-  return `<section class="hero"><div class="bg" data-id="${esc(f.id)}"></div><div class="hin"><div><div class="kick">${isUrg(f)?'<span></span>Təcili izlə':'Bu axşam üçün'}</div><h1>${esc(f.title)}</h1><div class="meta">${f.rating?`<span class="imdb"><b>IMDb</b>${esc(f.rating)}</span>`:''}<span>${esc(yr(f))}</span><span>${kindL(f)}</span><span>${esc(REG[f.reg]||'')}</span><span>${esc(gl(f).slice(0,3).join(', '))}</span></div><p class="plot">${esc(f.plot||'')}</p><div class="btns"><button class="btn p" data-open="${esc(f.id)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Harada izləyim</button>${trailerA(f,'btn s')}<button class="btn s${s.s==='want'?' on':''}" data-want="${esc(f.id)}">${s.s==='want'?'✓ Siyahıda':'+ İzləyəcəm'}</button></div></div><button class="pst cd hasimg" data-open="${esc(f.id)}" style="padding:0;border:0"><img data-id="${esc(f.id)}" alt="${esc(f.title)}" style="width:100%;height:100%;object-fit:cover"></button></div></section>`;
+  if(!heroPool.length||heroPool.some(f=>!pool.includes(f))){
+    const u=pool.filter(isUrg),top=pool.filter(x=>+x.rating>=7.8&&!isUrg(x)).sort(()=>Math.random()-.5);
+    heroPool=[...u.sort(()=>Math.random()-.5).slice(0,3),...top].slice(0,7);heroIx=Math.min(heroIx,heroPool.length-1);
+  }
+  return `<section class="hero" id="hero">${heroPool.map(slide).join('')}<div class="dots">${heroPool.map((f,k)=>`<button data-hk="${k}" aria-label="${esc(f.title)}" aria-pressed="${k===heroIx}"><i></i></button>`).join('')}</div></section>`;
 }
+function heroGo(k){
+  const h=$('#hero');if(!h||!heroPool.length)return;
+  heroIx=(k+heroPool.length)%heroPool.length;
+  h.querySelectorAll('.sl').forEach(x=>x.classList.toggle('on',+x.dataset.k===heroIx));
+  h.querySelectorAll('.dots button').forEach((b,i)=>b.setAttribute('aria-pressed',i===heroIx));
+  paint(h);heroTick();
+}
+function heroTick(){clearTimeout(heroT);heroT=setTimeout(()=>{if(document.hidden||document.querySelector('.sheet.on')||(tvOn&&document.activeElement?.closest('#hero')))return heroTick();heroGo(heroIx+1)},7000)}
 const trailerA=(f,c)=>`<a class="${c}" href="${f.trailer&&/^[\w-]{6,20}$/.test(f.trailer)?'https://www.youtube.com/watch?v='+enc(f.trailer):'https://www.youtube.com/results?search_query='+enc(f.title+' '+(f.year||'')+' trailer')}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Treyler</a>`;
 
 function render(){
@@ -323,7 +400,7 @@ function render(){
   let h='';
   const plain=view==='home'&&!chip&&!q;
   if(plain){
-    h+=hero(L.filter(f=>f.found!==false));
+    h+=hero(L.filter(f=>f.found!==false));setTimeout(heroTick,0);
     const seen=A.filter(isSeen).length,pc=A.length?Math.round(seen/A.length*100):0;
     h+=`<div class="stats"><div class="st"><b>${cnt.m}</b><span>film</span></div><div class="st"><b>${cnt.s}</b><span>serial</span></div><div class="st"><b>${A.filter(isUrg).length}</b><span>təcili</span></div><div class="st w" style="--p:${pc}%"><b>${seen}</b><span>izlənib · ${pc}%</span></div></div>`;
   }
@@ -335,7 +412,9 @@ function render(){
     h+=row('🔥 Təcili izlə',un.filter(isUrg),'sən qeyd etmisən','u:1');
     h+=row('Pulsuz izlə',un.filter(isFree),'qanuni, reklamlı və ya pulsuz','p:1');
     h+=row('Koreya dizi və filmləri',un.filter(f=>f.reg==='kr'),'','r:kr');
-    h+=row('Ən yüksək reytinq',[...un].filter(f=>+f.rating).sort(byRating),'IMDb');
+    const t10=[...un].filter(f=>+f.rating&&f.poster).sort(byRating).slice(0,10);
+    if(t10.length)h+=`<section class="sec"><h2>Top 10<small>siyahındakı ən yüksək IMDb reytinqləri</small></h2><div class="row top">${t10.map((f,i)=>`<div class="tn"><b>${i+1}</b>${card(f)}</div>`).join('')}</div></section>`;
+    h+=row('Ən yüksək reytinq',[...un].filter(f=>+f.rating).sort(byRating).slice(10),'IMDb');
     h+=row('Türk',un.filter(f=>f.reg==='tr'),'','r:tr');
     h+=row('İran kinosu',un.filter(f=>f.reg==='ir'),'','r:ir');
     h+=row('Komediya',un.filter(f=>(f.genres||[]).includes('Comedy')).sort(byRating),'','g:Comedy');
@@ -360,7 +439,9 @@ function render(){
   $('#app').innerHTML=h;
   const sc=$('#chips [aria-pressed=true]');if(sc&&chip)sc.scrollIntoView({inline:'center',block:'nearest'});
   paint();
+  if(window.IntersectionObserver){revObs?.disconnect();revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target)}}),{rootMargin:'0px 0px -40px'});document.querySelectorAll('#app .sec').forEach(x=>revObs.observe(x))}else document.querySelectorAll('#app .sec').forEach(x=>x.classList.add('in'))
 }
+let revObs=null;
 
 const sk=n=>String(n).toLowerCase().replace(/^amazon /,'').replace(/^max$/,'hbo').split(/[ +]/)[0];
 function svcLinks(f){
@@ -374,7 +455,7 @@ function svcLinks(f){
 function openFilm(id){
   const f=byId(id);if(!f)return;
   const s=st(f);
-  $('#sheet').innerHTML=`<div class="grab"></div><button class="x" data-close aria-label="Bağla">×</button><div class="dt"><div class="dtop"><div class="pst">${f.poster?`<img data-id="${esc(f.id)}" alt="">`:`<div class="ph" style="display:flex">${esc(f.title)}</div>`}</div><div><h2>${esc(f.title)}</h2>${f.original&&f.original!==f.title?`<div class="orig">${esc(f.original)}</div>`:''}<div class="meta">${f.rating?`<span class="imdb"><b>IMDb</b>${esc(f.rating)}</span>`:''}<span>${esc(yr(f))}</span><span>${kindL(f)}</span>${f.runtime?`<span>${esc(f.runtime)}</span>`:''}</div><div class="tags">${f.reg?`<span class="reg">${esc(REG[f.reg]||f.reg)}</span>`:''}${gl(f).map(g=>`<span>${esc(g)}</span>`).join('')}${isUrg(f)?'<span style="background:var(--hot);color:#fff">Təcili</span>':''}</div>${(f.director||[]).length?`<p class="ppl" style="margin:12px 0 0">Rejissor: <b>${esc(f.director.join(', '))}</b></p>`:''}${(f.cast||[]).length?`<p class="ppl" style="margin:4px 0 0">Rollarda: <b>${esc(f.cast.join(', '))}</b></p>`:''}</div></div>
+  $('#sheet').innerHTML=`<div class="dtb" data-id="${esc(f.id)}"></div><div class="grab"></div><button class="x" data-close aria-label="Bağla">×</button><div class="dt"><div class="dtop"><div class="pst">${f.poster?`<img data-id="${esc(f.id)}" alt="">`:`<div class="ph" style="display:flex">${esc(f.title)}</div>`}</div><div><h2>${esc(f.title)}</h2>${f.original&&f.original!==f.title?`<div class="orig">${esc(f.original)}</div>`:''}<div class="meta">${f.rating?`<span class="imdb"><b>IMDb</b>${esc(f.rating)}</span>`:''}<span>${esc(yr(f))}</span><span>${kindL(f)}</span>${f.runtime?`<span>${esc(f.runtime)}</span>`:''}</div><div class="tags">${f.reg?`<span class="reg">${esc(REG[f.reg]||f.reg)}</span>`:''}${gl(f).map(g=>`<span>${esc(g)}</span>`).join('')}${isUrg(f)?'<span style="background:var(--hot);color:#fff">Təcili</span>':''}</div>${(f.director||[]).length?`<p class="ppl" style="margin:12px 0 0">Rejissor: <b>${esc(f.director.join(', '))}</b></p>`:''}${(f.cast||[]).length?`<p class="ppl" style="margin:4px 0 0">Rollarda: <b>${esc(f.cast.join(', '))}</b></p>`:''}</div></div>
   ${f.plot?`<p>${esc(f.plot)}</p>`:''}
   ${f.note?`<div class="note"><b>Sənin qeydin</b>${esc(f.note)}</div>`:''}
   ${f.guess?`<div class="note g"><b>Ehtimal</b>Bu adı “${esc(f.q)}” kimi başa düşdüm. Düz deyilsə, aşağıdan “Bu deyil” bas.</div>`:''}
@@ -443,6 +524,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,a');if(!t)return;
   const d=t.dataset;
   if(d.open){openFilm(d.open);return}
+  if(d.hk!==undefined){heroGo(+d.hk);return}
   if(t.hasAttribute('data-close')){closeSheets();return}
   if(d.tab){tab=d.tab;chip='';render();scrollTo({top:0});return}
   if(d.chip!==undefined){chip=chip===d.chip&&d.chip?'':d.chip;if(view!=='home'){view='home'}render();if(chip)$('#app').scrollIntoView();return}
@@ -514,7 +596,7 @@ addEventListener('keydown',e=>{
 setTv(!!tvOn);
 
 /* ---------- boot ---------- */
-fetch('data/films.json').then(r=>r.json()).then(j=>{D=j;D.films.forEach(f=>IDX[f.id]=f);render();setTimeout(askIfBack,1500)}).catch(()=>{$('#app').innerHTML='<div class="load">Məlumat yüklənmədi. Səhifəni yenilə.</div>'});
+fetch('data/films.json').then(r=>r.json()).then(j=>{D=j;D.films.forEach(f=>IDX[f.id]=f);render();setTimeout(()=>$('#splash').classList.add('off'),900);setTimeout(askIfBack,1500)}).catch(()=>{$('#splash').classList.add('off');$('#app').innerHTML='<div class="load">Məlumat yüklənmədi. Səhifəni yenilə.</div>'});
 
 (async()=>{
   if(!window.claude?.use)return;
