@@ -403,3 +403,4 @@ Bloodhounds|2023|s|kr||şəkil: Bloodhounds
 My Name|2021|s|kr||şəkil: My Name
 Mercy for None|2025|s|kr||şəkil: Mercy for None
 Trigger|2025|s|kr||şəkil: Trigger
+Bridgerton|2020|s|us||bridgerton|tt8740790
