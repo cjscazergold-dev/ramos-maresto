@@ -223,7 +223,7 @@ const isUrg=f=>st(f).u!==undefined?st(f).u:f.urgent;
 const gl=f=>(f.genres||[]).map(g=>GEN[g]||g);
 const nm=s=>String(s||'').toLowerCase().replace(/ı/g,'i').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ə/g,'e').replace(/[^a-z0-9]+/g,' ').trim();
 const kindL=f=>f.kind==='s'?'Serial':'Film';
-const yr=f=>f.years&&f.kind==='s'?String(f.years).replace(/–$/,'–…'):(f.year||'');
+const yr=f=>{if(!(f.years&&f.kind==='s'))return f.year||'';const y=String(f.years).replace(/-/g,'–'),m=y.match(/^(\d{4})–(\d{4})$/);return m&&m[1]===m[2]?m[1]:y.replace(/–$/,'–…')};
 
 function lev(a,b){if(Math.abs(a.length-b.length)>3)return 9;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1),i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]?d[i-2][j-2]+1:9):j}return d[a.length][b.length]}
 function match(f,qq){
