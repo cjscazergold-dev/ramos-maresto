@@ -160,7 +160,7 @@ textarea:focus{border-color:var(--tq)}
 .toast{position:fixed;z-index:80;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#012;font-weight:800;padding:10px 18px;border-radius:14px;opacity:0;transition:.25s;pointer-events:none;font-size:14px;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .load{padding:80px 16px;text-align:center;color:var(--mute)}
-@media(max-width:620px){.tvb{display:none}.hero{min-height:0}.hin{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 16px 24px}.hero .pst{order:-1;width:132px}.hero .bg{filter:blur(18px) saturate(1.3) brightness(.6)}.stats{gap:6px}.st{padding:10px 8px}.st b{font-size:20px}.st span{font-size:11.5px}.btns .btn{flex:1 1 auto;justify-content:center}.dock button .t{display:none}.dock .add .t{display:inline}.logo span.full{display:none}}
+@media(max-width:620px){.hero{min-height:0}.hin{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 16px 24px}.hero .pst{order:-1;width:132px}.hero .bg{filter:blur(18px) saturate(1.3) brightness(.6)}.stats{gap:6px}.st{padding:10px 8px}.st b{font-size:20px}.st span{font-size:11.5px}.btns .btn{flex:1 1 auto;justify-content:center}.dock button .t{display:none}.dock .add .t{display:inline}.logo span.full{display:none}}
 @media(max-width:420px){.hero h1{font-size:28px}.btn{height:44px;padding:0 14px}}
 .tvb{flex:none;height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:#0b1517;color:var(--mute);font-weight:800;display:flex;align-items:center;gap:6px}
 .tvb svg{width:20px;height:20px}.tvb[aria-pressed=true]{background:var(--tq);color:#012;border-color:var(--tq)}
@@ -182,6 +182,13 @@ html.tv .sheet{width:min(1100px,90vw)}
 html.tv .where{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 html.tv .where a{min-height:64px;font-size:18px}
 html.tv .dock{bottom:24px}html.tv .dock button{height:58px;font-size:17px}html.tv .dock button .t{display:inline}
+.ask{position:fixed;z-index:45;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:620px;margin:auto;display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 12px;align-items:center;padding:12px;border-radius:18px;background:#0b2422f2;border:1px solid var(--tq2);box-shadow:0 20px 50px #000c;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transform:translateY(30px);opacity:0;pointer-events:none;transition:.3s}
+.ask.on{transform:none;opacity:1;pointer-events:auto}
+.askp{width:48px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:#13403c}.askp img{width:100%;height:100%;object-fit:cover}
+.ask b{display:block;font-size:16px}.ask small{color:var(--mute);font-size:13px;font-weight:600}
+.askb{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.askb .btn{justify-content:center;height:44px}
+@media(min-width:621px){.ask{grid-template-columns:48px minmax(0,1fr) auto}.askb{grid-column:auto;display:flex}}
+@media(max-width:620px){html:not(.tv) .tvb{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -220,6 +227,7 @@ html.tv .dock{bottom:24px}html.tv .dock button{height:58px;font-size:17px}html.t
   <button class="add" id="addbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg><span class="t">Əlavə et</span></button>
   <button data-v="seen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 5 5 9-10"/></svg><span class="t">İzlədim</span></button>
 </nav>
+<div class="ask" id="ask" role="dialog" aria-label="İzlədin?"><div class="askp" id="askp"></div><div><b id="askt"></b><small>Filmə baxdınsa, izlədiklərinə köçürüm</small></div><div class="askb"><button class="btn p" id="askyes">✓ İzlədim</button><button class="btn s" id="askno">Hələ yox</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -355,8 +363,8 @@ const sk=n=>String(n).toLowerCase().replace(/^amazon /,'').replace(/^max$/,'hbo'
 function svcLinks(f){
   const t=f.title,hit={};
   let h='';
-  (f.where||[]).forEach(o=>{if(/^https:\/\//.test(o.u)){hit[sk(o.n)]=1;h+=`<a class="hit" href="${esc(o.u)}" target="_blank" rel="noopener"><i style="background:var(--tq2)">▶</i><div>${esc(o.n)}<small>${esc(OFFER[o.t]||o.t)} · var</small></div></a>`}});
-  SVC.forEach(([n,ic,c,u,rg,fr])=>{if(!hit[sk(n)]&&(!rg||rg.includes(f.reg)))h+=`<a href="${esc(u(t))}" target="_blank" rel="noopener"><i style="background:${c}">${ic}</i><div>${n}<small>${fr?'pulsuz bölmə · axtar':'axtar'}</small></div></a>`});
+  (f.where||[]).forEach(o=>{if(/^https:\/\//.test(o.u)){hit[sk(o.n)]=1;h+=`<a class="hit" data-watch="${esc(f.id)}" href="${esc(o.u)}" target="_blank" rel="noopener"><i style="background:var(--tq2)">▶</i><div>${esc(o.n)}<small>${esc(OFFER[o.t]||o.t)} · var</small></div></a>`}});
+  SVC.forEach(([n,ic,c,u,rg,fr])=>{if(!hit[sk(n)]&&(!rg||rg.includes(f.reg)))h+=`<a data-watch="${esc(f.id)}" href="${esc(u(t))}" target="_blank" rel="noopener"><i style="background:${c}">${ic}</i><div>${n}<small>${fr?'pulsuz bölmə · axtar':'axtar'}</small></div></a>`});
   h+=`<a href="${esc('https://www.google.com/search?q='+enc(t+' '+(f.year||'')+(f.kind==='s'?' dizi':' film')+' izle'))}" target="_blank" rel="noopener"><i style="background:#1a73e8">G</i><div>Google<small>harada var</small></div></a>`;
   return h;
 }
@@ -454,6 +462,23 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();if(q&&view!=='home')view='home';render()},180)});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur()}});
 
+/* ---------- İzlədin? ---------- */
+let pend=ls('as_pend');
+function askIfBack(){
+  if(!pend||document.hidden)return;
+  const f=byId(pend.id);
+  if(!f||isSeen(f)||Date.now()-pend.t<20000){if(!f||isSeen(f)){pend=null;ls('as_pend',null)}return}
+  $('#askt').textContent='“'+f.title+'” izlədin?';
+  $('#askp').innerHTML=f.poster&&PCACHE[f.id]?`<img alt="" src="${PCACHE[f.id]}">`:'';
+  $('#ask').classList.add('on');if(tvOn)setTimeout(()=>$('#askyes').focus(),100);
+}
+function askDone(seen){const id=pend&&pend.id;$('#ask').classList.remove('on');pend=null;ls('as_pend',null);if(seen&&id){setState(id,{s:'seen'});toast('İzlədiklərinə köçürüldü ✓')}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-watch]');if(a){pend={id:a.dataset.watch,t:Date.now()};ls('as_pend',pend)}},true);
+document.addEventListener('visibilitychange',()=>setTimeout(askIfBack,600));
+addEventListener('focus',()=>setTimeout(askIfBack,600));
+$('#askyes').addEventListener('click',()=>askDone(true));
+$('#askno').addEventListener('click',()=>askDone(false));
+
 /* ---------- TV ---------- */
 const TVUA=/SMART-TV|SmartTV|Tizen|Web0S|webOS|NetCast|BRAVIA|Android TV|GoogleTV|AFT[A-Z]|HbbTV|CrKey|Philips|VIDAA|Roku/i.test(navigator.userAgent);
 let tvOn=ls('as_tv');if(tvOn===null)tvOn=TVUA;
@@ -486,7 +511,7 @@ addEventListener('keydown',e=>{
 setTv(!!tvOn);
 
 /* ---------- boot ---------- */
-fetch('data/films.json').then(r=>r.json()).then(j=>{D=j;D.films.forEach(f=>IDX[f.id]=f);render()}).catch(()=>{$('#app').innerHTML='<div class="load">Məlumat yüklənmədi. Səhifəni yenilə.</div>'});
+fetch('data/films.json').then(r=>r.json()).then(j=>{D=j;D.films.forEach(f=>IDX[f.id]=f);render();setTimeout(askIfBack,1500)}).catch(()=>{$('#app').innerHTML='<div class="load">Məlumat yüklənmədi. Səhifəni yenilə.</div>'});
 
 (async()=>{
   if(!window.claude?.use)return;
