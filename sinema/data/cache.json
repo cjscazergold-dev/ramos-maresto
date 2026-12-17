@@ -12342,5 +12342,90 @@
 "u": "https://www.netflix.com/title/81696655"
 }
 ]
+},
+"Khatoon|2021|s|x": {
+"imdb": null
+},
+"Les Profs|2013|m|x": {
+"imdb": null
+},
+"Eat Love Kill|2023|s|x": {
+"imdb": null
+},
+"Büyük Kumar|None|m|x": {
+"imdb": null
+},
+"Mahalleden Arkadaşlar|None|m|x": {
+"imdb": null
+},
+"Rich Girls Buy Homeless|None|m|x": {
+"imdb": null
+},
+"Kolej Rüyası|None|m|x": {
+"imdb": null
+},
+"Yeralti|2012|m": {
+"imdb": "tt3828088",
+"title": "Yarali Yüz: Torbacinin Intikami",
+"year": 2012,
+"years": "2012",
+"kind": "m",
+"rating": null,
+"genres": [
+"Drama"
+],
+"plot": null,
+"runtime": null,
+"cast": [
+"Omer Sekerci"
+],
+"director": [
+"Omer Sekerci"
+],
+"country": "Turkey",
+"trailer": null,
+"img": null,
+"where": null
+},
+"Suç Takımı|None|m|x": {
+"imdb": null
+},
+"Modern Doğu Masalları|None|m|x": {
+"imdb": null
+},
+"My Fault|2023|m": {
+"imdb": "tt21909764",
+"title": "My Fault",
+"year": 2023,
+"years": "2023",
+"kind": "m",
+"rating": "6.1",
+"genres": [
+"Drama",
+"Romance"
+],
+"plot": "Noah has to leave her town, boyfriend and friends behind and move into the mansion of her mother's new rich husband. There she meets Nick, her new stepbrother. They fall madly in love in secret.",
+"runtime": "116 min",
+"cast": [
+"Nicole Wallace",
+"Gabriel Guevara",
+"Marta Hazas"
+],
+"director": [
+"Domingo González"
+],
+"country": "Spain",
+"trailer": "xY-qRGC6Yu0",
+"img": "https://m.media-amazon.com/images/M/MV5BNTI4ZWQ5YjYtMmYwMy00OWFmLWFmNDYtZGNlNWMxNTllZjc4XkEyXkFqcGc@._V1_.jpg",
+"where": [
+{
+"n": "Amazon Prime Video",
+"t": "flatrate",
+"u": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.d945ef49-581e-4994-a83d-582c5d93d0c5"
+}
+]
+},
+"Babam|2017|m|x": {
+"imdb": null
 }
 }
