@@ -258,7 +258,7 @@ Creed|2015|m|us||Creed (sylvester stolone); Creed
 Subservience|2024|m|us||Subservience (megan)
 Game Night|2018|m|us||Game night
 Inside Man|2006|m|us||İnside man
-Yeralti|2012|m|tr||Yeraltı (zeki demirkurbuz)
+Yeraltı|2012|m|tr|x|Yeraltı (zeki demirkurbuz)
 The Mick|2017|s|us||The mick (dizi)
 The Odd Life of Timothy Green|2012|m|us||Timothy greenin sıradışı hayatı
 The Wild Robot|2024|m|us||The wild robot (animation)
