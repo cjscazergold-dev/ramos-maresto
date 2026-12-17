@@ -264,6 +264,14 @@ html.tv .tn>b{font-size:170px}
 .plc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-weight:700;color:var(--mute)}.plc .btn{height:40px;padding:0 12px;font-size:14px}
 .sheet.pl{max-height:96vh}@media(min-width:820px){.sheet.pl{width:min(1000px,94vw)}}
 .trz{color:var(--tq);font-size:12px;font-weight:700}
+/* soon */
+.tab.soon{color:var(--tq)}.tab.soon[aria-pressed=true]{color:#012}
+.soonhead{padding:28px 0 4px}.soonhead h1{font:800 clamp(34px,6vw,64px)/1 Unbounded,sans-serif;letter-spacing:-.03em;margin:0;background:linear-gradient(90deg,#fff,var(--tq));-webkit-background-clip:text;background-clip:text;color:transparent}
+.soonhead p{color:var(--mute);max-width:640px;margin:10px 0 0}
+.sc{position:relative}
+.when{margin-top:6px;padding:7px 10px;border-radius:10px;background:#0b2a27;border:1px solid #14504a}
+.when b{display:block;font-size:13px;color:var(--tq)}.when small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.when.hot{background:linear-gradient(135deg,#0d3d38,#0a1f1d);box-shadow:0 0 20px #18e0cc22}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sec,.sl .htx>*{opacity:1;transform:none}}
 </style>
 </head>
@@ -364,7 +372,7 @@ function filtered(){
 
 function loadChunk(n){
   if(PLOAD[n])return PLOAD[n];
-  return PLOAD[n]=fetch('data/posters/'+String(n).padStart(2,'0')+'.json').then(r=>r.json()).then(o=>{Object.assign(PCACHE,o);paint()}).catch(()=>{});
+  return PLOAD[n]=fetch('data/posters/'+(typeof n==='number'?String(n).padStart(2,'0'):n)+'.json').then(r=>r.json()).then(o=>{Object.assign(PCACHE,o);if(n==='pop')for(const k in o)PCACHE[k.slice(1)]=o[k];paint()}).catch(()=>{});
 }
 function paint(root=document){
   root.querySelectorAll('img[data-id]:not(.ok)').forEach(im=>{
@@ -374,7 +382,7 @@ function paint(root=document){
   });
   document.querySelectorAll('.hero .bg,.hero .bp,.dtb').forEach(hb=>{const u=PCACHE[hb.dataset.id];if(u&&!hb.style.backgroundImage)hb.style.backgroundImage='url('+u+')'});
 }
-const IDX={};const byId=id=>IDX[id]||ADDED[id];
+const IDX={},POP={};let UP={seasons:[],popular:[]},SEQ=ls('as_seq')||null;const byId=id=>IDX[id]||ADDED[id]||POP[id];
 
 function card(f){
   const s=st(f),seen=s.s==='seen';
@@ -415,12 +423,47 @@ function heroGo(k){
 function heroTick(){clearTimeout(heroT);heroT=setTimeout(()=>{if(document.hidden||document.querySelector('.sheet.on')||(tvOn&&document.activeElement?.closest('#hero')))return heroTick();heroGo(heroIx+1)},7000)}
 const trailerA=(f,c)=>`<a class="${c}" href="${f.trailer&&/^[\w-]{6,20}$/.test(f.trailer)?'https://www.youtube.com/watch?v='+enc(f.trailer):'https://www.youtube.com/results?search_query='+enc(f.title+' '+(f.year||'')+' trailer')}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>Treyler</a>`;
 
+const MON=['Yan','Fev','Mar','Apr','May','İyn','İyl','Avq','Sen','Okt','Noy','Dek'];
+function dfmt(d){if(!d)return'';const m=String(d).match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);if(!m)return String(d);return(m[3]?+m[3]+' ':'')+(m[2]?MON[+m[2]-1]+' ':'')+m[1]}
+function dleft(d){const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return'';const t=new Date(+m[1],+m[2]-1,+m[3]),n=new Date();n.setHours(0,0,0,0);const k=Math.round((t-n)/864e5);return k>1?k+' gün sonra':k===1?'sabah':k===0?'bu gün':''}
+const soonCount=()=>UP.seasons.filter(x=>x.kind!=='tbd'&&byId(x.id)).length+((SEQ&&SEQ.items)||[]).length;
+function soonCard(f,label,sub,hot){return `<div class="sc">${card(f)}<div class="when${hot?' hot':''}"><b>${esc(label)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div></div>`}
+function soonPage(){
+  const nx=UP.seasons.filter(x=>x.kind==='next'&&byId(x.id)),nw=UP.seasons.filter(x=>x.kind==='new'&&byId(x.id)),tb=UP.seasons.filter(x=>x.kind==='tbd'&&byId(x.id));
+  const seq=((SEQ&&SEQ.items)||[]).filter(x=>byId(x.id));
+  let h='<main><section class="soonhead"><h1>Çox yaxında</h1><p>Siyahındakı serialların yeni sezonları, filmlərin davamları və hələ baxmadığın ən güclü 8+ əsərlər. Hər gün yenilənir.</p></section>';
+  if(nw.length)h+=`<section class="sec in"><h2>Yeni çıxıb<small>son 45 gündə yeni bölüm</small></h2><div class="row">${nw.map(x=>soonCard(byId(x.id),`${x.season?x.season+'-ci sezon':''} çıxdı`,dfmt(x.date))).join('')}</div></section>`;
+  h+=`<section class="sec in"><h2>Yeni sezonlar<small>siyahındakı seriallar</small></h2>${nx.length?`<div class="row">${nx.map(x=>soonCard(byId(x.id),`${x.season?x.season+'-ci sezon':'Yeni bölüm'} · ${dfmt(x.date)}`,dleft(x.date)||(x.ep?x.ep+'-ci bölüm':''),1)).join('')}</div>`:'<p class="empty">Hələ tarix açıqlanmayıb.</p>'}</section>`;
+  h+=`<section class="sec in"><h2>Filmlərin davamı<small>${SEQ&&SEQ.at?'internetdən yoxlanıb: '+esc(dfmt(new Date(SEQ.at).toISOString().slice(0,10))):'internetdə axtarılır…'}</small></h2>${seq.length?`<div class="row">${seq.map(x=>soonCard(byId(x.id),x.title,[dfmt(x.date),x.note].filter(Boolean).join(' · '),1)).join('')}</div>`:`<p class="empty" id="seqst">${sample?'Davamlar axtarılır, bir az gözlə…':'Bu bölmə saytı claude.ai-da açanda dolur.'}</p>`}</section>`;
+  if(tb.length)h+=`<section class="sec in"><h2>Davamı gözlənilir<small>yeni sezon elan olunub, tarix yoxdur</small></h2><div class="row">${tb.map(x=>card(byId(x.id))).join('')}</div></section>`;
+  const pop=UP.popular.filter(f=>!all().some(x=>x.imdb&&x.imdb===f.imdb));
+  if(pop.length)h+=`<section class="sec in"><h2>Siyahında yoxdur, amma 8+<small>indi ən populyar, IMDb 8 və yuxarı</small></h2><div class="row">${pop.filter(f=>f.kind==='s').map(card).join('')}</div><div class="row" style="margin-top:14px">${pop.filter(f=>f.kind!=='s').map(card).join('')}</div></section>`;
+  h+=`<p class="foot">Mənbə: TVMaze, Cinemeta, Claude veb axtarışı. Yenilənib: ${esc(UP.updated||'')}</p></main>`;
+  return h;
+}
+const SEQP=`For a personal watchlist, check which of the FILMS below have a sequel, prequel or new installment that is announced, in production, or released within the last 90 days (today is ${new Date().toISOString().slice(0,10)}). Use web search. Return ONLY a JSON array of objects: {"base": exact title from the list, "title": title of the new film, "date": release date as YYYY-MM-DD or YYYY-MM or YYYY or null, "note": very short status in Azerbaijani (e.g. "çəkilişlər gedir", "kinoteatrlarda", "Netflix-də")}. Only include real, confirmed projects. Films:\n`;
+let seqBusy=false;
+async function soonFx(){
+  if(seqBusy||!sample||(SEQ&&Date.now()-SEQ.at<6*864e5))return;
+  seqBusy=true;
+  try{
+    const F=all().filter(f=>f.kind!=='s'&&f.found!==false&&!f.pop).sort((a,b)=>(+b.rating||0)-(+a.rating||0)).slice(0,160);
+    const r=await sample(SEQP+F.map(f=>f.title+' ('+(f.year||'')+')').join('\n'),{webSearch:!!limits.webSearch,modelTier:'default'});
+    const m=(r.text||'').match(/\[[\s\S]*\]/);const arr=m?JSON.parse(m[0]):[];
+    const items=arr.map(x=>{const b=F.find(f=>nm(f.title)===nm(x.base));return b&&x.title?{id:b.id,title:String(x.title).slice(0,120),date:x.date?String(x.date).slice(0,10):null,note:x.note?String(x.note).slice(0,80):''}:null}).filter(Boolean).sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999')));
+    SEQ={at:Date.now(),items};ls('as_seq',SEQ);
+    if(db){try{await db.doc('meta/sequels').set(SEQ)}catch(e){}}
+    if(tab==='soon')render();
+  }catch(e){const el=$('#seqst');if(el)el.textContent='Davamları indi yoxlaya bilmədim, sonra yenidən cəhd edəcəm.'}
+  seqBusy=false;
+}
 function render(){
   const A=all(),L=filtered();
   const cnt={all:A.length,m:A.filter(f=>f.kind!=='s').length,s:A.filter(f=>f.kind==='s').length};
-  $('#tabs').innerHTML=[['all','Hamısı'],['m','Filmlər'],['s','Seriallar']].map(([k,l])=>`<button class="tab" data-tab="${k}" aria-pressed="${tab===k}">${l}<span class="n">${cnt[k]}</span></button>`).join('');
+  $('#tabs').innerHTML=[['all','Hamısı'],['m','Filmlər'],['s','Seriallar'],['soon','Çox yaxında']].map(([k,l])=>`<button class="tab${k==='soon'?' soon':''}" data-tab="${k}" aria-pressed="${tab===k}">${l}<span class="n">${k==='soon'?soonCount():cnt[k]}</span></button>`).join('');
   document.querySelectorAll('#dock [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   let h='';
+  if(tab==='soon'&&view==='home'&&!q){$('#app').innerHTML=soonPage();paint();soonFx();return}
   const plain=view==='home'&&!chip&&!q;
   if(plain){
     h+=hero(L.filter(f=>f.found!==false));setTimeout(heroTick,0);
@@ -533,6 +576,7 @@ async function take(f,fixing){
   const d=dupOf(f);if(d&&!fixing){toast('Bu artıq siyahıdadır');return d}
   const id=(f.imdb&&/^tt\d+$/.test(f.imdb)?f.imdb:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
   const rec={id,found:!f.notFound,title:String(f.title||f.q||'').slice(0,200),q:String(f.q||'').slice(0,300),original:f.original||null,year:+f.year||null,years:f.years||null,kind:f.kind==='s'?'s':'m',reg:REG[f.reg]?f.reg:'us',genres:Array.isArray(f.genres)?f.genres.slice(0,5).map(String):[],rating:+f.rating||null,imdb:f.imdb||null,plot:f.plot?String(f.plot).slice(0,600):null,cast:Array.isArray(f.cast)?f.cast.slice(0,4).map(String):[],director:Array.isArray(f.director)?f.director.slice(0,2).map(String):[],runtime:f.runtime||null,trailer:f.trailer||null,urgent:!!f.urgent,note:fixing?fixing.note:'',added:1,at:Date.now()};
+  if(f.pop&&f.poster){rec.poster=true;rec.pc='pop'}
   if(IDX[id]){S[id]&&S[id].h&&setState(id,{h:null});toast('Bərpa olundu');return IDX[id]}
   ADDED[id]=rec;ls('as_added',ADDED);
   if(db){try{await db.doc('added/'+safe(id)).set(rec)}catch(e){toast('Yalnız bu cihazda saxlanıldı')}}
@@ -553,6 +597,7 @@ document.addEventListener('click',e=>{
   if(d.tab){tab=d.tab;chip='';render();scrollTo({top:0});return}
   if(d.chip!==undefined){chip=chip===d.chip&&d.chip?'':d.chip;if(view!=='home'){view='home'}render();if(chip)$('#app').scrollIntoView();return}
   if(d.v){view=d.v;chip='';render();scrollTo({top:0});return}
+  if(d.want&&POP[d.want]&&!ADDED[d.want]){const p=POP[d.want];closeSheets();take({...p,reg:'us',q:p.title}).then(r=>r&&setState(r.id,{s:'want'}));return}
   if(d.want){const f=byId(d.want);setState(d.want,{s:st(f).s==='want'?null:'want'});toast(st(f).s==='want'?'İzləyəcəklərə əlavə olundu':'Siyahıdan çıxdı');return}
   if(d.seen){const f=byId(d.seen);setState(d.seen,{s:st(f).s==='seen'?null:'seen'});toast(st(f).s==='seen'?'İzlənmiş kimi qeyd olundu':'Qeyd götürüldü');return}
   if(d.urg){const f=byId(d.urg);setState(d.urg,{u:!isUrg(f)});return}
@@ -663,6 +708,7 @@ addEventListener('keydown',e=>{
 setTv(!!tvOn);
 
 /* ---------- boot ---------- */
+fetch('data/upcoming.json').then(r=>r.json()).then(j=>{UP=j;(j.popular||[]).forEach(f=>POP[f.id]=f);render()}).catch(()=>{});
 fetch('data/films.json').then(r=>r.json()).then(j=>{D=j;D.films.forEach(f=>IDX[f.id]=f);render();setTimeout(()=>$('#splash').classList.add('off'),900);setTimeout(askIfBack,1500)}).catch(()=>{$('#splash').classList.add('off');$('#app').innerHTML='<div class="load">Məlumat yüklənmədi. Səhifəni yenilə.</div>'});
 
 (async()=>{
@@ -677,6 +723,7 @@ fetch('data/films.json').then(r=>r.json()).then(j=>{D=j;D.films.forEach(f=>IDX[f
     ls(key,coll==='state'?S:ADDED);render();
   },()=>{});
   merge('state',S,'as_state');merge('added',ADDED,'as_added');
+  db.doc('meta/sequels').onSnapshot(sn=>{if(sn.exists){const v=sn.data();if(v&&v.items&&(!SEQ||v.at>=SEQ.at)){SEQ=v;ls('as_seq',SEQ);if(tab==='soon')render()}}},()=>{});
   db.collection('az').onSnapshot(sn=>{if(sn.metadata.fromCache&&sn.empty)return;sn.docs.forEach(d=>{const v=d.data();if(v&&v.t)AZ[d.id]=v.t});ls('as_az',AZ);showAz();setTimeout(azBackground,3000)},()=>{});
 })();
 }
