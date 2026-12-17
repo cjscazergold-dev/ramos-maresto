@@ -554,7 +554,7 @@ async function flush(){
   for(const path of Object.keys(PQ)){const v=PQ[path];try{if(v===null)await db.doc(path).delete();else await db.doc(path).set(v);if(PQ[path]===v)delete PQ[path];ls('as_pq',PQ)}catch(e){if(e&&e.code==='invalid_argument'&&!/added|state/.test(path))delete PQ[path];break}}
   flushing=false;syncUi();
 }
-function syncUi(){const el=$('#sync');if(!el)return;const n=Object.keys(PQ).length;el.textContent=!db?'⚠ Yalnız bu cihazda saxlanılır. Bütün cihazlarda görünməsi üçün brauzerdə claude.ai-a daxil ol.':n?'⏳ '+n+' dəyişiklik göndərilir…':'☁ Bütün cihazlarla sinxrondur';el.className=!db||n?'sync warn':'sync'}
+function syncUi(){const el=$('#sync');if(!el)return;if(window.TVBUILD){el.textContent='📺 Claude-suz versiya · qeydlər bu cihazda saxlanır, telefondakı qeydlər hər gecə bura köçür';el.className='sync';return}const n=Object.keys(PQ).length;el.textContent=!db?'⚠ Yalnız bu cihazda saxlanılır. Bütün cihazlarda görünməsi üçün brauzerdə claude.ai-a daxil ol.':n?'⏳ '+n+' dəyişiklik göndərilir…':'☁ Bütün cihazlarla sinxrondur';el.className=!db||n?'sync warn':'sync'}
 setInterval(flush,20000);addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush()});
 const safe=id=>String(id).replace(/[^\w\-.~:@+]/g,'_').slice(0,120);
 
@@ -727,6 +727,7 @@ addEventListener('keydown',e=>{
 setTv(!!tvOn);
 
 /* ---------- boot ---------- */
+if(window.TVBUILD)fetch('data/state.json').then(r=>r.json()).then(j=>{const sv=j.state||{};for(const k in sv)if(!S[k]||(sv[k].t||0)>(S[k].t||0))S[k]=sv[k];Object.assign(AZ,j.az||{});setTimeout(showAz,500);const ad=j.added||{};for(const k in ad)if(!ADDED[k])ADDED[k]=ad[k];ls('as_state',S);ls('as_added',ADDED);render()}).catch(()=>{});
 fetch('data/upcoming.json').then(r=>r.json()).then(j=>{UP=j;(j.popular||[]).forEach(f=>POP[f.id]=f);render()}).catch(()=>{});
 fetch('data/films.json').then(r=>r.json()).then(j=>{D=j;D.films.forEach(f=>IDX[f.id]=f);render();setTimeout(()=>$('#splash').classList.add('off'),900);setTimeout(askIfBack,1500)}).catch(()=>{$('#splash').classList.add('off');$('#app').innerHTML='<div class="load">Məlumat yüklənmədi. Səhifəni yenilə.</div>'});
 
