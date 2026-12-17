@@ -12430,5 +12430,35 @@
 },
 "Yeraltı|2012|m|x": {
 "imdb": null
+},
+"Bridgerton|2020|s|tt8740790": {
+"imdb": "tt8740790",
+"title": "Bridgerton",
+"year": 2020,
+"years": "2020–",
+"kind": "s",
+"rating": "7.5",
+"genres": [
+"Drama",
+"Romance"
+],
+"plot": "The eight close-knit siblings of the Bridgerton family look for love and happiness in London high society.",
+"runtime": "63 min",
+"cast": [
+"Nicola Coughlan",
+"Claudia Jessie",
+"Adjoa Andoh"
+],
+"director": [],
+"country": "United States",
+"trailer": "gpv7ayf_tyE",
+"img": "https://m.media-amazon.com/images/M/MV5BNmY4MDAyNjgtZTBkYi00MTY5LWIwOTctZjY1MGQ0MDM5NTU3XkEyXkFqcGc@._V1_.jpg",
+"where": [
+{
+"n": "Netflix",
+"t": "flatrate",
+"u": "https://www.netflix.com/title/80232398"
+}
+]
 }
 }
