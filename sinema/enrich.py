@@ -169,7 +169,8 @@ def main():
     old_posters = {}
     pdir = os.path.join(DATA, "posters")
     for f in sorted(os.listdir(pdir)):
-        old_posters.update(json.load(open(os.path.join(pdir, f))))
+        if re.fullmatch(r"\d+\.json", f):
+            old_posters.update(json.load(open(os.path.join(pdir, f))))
     films, posters, seen = [], {}, {}
     refresh = os.environ.get("REFRESH") == "1"
     for i, e in enumerate(entries):
@@ -218,7 +219,8 @@ def main():
         films.append(f)
     json.dump(cache, open(cache_p, "w"), ensure_ascii=False, indent=0)
     for fn in os.listdir(pdir):
-        os.remove(os.path.join(pdir, fn))
+        if re.fullmatch(r"\d+\.json", fn):
+            os.remove(os.path.join(pdir, fn))
     ids = [f["id"] for f in films if f["id"] in posters]
     for n in range(0, len(ids), CHUNK):
         part = {k: posters[k] for k in ids[n:n + CHUNK]}

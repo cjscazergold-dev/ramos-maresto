@@ -1,7 +1,9 @@
 name: Abram Sinema məlumatı
 on:
   push:
-    paths: ["sinema/titles.txt", "sinema/enrich.py", ".github/workflows/sinema.yml"]
+    paths: ["sinema/titles.txt", "sinema/enrich.py", "sinema/upcoming.py", ".github/workflows/sinema.yml"]
+  schedule:
+    - cron: "40 1 * * *"   # hər gün 05:40 Bakı: yeni sezonlar və populyar filmlər
   workflow_dispatch:
     inputs:
       refresh:
@@ -22,6 +24,9 @@ jobs:
       - name: Filmləri zənginləşdir
         env: { REFRESH: "${{ github.event.inputs.refresh || '0' }}" }
         run: python3 sinema/enrich.py
+      - name: Çox yaxında (yeni sezonlar, populyar 8+)
+        continue-on-error: true
+        run: python3 sinema/upcoming.py
       - name: Commit et
         run: |
           git config user.name "abram-sinema-bot"
