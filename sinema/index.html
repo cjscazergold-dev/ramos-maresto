@@ -253,6 +253,17 @@ body::before{content:"";position:fixed;inset:-20vh -20vw auto;height:80vh;z-inde
 @media(max-width:620px){.hero,.sl.on{min-height:0}.sl .bp{width:100%;opacity:.45;-webkit-mask-image:linear-gradient(0deg,transparent 30%,#000);mask-image:linear-gradient(0deg,transparent 30%,#000)}.sl::after{background:linear-gradient(0deg,#030607 30%,#030607aa 60%,#03060755)}.hero .pst{transform:none}.dots{left:16px;bottom:4px}.hin{padding-bottom:38px}.tn>b{-webkit-text-stroke-width:1.5px;margin-right:-12px;padding-bottom:42px}}
 html.tv .hero,html.tv .sl.on{min-height:min(80vh,760px)}
 html.tv .tn>b{font-size:170px}
+/* player */
+.plf{display:flex;flex-wrap:wrap;gap:8px}.plf label{cursor:pointer}
+.plinfo{color:var(--mute);font-size:13px;margin:8px 0;min-height:18px}
+.vwrap{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 0 0 1px #1d3a3d,0 0 40px #18e0cc22}
+.vwrap video{width:100%;height:100%;display:block;background:#000}
+.cap{position:absolute;left:4%;right:4%;bottom:17%;text-align:center;pointer-events:none;font:700 calc(var(--fs,1)*clamp(16px,2.6vw,30px))/1.3 Manrope,sans-serif;color:#fff;text-shadow:0 0 4px #000,0 2px 6px #000,0 0 2px #000;white-space:pre-line}
+.cap:empty{display:none}
+.vwrap:fullscreen .cap{font-size:calc(var(--fs,1)*3.2vw)}
+.plc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-weight:700;color:var(--mute)}.plc .btn{height:40px;padding:0 12px;font-size:14px}
+.sheet.pl{max-height:96vh}@media(min-width:820px){.sheet.pl{width:min(1000px,94vw)}}
+.trz{color:var(--tq);font-size:12px;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sec,.sl .htx>*{opacity:1;transform:none}}
 </style>
 </head>
@@ -284,6 +295,18 @@ html.tv .tn>b{font-size:170px}
       <div><i>2</i><span>Instagram, TikTok, Google və ya mail-də film görəndə adını və ya yazını <b>kopyala</b>.</span></div>
       <div><i>3</i><span>AbRam Cinema-nı aç, aşağıdakı <b>+</b> düyməsinə bas, yapışdır, “İnternetdə tap”. Film posteri, reytinqi ilə siyahıya düşür və bütün cihazlarında görünür.</span></div>
     </div>
+  </div>
+</section>
+<section class="sheet pl" id="plsheet" role="dialog" aria-modal="true" aria-label="Pleyer">
+  <div class="grab"></div>
+  <button class="x" data-close aria-label="Bağla">×</button>
+  <div class="ad">
+    <h2 id="pltitle">Pleyer</h2>
+    <p>Filmin video faylını (mp4, webm, mkv) və subtitrini (.srt və ya .vtt) seç. Fayl telefonunda və ya kompüterində qalır, heç yerə yüklənmir. Netflix, tabii kimi platformaların öz subtitrləri var, orada ayarlardan seç.</p>
+    <div class="plf"><label class="btn s"><input type="file" id="plv" accept="video/*,.mkv,.mp4,.webm,.mov" hidden>🎬 Video faylı seç</label><label class="btn s"><input type="file" id="pls" accept=".srt,.vtt,text/vtt,application/x-subrip" hidden>💬 Subtitr seç</label></div>
+    <div class="plinfo" id="plinfo"></div>
+    <div class="vwrap"><video id="plvid" controls playsinline preload="metadata"></video><div class="cap" id="plcap" aria-live="off"></div></div>
+    <div class="plc"><span>Subtitr:</span><button class="btn s" data-off="-0.5">−0.5 san</button><span id="ploff">0.0 san</span><button class="btn s" data-off="0.5">+0.5 san</button><button class="btn s" data-fs="-1">A−</button><button class="btn s" data-fs="1">A+</button><button class="btn s" id="plfull">⛶ Tam ekran</button></div>
   </div>
 </section>
 <nav class="dock" id="dock">
@@ -371,7 +394,7 @@ function chips(){
 let heroPool=[],heroIx=0,heroT=null;
 function slide(f,k){
   const s=st(f);
-  return `<div class="sl${k===heroIx?' on':''}" data-k="${k}"><div class="bg" data-id="${esc(f.id)}"></div><div class="bp" data-id="${esc(f.id)}"></div><div class="hin"><div class="htx"><div class="kick">${isUrg(f)?'<span></span>Təcili izlə':+f.rating>=8?'<span class="g"></span>Şah əsər · IMDb '+esc(f.rating):'<span class="g"></span>Bu axşam üçün'}</div><h1>${esc(f.title)}</h1><div class="meta">${f.rating?`<span class="imdb"><b>IMDb</b>${esc(f.rating)}</span>`:''}<span>${esc(yr(f))}</span><span>${kindL(f)}</span><span>${esc(REG[f.reg]||'')}</span><span>${esc(gl(f).slice(0,3).join(', '))}</span></div><p class="plot">${esc(f.plot||'')}</p><div class="btns"><button class="btn p" data-open="${esc(f.id)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Harada izləyim</button>${trailerA(f,'btn s')}<button class="btn s${s.s==='want'?' on':''}" data-want="${esc(f.id)}">${s.s==='want'?'✓ Siyahıda':'+ İzləyəcəm'}</button></div></div><button class="pst cd hasimg" data-open="${esc(f.id)}" aria-label="${esc(f.title)}"><img data-id="${esc(f.id)}" alt=""><i class="shine"></i></button></div></div>`;
+  return `<div class="sl${k===heroIx?' on':''}" data-k="${k}"><div class="bg" data-id="${esc(f.id)}"></div><div class="bp" data-id="${esc(f.id)}"></div><div class="hin"><div class="htx"><div class="kick">${isUrg(f)?'<span></span>Təcili izlə':+f.rating>=8?'<span class="g"></span>Şah əsər · IMDb '+esc(f.rating):'<span class="g"></span>Bu axşam üçün'}</div><h1>${esc(f.title)}</h1><div class="meta">${f.rating?`<span class="imdb"><b>IMDb</b>${esc(f.rating)}</span>`:''}<span>${esc(yr(f))}</span><span>${kindL(f)}</span><span>${esc(REG[f.reg]||'')}</span><span>${esc(gl(f).slice(0,3).join(', '))}</span></div><p class="plot" data-plot="${esc(f.id)}">${esc(plotOf(f))}</p><div class="btns"><button class="btn p" data-open="${esc(f.id)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Harada izləyim</button>${trailerA(f,'btn s')}<button class="btn s${s.s==='want'?' on':''}" data-want="${esc(f.id)}">${s.s==='want'?'✓ Siyahıda':'+ İzləyəcəm'}</button></div></div><button class="pst cd hasimg" data-open="${esc(f.id)}" aria-label="${esc(f.title)}"><img data-id="${esc(f.id)}" alt=""><i class="shine"></i></button></div></div>`;
 }
 function hero(L){
   const pool=L.filter(f=>f.poster&&!isSeen(f));
@@ -456,19 +479,19 @@ function openFilm(id){
   const f=byId(id);if(!f)return;
   const s=st(f);
   $('#sheet').innerHTML=`<div class="dtb" data-id="${esc(f.id)}"></div><div class="grab"></div><button class="x" data-close aria-label="Bağla">×</button><div class="dt"><div class="dtop"><div class="pst">${f.poster?`<img data-id="${esc(f.id)}" alt="">`:`<div class="ph" style="display:flex">${esc(f.title)}</div>`}</div><div><h2>${esc(f.title)}</h2>${f.original&&f.original!==f.title?`<div class="orig">${esc(f.original)}</div>`:''}<div class="meta">${f.rating?`<span class="imdb"><b>IMDb</b>${esc(f.rating)}</span>`:''}<span>${esc(yr(f))}</span><span>${kindL(f)}</span>${f.runtime?`<span>${esc(f.runtime)}</span>`:''}</div><div class="tags">${f.reg?`<span class="reg">${esc(REG[f.reg]||f.reg)}</span>`:''}${gl(f).map(g=>`<span>${esc(g)}</span>`).join('')}${isUrg(f)?'<span style="background:var(--hot);color:#fff">Təcili</span>':''}</div>${(f.director||[]).length?`<p class="ppl" style="margin:12px 0 0">Rejissor: <b>${esc(f.director.join(', '))}</b></p>`:''}${(f.cast||[]).length?`<p class="ppl" style="margin:4px 0 0">Rollarda: <b>${esc(f.cast.join(', '))}</b></p>`:''}</div></div>
-  ${f.plot?`<p>${esc(f.plot)}</p>`:''}
+  ${f.plot?`<p data-plot="${esc(f.id)}">${esc(plotOf(f))}</p>`:''}
   ${f.note?`<div class="note"><b>Sənin qeydin</b>${esc(f.note)}</div>`:''}
   ${f.guess?`<div class="note g"><b>Ehtimal</b>Bu adı “${esc(f.q)}” kimi başa düşdüm. Düz deyilsə, aşağıdan “Bu deyil” bas.</div>`:''}
   <div class="acts"><button class="btn s${s.s==='want'?' on':''}" data-want="${esc(f.id)}">${s.s==='want'?'✓ İzləyəcəm':'+ İzləyəcəm'}</button><button class="btn s${s.s==='seen'?' on':''}" data-seen="${esc(f.id)}">${s.s==='seen'?'✓ İzlədim':'İzlədim'}</button><button class="btn s${isUrg(f)?' on':''}" data-urg="${esc(f.id)}">🔥 Təcili</button></div>
-  <h4>Harada izləyim</h4><div class="where">${trailerA(f,'')}${svcLinks(f)}${f.imdb&&/^tt\d+$/.test(f.imdb)?`<a href="https://www.imdb.com/title/${f.imdb}/" target="_blank" rel="noopener"><i style="background:#f5c518;color:#000">i</i><div>IMDb<small>ətraflı</small></div></a>`:''}</div>
+  <h4>Harada izləyim</h4><div class="btns" style="margin-bottom:10px"><button class="btn p" data-play="${esc(f.id)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Pleyerdə bax (subtitrlə)</button>${f.imdb&&/^tt\d+$/.test(f.imdb)?`<a class="btn s" href="https://www.opensubtitles.org/az/search/sublanguageid-aze,tur,eng,rus/imdbid-${f.imdb.slice(2)}" target="_blank" rel="noopener">Subtitr tap (.srt)</a>`:`<a class="btn s" href="${esc('https://www.google.com/search?q='+enc(f.title+' '+(f.year||'')+' altyazı srt'))}" target="_blank" rel="noopener">Subtitr tap (.srt)</a>`}</div><div class="where">${trailerA(f,'')}${svcLinks(f)}${f.imdb&&/^tt\d+$/.test(f.imdb)?`<a href="https://www.imdb.com/title/${f.imdb}/" target="_blank" rel="noopener"><i style="background:#f5c518;color:#000">i</i><div>IMDb<small>ətraflı</small></div></a>`:''}</div>
   <p class="foot">${f.where&&f.where.length?'Turkuaz olanlarda bu film hazırda var (Türkiyə kataloqu). ':''}${isFree(f)?'“Pulsuz” yazılanda ödənişsiz izləyə bilərsən. ':''}Digərləri həmin platformada axtarışı açır; tabii, YouTube, puhutv, Viki və Plex-in pulsuz bölmələri var.</p>
   <div class="btns" style="margin-top:6px"><button class="btn s" data-fix="${esc(f.id)}">Bu deyil, düzəlt</button><button class="btn s" data-hide="${esc(f.id)}">Siyahıdan sil</button></div></div>`;
   const tr=$('#sheet .where>a:first-child');if(tr){tr.innerHTML='<i style="background:#ff0033">▶</i><div>Treyler<small>YouTube</small></div>'}
-  openSheet('#sheet');paint($('#sheet'));
+  openSheet('#sheet');paint($('#sheet'));ensureAz([f]);
 }
 let lastFocus=null;
 function openSheet(s){lastFocus=document.activeElement;$(s).classList.add('on');$('#scrim').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$(s+' .x')?.focus(),50)}
-function closeSheets(){document.querySelectorAll('.sheet.on').forEach(x=>x.classList.remove('on'));$('#scrim').classList.remove('on');document.body.style.overflow='';lastFocus?.focus?.()}
+function closeSheets(){$('#plvid')?.pause();document.querySelectorAll('.sheet.on').forEach(x=>x.classList.remove('on'));$('#scrim').classList.remove('on');document.body.style.overflow='';lastFocus?.focus?.()}
 
 async function setState(id,patch){
   const cur={...(S[id]||{}),...patch,t:Date.now()};
@@ -525,6 +548,7 @@ document.addEventListener('click',e=>{
   const d=t.dataset;
   if(d.open){openFilm(d.open);return}
   if(d.hk!==undefined){heroGo(+d.hk);return}
+  if(d.play){openPlayer(d.play);return}
   if(t.hasAttribute('data-close')){closeSheets();return}
   if(d.tab){tab=d.tab;chip='';render();scrollTo({top:0});return}
   if(d.chip!==undefined){chip=chip===d.chip&&d.chip?'':d.chip;if(view!=='home'){view='home'}render();if(chip)$('#app').scrollIntoView();return}
@@ -546,6 +570,49 @@ $('#scrim').addEventListener('click',closeSheets);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();if(q&&view!=='home')view='home';render()},180)});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(qt);q=e.target.value.trim();e.target.blur();if(q){view='home';render();if(!filtered().length)openAdd(q)}}});
+
+/* ---------- Azərbaycanca təsvir ---------- */
+let AZ=ls('as_az')||{};const azBusy=new Set();
+const plotOf=f=>f.added?(f.plot||''):(AZ[f.id]||f.plot||'');
+function showAz(){document.querySelectorAll('[data-plot]').forEach(e=>{const f=byId(e.dataset.plot);if(f&&AZ[f.id]&&e.textContent!==AZ[f.id])e.textContent=AZ[f.id]})}
+async function ensureAz(list){
+  if(!sample)return;
+  const need=list.filter(f=>f&&f.plot&&!f.added&&!AZ[f.id]&&!azBusy.has(f.id)).slice(0,25);
+  if(!need.length)return;
+  need.forEach(f=>azBusy.add(f.id));
+  try{
+    const r=await sample('Translate each film/series plot below from English into natural, fluent Azerbaijani (Latin script, North Azerbaijani). Keep names as they are. Return ONLY a JSON object mapping each id to its translation.\n\n'+JSON.stringify(Object.fromEntries(need.map(f=>[f.id,f.plot]))),{modelTier:'quick'});
+    const m=(r.text||'').match(/\{[\s\S]*\}/);const o=m?JSON.parse(m[0]):{};
+    for(const f of need){const t=o[f.id];if(typeof t==='string'&&t.trim()){AZ[f.id]=t.trim().slice(0,800);if(db){try{await db.doc('az/'+safe(f.id)).set({t:AZ[f.id]})}catch(e){}}}}
+    ls('as_az',AZ);showAz();
+  }catch(e){}
+  need.forEach(f=>azBusy.delete(f.id));
+}
+let azRuns=0;
+async function azBackground(){
+  if(!sample||azRuns>=16)return;azRuns++;
+  const rest=all().filter(f=>f.plot&&!f.added&&!AZ[f.id]);
+  if(!rest.length)return;
+  await ensureAz([...heroPool,...rest]);
+  setTimeout(azBackground,4000);
+}
+
+/* ---------- Pleyer ---------- */
+let cues=[],off=0,fs=1,vurl=null;
+const tsec=t=>{const m=t.trim().replace(',','.').match(/(?:(\d+):)?(\d+):(\d+(?:\.\d+)?)/);return m?(+(m[1]||0))*3600+(+m[2])*60+(+m[3]):0};
+function parseSubs(txt){
+  const out=[];txt=txt.replace(/\r/g,'').replace(/^WEBVTT[^\n]*\n/,'');
+  for(const b of txt.split(/\n\s*\n/)){const L=b.split('\n').filter(x=>x.trim()!=='');const i=L.findIndex(x=>x.includes('-->'));if(i<0)continue;const[a,z]=L[i].split('-->');const t=L.slice(i+1).join('\n').replace(/<[^>]+>/g,'').replace(/\{\\[^}]*\}/g,'');out.push({a:tsec(a),z:tsec(z.split(' ').filter(Boolean)[0]||z),t})}
+  return out;
+}
+function decodeSub(buf){let t=new TextDecoder('utf-8').decode(buf);if(t.includes('\uFFFD')){try{t=new TextDecoder('windows-1254').decode(buf)}catch(e){}}return t}
+function capTick(){const v=$('#plvid'),c=$('#plcap');const now=v.currentTime-off;const q=cues.find(x=>now>=x.a&&now<=x.z);const t=q?q.t:'';if(c.textContent!==t)c.textContent=t}
+$('#plvid').addEventListener('timeupdate',capTick);$('#plvid').addEventListener('seeked',capTick);
+$('#plv').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(vurl)URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(f);const v=$('#plvid');v.src=vurl;v.play().catch(()=>{});$('#plinfo').textContent='🎬 '+f.name+(cues.length?' · 💬 '+cues.length+' sətir subtitr':'')});
+$('#plvid').addEventListener('error',()=>{$('#plinfo').textContent='Bu video formatını brauzer aça bilmir. MP4 (H.264) faylı yoxla; MKV bəzi brauzerlərdə açılmır.'});
+$('#pls').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;cues=parseSubs(decodeSub(await f.arrayBuffer()));$('#plinfo').textContent=(cues.length?'💬 Subtitr yükləndi: '+cues.length+' sətir':'Subtitr faylı oxunmadı')+($('#plvid').src?' · 🎬 video hazırdır':'');capTick()});
+document.querySelector('.plc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.off){off=Math.round((off+ +b.dataset.off)*10)/10;$('#ploff').textContent=(off>0?'+':'')+off.toFixed(1)+' san';capTick()}if(b.dataset.fs){fs=Math.max(.6,Math.min(2.2,fs+ +b.dataset.fs*.15));$('#plcap').style.setProperty('--fs',fs)}if(b.id==='plfull'){const w=$('.vwrap');(w.requestFullscreen||w.webkitRequestFullscreen)?.call(w)?.catch?.(()=>{toast('Tam ekran bu görünüşdə açılmadı')})}});
+function openPlayer(id){const f=byId(id);closeSheets();setTimeout(()=>{$('#pltitle').textContent=f?f.title:'Pleyer';openSheet('#plsheet')},260)}
 
 /* ---------- İzlədin? ---------- */
 let pend=ls('as_pend');
@@ -600,7 +667,7 @@ fetch('data/films.json').then(r=>r.json()).then(j=>{D=j;D.films.forEach(f=>IDX[f
 
 (async()=>{
   if(!window.claude?.use)return;
-  claude.use('sample').then(async s=>{if(!s)return;sample=s;try{limits=await s.limits()||{}}catch(e){}}).catch(()=>{});
+  claude.use('sample').then(async s=>{if(!s)return;sample=s;try{limits=await s.limits()||{}}catch(e){}ensureAz(heroPool)}).catch(()=>{});
   try{db=await claude.use('db')}catch(e){db=null}
   if(!db)return;
   const merge=(coll,target,key)=>db.collection(coll).onSnapshot(snap=>{
@@ -610,6 +677,7 @@ fetch('data/films.json').then(r=>r.json()).then(j=>{D=j;D.films.forEach(f=>IDX[f
     ls(key,coll==='state'?S:ADDED);render();
   },()=>{});
   merge('state',S,'as_state');merge('added',ADDED,'as_added');
+  db.collection('az').onSnapshot(sn=>{if(sn.metadata.fromCache&&sn.empty)return;sn.docs.forEach(d=>{const v=d.data();if(v&&v.t)AZ[d.id]=v.t});ls('as_az',AZ);showAz();setTimeout(azBackground,3000)},()=>{});
 })();
 }
 </script>
