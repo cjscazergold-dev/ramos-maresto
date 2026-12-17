@@ -272,7 +272,8 @@ html.tv .tn>b{font-size:170px}
 .when{margin-top:6px;padding:7px 10px;border-radius:10px;background:#0b2a27;border:1px solid #14504a}
 .when b{display:block;font-size:13px;color:var(--tq)}.when small{display:block;font-size:12px;color:var(--mute);font-weight:600}
 .when.hot{background:linear-gradient(135deg,#0d3d38,#0a1f1d);box-shadow:0 0 20px #18e0cc22}
-.openbr{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:linear-gradient(90deg,#0d3d38,#0a1f1d);border-bottom:1px solid var(--tq2);font-weight:700;font-size:14px}
+.sync{font-size:13px;font-weight:700;color:var(--tq);margin:26px 0 0}.sync.warn{color:var(--gold)}
+.openbr{position:relative;border-radius:14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:linear-gradient(90deg,#0d3d38,#0a1f1d);border-bottom:1px solid var(--tq2);font-weight:700;font-size:14px}
 .openbr[hidden]{display:none}.openbr span{flex:1 1 140px}.openbr .btn{flex:none}.openbr .btn{height:40px;padding:0 14px;font-size:14px}
 .ri .btn+.btn{grid-column:3}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sec,.sl .htx>*{opacity:1;transform:none}}
@@ -288,7 +289,6 @@ html.tv .tn>b{font-size:170px}
   <nav class="tabs" id="tabs"></nav>
 </header>
 <div class="splash" id="splash"><div class="sp-in"><i>▶</i><div>AbRam <b>Cinema</b></div></div></div>
-<div class="openbr" id="openbr" hidden><span>Bu önizləmədir. Axtarış və tərcümə tam versiyada işləyir.</span><a class="btn p" href="https://claude.ai/artifact/6mKpne26qzrADhGxa4g2nK" target="_blank" rel="noopener">Chrome-da aç ↗</a><button class="btn s" id="openbrx" aria-label="Bağla">×</button></div>
 <div id="app"><div class="load">AbRam Cinema yüklənir…</div></div>
 
 <div class="scrim" id="scrim"></div>
@@ -299,6 +299,7 @@ html.tv .tn>b{font-size:170px}
   <div class="ad">
     <h2>Yeni film əlavə et</h2>
     <p>Adını yaz, ya da Instagram, Google, WhatsApp-dan kopyaladığın mətni bura yapışdır. Səhv yazsan da olar, bir neçə ad da yaza bilərsən, hər biri ayrı sətirdə.</p>
+    <div class="openbr" id="openbr" hidden><span>Bu pəncərədə internet axtarışı işləmir. Tam versiyanı aç:</span><a class="btn p" href="https://claude.ai/artifact/6mKpne26qzrADhGxa4g2nK" target="_blank" rel="noopener">Chrome-da aç ↗</a></div>
     <textarea id="addq" placeholder="məs: Vincenzo korean&#10;kardaki palmiyeler&#10;o filmin adı ki Brad Pitt qatarda…"></textarea>
     <div class="btns" style="margin-top:12px"><button class="btn p" id="addgo">İnternetdə tap</button><button class="btn s" id="addraw">Olduğu kimi əlavə et</button></div>
     <div class="res" id="addres"></div>
@@ -367,7 +368,7 @@ function filtered(){
   let L=all();
   if(tab==='m')L=L.filter(f=>f.kind!=='s');
   if(tab==='s')L=L.filter(f=>f.kind==='s');
-  if(view==='want')L=L.filter(f=>!isSeen(f));
+  if(view==='want'||(view==='home'&&!q))L=L.filter(f=>!isSeen(f));
   if(view==='seen')L=L.filter(isSeen);
   if(chip){const[k,v]=chip.split(':');L=L.filter(f=>k==='r'?f.reg===v:k==='g'?(f.genres||[]).includes(v):k==='u'?isUrg(f):k==='p'?isFree(f):true)}
   if(q){const qq=nm(q);L=L.filter(f=>match(f,qq))}
@@ -478,7 +479,7 @@ function render(){
   if(plain){
     const F=L.filter(f=>f.found!==false),un=F.filter(f=>!isSeen(f));
     const recent=[...Object.values(ADDED)].sort((a,b)=>(b.at||0)-(a.at||0));
-    h+=row('Son əlavə etdiklərin',recent,'buradan əlavə olunan');
+    h+=row('Son əlavə etdiklərin',recent.filter(f=>!isSeen(f)),'buradan əlavə olunan');
     h+=row('🔥 Təcili izlə',un.filter(isUrg),'sən qeyd etmisən','u:1');
     h+=row('Pulsuz izlə',un.filter(isFree),'qanuni, reklamlı və ya pulsuz','p:1');
     h+=row('Koreya dizi və filmləri',un.filter(f=>f.reg==='kr'),'','r:kr');
@@ -495,7 +496,6 @@ function render(){
     h+=row('Dram, ağladan',un.filter(f=>(f.genres||[]).includes('Drama')&&!(f.genres||[]).includes('Comedy')).sort(byRating),'','g:Drama');
     h+=row('Triller və kriminal',un.filter(f=>(f.genres||[]).some(g=>g==='Thriller'||g==='Crime')).sort(byRating),'','g:Thriller');
     h+=row('Ailəvi və cizgi',un.filter(f=>(f.genres||[]).some(g=>g==='Animation'||g==='Family')),'','g:Animation');
-    h+=row('İzlədiklərin',A.filter(isSeen),'');
     const lost=A.filter(f=>f.found===false);
     if(lost.length)h+=`<section class="sec"><h2>Tapa bilmədiklərim<small>${lost.length} ad · basıb düzəlt</small></h2><div class="lost">${lost.map(f=>`<button data-fix="${esc(f.id)}"><div>${esc(f.q)}<small>${esc(f.note)}</small></div><span>Axtar ›</span></button>`).join('')}</div></section>`;
   }else{
@@ -505,8 +505,8 @@ function render(){
     if(q)h+=`<div class="web"><div><b>Siyahında olmayan film axtarırsan?</b><small>İnternetdə axtarıb tapıram, istənilən köhnə və ya təzə çıxan film/serial</small></div><div class="btns"><button class="btn p" id="netq2">İnternetdə axtar</button><a class="btn s" href="${esc('https://www.google.com/search?q='+enc(q+' film'))}" target="_blank" rel="noopener">Google</a></div></div>`;
     h+='</section>';
   }
-  h+=`<p class="foot">Məlumat: IMDb, Cinemeta, JustWatch (Türkiyə). Yenilənib: ${esc(D.updated||'')}. Filmlər qanuni platformalara yönləndirilir.</p></main>`;
-  $('#app').innerHTML=h;
+  h+=`<p class="sync" id="sync"></p><p class="foot">Məlumat: IMDb, Cinemeta, JustWatch (Türkiyə). Yenilənib: ${esc(D.updated||'')}. Filmlər qanuni platformalara yönləndirilir.</p></main>`;
+  $('#app').innerHTML=h;syncUi();
   const sc=$('#chips [aria-pressed=true]');if(sc&&chip)sc.scrollIntoView({inline:'center',block:'nearest'});
   paint();
   if(window.IntersectionObserver){revObs?.disconnect();revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target)}}),{rootMargin:'0px 0px -40px'});document.querySelectorAll('#app .sec').forEach(x=>revObs.observe(x))}else document.querySelectorAll('#app .sec').forEach(x=>x.classList.add('in'))
@@ -545,8 +545,17 @@ async function setState(id,patch){
   Object.keys(cur).forEach(k=>cur[k]===null&&delete cur[k]);
   S[id]=cur;ls('as_state',S);render();
   if($('#sheet').classList.contains('on')&&!patch.h)openFilm(id);
-  if(db){try{await db.doc('state/'+safe(id)).set(cur)}catch(e){toast('Yadda saxlanmadı, yalnız bu cihazda qaldı')}}
+  queue('state/'+safe(id),cur);
 }
+let PQ=ls('as_pq')||{},flushing=false;
+function queue(path,data){PQ[path]=data;ls('as_pq',PQ);flush()}
+async function flush(){
+  if(!db||flushing)return syncUi();flushing=true;
+  for(const path of Object.keys(PQ)){const v=PQ[path];try{if(v===null)await db.doc(path).delete();else await db.doc(path).set(v);if(PQ[path]===v)delete PQ[path];ls('as_pq',PQ)}catch(e){if(e&&e.code==='invalid_argument'&&!/added|state/.test(path))delete PQ[path];break}}
+  flushing=false;syncUi();
+}
+function syncUi(){const el=$('#sync');if(!el)return;const n=Object.keys(PQ).length;el.textContent=!db?'⚠ Yalnız bu cihazda saxlanılır. Bütün cihazlarda görünməsi üçün brauzerdə claude.ai-a daxil ol.':n?'⏳ '+n+' dəyişiklik göndərilir…':'☁ Bütün cihazlarla sinxrondur';el.className=!db||n?'sync warn':'sync'}
+setInterval(flush,20000);addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush()});
 const safe=id=>String(id).replace(/[^\w\-.~:@+]/g,'_').slice(0,120);
 
 /* ---------- Add via Claude ---------- */
@@ -584,12 +593,12 @@ async function take(f,fixing){
   if(f.pop&&f.poster){rec.poster=true;rec.pc='pop'}
   if(IDX[id]){S[id]&&S[id].h&&setState(id,{h:null});toast('Bərpa olundu');return IDX[id]}
   ADDED[id]=rec;ls('as_added',ADDED);
-  if(db){try{await db.doc('added/'+safe(id)).set(rec)}catch(e){toast('Yalnız bu cihazda saxlanıldı')}}
+  queue('added/'+safe(id),rec);
   if(fixing)await setState(fixing.id,{h:true});
   render();toast('“'+rec.title+'” əlavə olundu');return rec;
 }
 let fixing=null;
-function openAdd(pre,fix){fixing=fix||null;$('#addq').value=pre||'';$('#addres').innerHTML='';openSheet('#addsheet');if(pre)search(pre)}
+function openAdd(pre,fix){fixing=fix||null;getSample(6000).then(x=>{$('#openbr').hidden=!!x});$('#addq').value=pre||'';$('#addres').innerHTML='';openSheet('#addsheet');if(pre)search(pre)}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
@@ -606,7 +615,7 @@ document.addEventListener('click',e=>{
   if(d.want){const f=byId(d.want);setState(d.want,{s:st(f).s==='want'?null:'want'});toast(st(f).s==='want'?'İzləyəcəklərə əlavə olundu':'Siyahıdan çıxdı');return}
   if(d.seen){const f=byId(d.seen);setState(d.seen,{s:st(f).s==='seen'?null:'seen'});toast(st(f).s==='seen'?'İzlənmiş kimi qeyd olundu':'Qeyd götürüldü');return}
   if(d.urg){const f=byId(d.urg);setState(d.urg,{u:!isUrg(f)});return}
-  if(d.hide){const f=byId(d.hide);closeSheets();if(ADDED[d.hide]){delete ADDED[d.hide];ls('as_added',ADDED);db&&db.doc('added/'+safe(d.hide)).delete().catch(()=>{});render()}else setState(d.hide,{h:true});toast('“'+f.title+'” silindi');return}
+  if(d.hide){const f=byId(d.hide);closeSheets();if(ADDED[d.hide]){delete ADDED[d.hide];ls('as_added',ADDED);queue('added/'+safe(d.hide),null);render()}else setState(d.hide,{h:true});toast('“'+f.title+'” silindi');return}
   if(d.fix){const f=byId(d.fix);closeSheets();setTimeout(()=>openAdd(f.note||f.q,f),260);return}
   if(d.take!==undefined){take(found[+d.take],fixing).then(()=>{t.textContent='✓ Əlavə olundu';t.disabled=true;if(fixing){fixing=null;closeSheets()}});return}
   if(d.raw!==undefined){const f=found[+d.raw];take({title:f.q,q:f.q,notFound:true});t.textContent='✓';t.disabled=true;return}
@@ -625,8 +634,7 @@ async function getSample(ms){
   if(sample)return sample;if(!window.claude?.use)return null;
   try{const s=await Promise.race([claude.use('sample'),new Promise(r=>setTimeout(()=>r(null),ms))]);if(s){sample=s;try{limits=await s.limits()||{}}catch(e){}}return s}catch(e){return null}
 }
-setTimeout(async()=>{const s=await getSample(15000);if(!s&&!ls('as_brx'))$('#openbr').hidden=false},1200);
-$('#openbrx').addEventListener('click',()=>{$('#openbr').hidden=true;ls('as_brx',1)});
+
 /* ---------- Azərbaycanca təsvir ---------- */
 let AZ=ls('as_az')||{};const azBusy=new Set();
 const plotOf=f=>f.added?(f.plot||''):(AZ[f.id]||f.plot||'');
@@ -731,9 +739,10 @@ fetch('data/films.json').then(r=>r.json()).then(j=>{D=j;D.films.forEach(f=>IDX[f
     if(snap.metadata.fromCache&&snap.empty)return;
     const o={};snap.docs.forEach(d=>{const v=d.data();if(v)o[v.id||d.id]=v});
     if(coll==='state'){S={};snap.docs.forEach(d=>{S[d.id]=d.data()})} else ADDED=o;
+    for(const [path,v] of Object.entries(PQ)){const [c,id]=path.split('/');if(c!==coll)continue;const tgt=coll==='state'?S:ADDED;if(v===null)delete tgt[id];else tgt[coll==='state'?id:(v.id||id)]=v}
     ls(key,coll==='state'?S:ADDED);render();
   },()=>{});
-  merge('state',S,'as_state');merge('added',ADDED,'as_added');
+  merge('state',S,'as_state');merge('added',ADDED,'as_added');flush();
   db.doc('meta/sequels').onSnapshot(sn=>{if(sn.exists){const v=sn.data();if(v&&v.items&&(!SEQ||v.at>=SEQ.at)){SEQ=v;ls('as_seq',SEQ);if(tab==='soon')render()}}},()=>{});
   db.collection('az').onSnapshot(sn=>{if(sn.metadata.fromCache&&sn.empty)return;sn.docs.forEach(d=>{const v=d.data();if(v&&v.t)AZ[d.id]=v.t});ls('as_az',AZ);showAz();setTimeout(azBackground,3000)},()=>{});
 })();
