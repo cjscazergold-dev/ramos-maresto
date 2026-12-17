@@ -138,7 +138,7 @@ main{max-width:1240px;margin:auto;padding:0 16px}
 textarea{width:100%;min-height:110px;border-radius:14px;border:1px solid var(--line);background:#0b1517;padding:12px 14px;font-size:16px;resize:vertical;outline:none}
 textarea:focus{border-color:var(--tq)}
 .res{display:grid;gap:10px;margin-top:14px}
-.ri{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.ri{display:grid;grid-template-columns:52px minmax(0,1fr) auto;flex-wrap:wrap;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
 .ri .mini{width:52px;aspect-ratio:2/3;border-radius:8px;background:linear-gradient(150deg,#13403c,#06100f);display:grid;place-items:center;font:700 18px Unbounded;color:var(--tq)}
 .ri b{display:block;font-size:15px}
 .ri small{color:var(--mute);font-size:12.5px;font-weight:600}
@@ -272,6 +272,9 @@ html.tv .tn>b{font-size:170px}
 .when{margin-top:6px;padding:7px 10px;border-radius:10px;background:#0b2a27;border:1px solid #14504a}
 .when b{display:block;font-size:13px;color:var(--tq)}.when small{display:block;font-size:12px;color:var(--mute);font-weight:600}
 .when.hot{background:linear-gradient(135deg,#0d3d38,#0a1f1d);box-shadow:0 0 20px #18e0cc22}
+.openbr{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:linear-gradient(90deg,#0d3d38,#0a1f1d);border-bottom:1px solid var(--tq2);font-weight:700;font-size:14px}
+.openbr[hidden]{display:none}.openbr span{flex:1 1 140px}.openbr .btn{flex:none}.openbr .btn{height:40px;padding:0 14px;font-size:14px}
+.ri .btn+.btn{grid-column:3}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sec,.sl .htx>*{opacity:1;transform:none}}
 </style>
 </head>
@@ -285,6 +288,7 @@ html.tv .tn>b{font-size:170px}
   <nav class="tabs" id="tabs"></nav>
 </header>
 <div class="splash" id="splash"><div class="sp-in"><i>▶</i><div>AbRam <b>Cinema</b></div></div></div>
+<div class="openbr" id="openbr" hidden><span>Bu önizləmədir. Axtarış və tərcümə tam versiyada işləyir.</span><a class="btn p" href="https://claude.ai/artifact/6mKpne26qzrADhGxa4g2nK" target="_blank" rel="noopener">Chrome-da aç ↗</a><button class="btn s" id="openbrx" aria-label="Bağla">×</button></div>
 <div id="app"><div class="load">AbRam Cinema yüklənir…</div></div>
 
 <div class="scrim" id="scrim"></div>
@@ -557,7 +561,7 @@ async function search(text){
   const res=$('#addres');
   const b=$('#addgo');b.disabled=true;b.innerHTML='<span class="spin"></span> Axtarıram…';
   if(!sample)sample=await getSample(12000);
-  if(!sample){b.disabled=false;b.textContent='İnternetdə tap';res.innerHTML=`<div class="ri no"><div class="mini">!</div><div><b>Claude axtarışı burada açılmadı</b><small>Bu, tətbiqin içindəki kiçik önizləmədə olur. Saytı brauzerdə aç: claude.ai/artifact/6mKpne26qzrADhGxa4g2nK. İndilik Google-da axtar və ya adı olduğu kimi əlavə et.</small></div><a class="btn s" href="${esc('https://www.google.com/search?q='+enc(text.split('\n')[0]+' film imdb'))}" target="_blank" rel="noopener">Google</a></div>`;return}
+  if(!sample){b.disabled=false;b.textContent='İnternetdə tap';res.innerHTML=`<div class="ri no"><div class="mini">!</div><div><b>Claude axtarışı burada açılmadı</b><small>Bu, tətbiqin içindəki kiçik önizləmədə olur. Brauzerdə hər şey işləyir.</small></div><a class="btn p" href="https://claude.ai/artifact/6mKpne26qzrADhGxa4g2nK" target="_blank" rel="noopener">Brauzerdə aç</a><a class="btn s" href="${esc('https://www.google.com/search?q='+enc(text.split('\n')[0]+' film imdb'))}" target="_blank" rel="noopener">Google</a></div>`;return}
   res.innerHTML='';
   try{
     const r=await sample(PROMPT+text.slice(0,4000),{webSearch:!!limits.webSearch,modelTier:'default'});
@@ -621,6 +625,8 @@ async function getSample(ms){
   if(sample)return sample;if(!window.claude?.use)return null;
   try{const s=await Promise.race([claude.use('sample'),new Promise(r=>setTimeout(()=>r(null),ms))]);if(s){sample=s;try{limits=await s.limits()||{}}catch(e){}}return s}catch(e){return null}
 }
+setTimeout(async()=>{const s=await getSample(15000);if(!s&&!ls('as_brx'))$('#openbr').hidden=false},1200);
+$('#openbrx').addEventListener('click',()=>{$('#openbr').hidden=true;ls('as_brx',1)});
 /* ---------- Azərbaycanca təsvir ---------- */
 let AZ=ls('as_az')||{};const azBusy=new Set();
 const plotOf=f=>f.added?(f.plot||''):(AZ[f.id]||f.plot||'');
