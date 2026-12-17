@@ -48,9 +48,10 @@ def parse():
         line = line.rstrip("\n")
         if not line.strip() or line.startswith("#"):
             continue
-        q, y, k, reg, fl, note = (line.split("|") + [""] * 6)[:6]
+        q, y, k, reg, fl, note, tt = (line.split("|") + [""] * 7)[:7]
         out.append({"q": q.strip(), "y": int(y) if y.strip() else None, "k": k.strip() or "m",
-                    "reg": reg.strip(), "fl": fl.strip(), "note": note.strip()})
+                    "reg": reg.strip(), "fl": fl.strip(), "note": note.strip(),
+                    "tt": tt.strip() if re.fullmatch(r"tt\d+", tt.strip()) else ""})
     return out
 
 
@@ -77,6 +78,12 @@ def score(item, e):
 
 
 def imdb_search(e):
+    if e.get("tt"):
+        r = jget(f"https://v3.sg.media-imdb.com/suggestion/t/{e['tt']}.json")
+        for it in (r or {}).get("d", []):
+            if it.get("id") == e["tt"]:
+                return it
+        return {"id": e["tt"], "l": e["q"], "y": e["y"], "qid": "tvSeries" if e["k"] == "s" else "movie"}
     best = None
     for q in [e["q"], f'{e["q"]} {e["y"]}' if e["y"] else None]:
         if not q:
@@ -166,7 +173,7 @@ def main():
     films, posters, seen = [], {}, {}
     refresh = os.environ.get("REFRESH") == "1"
     for i, e in enumerate(entries):
-        key = f'{e["q"]}|{e["y"]}|{e["k"]}' + ("|x" if "x" in e["fl"] else "")
+        key = f'{e["q"]}|{e["y"]}|{e["k"]}' + (f'|{e["tt"]}' if e["tt"] else "") + ("|x" if "x" in e["fl"] else "")
         c = None if refresh else cache.get(key)
         if c is None:
             print(f"[{i+1}/{len(entries)}] {e['q']}", flush=True)

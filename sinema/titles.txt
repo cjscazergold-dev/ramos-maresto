@@ -1,5 +1,6 @@
 # Abram Sinema siyahısı. Format: axtarış|il|növ(m=film,s=serial)|region|bayraq(u=təcili,g=ehtimal)|sənin qeydin
 # bayraq x = axtarma (tapılmadı kimi göstər)
+# 7-ci sahə (istəyə bağlı): IMDb id, tətbiqdən əlavə olunanlar üçün
 # region: us=Hollivud/ingilisdilli, tr=Türk, kr=Koreya, ir=İran, in=Hindistan, eu=Avropa, ru=Rusiya, as=Digər Asiya, az=Azərbaycan
 Uncharted|2022|m|us||Uncharted
 Forever|2014|s|us||Forever dizi

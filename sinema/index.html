@@ -189,6 +189,8 @@ html.tv .dock{bottom:24px}html.tv .dock button{height:58px;font-size:17px}html.t
 .askb{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.askb .btn{justify-content:center;height:44px}
 @media(min-width:621px){.ask{grid-template-columns:48px minmax(0,1fr) auto}.askb{grid-column:auto;display:flex}}
 @media(max-width:620px){html:not(.tv) .tvb{display:none}}
+.web{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:16px;border-radius:16px;background:linear-gradient(120deg,#0b2a27,#0a1517);border:1px solid #1d3a3d}
+.web b{display:block;font-size:16px}.web small{color:var(--mute);font-size:13.5px;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -196,7 +198,7 @@ html.tv .dock{bottom:24px}html.tv .dock button{height:58px;font-size:17px}html.t
 <header>
   <div class="bar">
     <a class="logo" href="#"><i>▶</i><span>Abram <b>Sinema</b></span></a>
-    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Film, serial, aktyor axtar…" autocomplete="off" enterkeyhint="search" aria-label="Axtar"></label>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Film, serial, aktyor axtar, siyahıda və internetdə…" autocomplete="off" enterkeyhint="search" aria-label="Axtar"></label>
     <button class="tvb" id="tvb" aria-pressed="false" title="TV rejimi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg><span>TV</span></button>
   </div>
   <nav class="tabs" id="tabs"></nav>
@@ -246,7 +248,7 @@ const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(store.getItem(k)||'null'
 S=ls('as_state')||{};ADDED=ls('as_added')||{};
 
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};
-const all=()=>[...D.films,...Object.values(ADDED)].filter(f=>!(S[f.id]&&S[f.id].h));
+const all=()=>[...D.films,...Object.values(ADDED).filter(f=>!IDX[f.id])].filter(f=>!(S[f.id]&&S[f.id].h));
 const st=f=>S[f.id]||{};
 const isSeen=f=>st(f).s==='seen';
 const isFree=f=>(f.where||[]).some(o=>o.t==='free'||o.t==='ads');
@@ -351,6 +353,7 @@ function render(){
     const t=view==='want'?'İzləyəcəklərim':view==='seen'?'İzlədiklərim':q?`“${q}” üzrə nəticələr`:'Seçim';
     h+=`<section class="sec"><h2>${esc(t)}<small>${L.length}</small></h2>`;
     h+=L.length?`<div class="grid">${[...L].sort((a,b)=>(isUrg(b)-isUrg(a))||byRating(a,b)).map(card).join('')}</div>`:`<div class="empty">${q?`“${esc(q)}” siyahında yoxdur.<br><button class="btn p" id="netq">İnternetdə tap və əlavə et</button>`:'Burada hələ heç nə yoxdur.'}</div>`;
+    if(q)h+=`<div class="web"><div><b>Siyahında olmayan film axtarırsan?</b><small>İnternetdə axtarıb tapıram, istənilən köhnə və ya təzə çıxan film/serial</small></div><div class="btns"><button class="btn p" id="netq2">İnternetdə axtar</button><a class="btn s" href="${esc('https://www.google.com/search?q='+enc(q+' film'))}" target="_blank" rel="noopener">Google</a></div></div>`;
     h+='</section>';
   }
   h+=`<p class="foot">Məlumat: IMDb, Cinemeta, JustWatch (Türkiyə). Yenilənib: ${esc(D.updated||'')}. Filmlər qanuni platformalara yönləndirilir.</p></main>`;
@@ -455,12 +458,12 @@ document.addEventListener('click',e=>{
   if(t.id==='addbtn'){openAdd('');setTimeout(()=>$('#addq').focus(),300);return}
   if(t.id==='addgo'){search($('#addq').value);return}
   if(t.id==='addraw'){const v=$('#addq').value.trim();if(!v)return;v.split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>take({title:s,q:s,notFound:true}));closeSheets();return}
-  if(t.id==='netq'){openAdd(q);return}
+  if(t.id==='netq'||t.id==='netq2'){openAdd(q);return}
 });
 $('#scrim').addEventListener('click',closeSheets);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();if(q&&view!=='home')view='home';render()},180)});
-$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur()}});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(qt);q=e.target.value.trim();e.target.blur();if(q){view='home';render();if(!filtered().length)openAdd(q)}}});
 
 /* ---------- İzlədin? ---------- */
 let pend=ls('as_pend');
