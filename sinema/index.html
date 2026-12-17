@@ -84,6 +84,7 @@ main{max-width:1240px;margin:auto;padding:0 16px}
 .bd span{font:800 10.5px/1 Manrope;padding:4px 6px;border-radius:6px;background:#000000b0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .bd .u{background:var(--hot);color:#fff}
 .bd .s{color:var(--tq)}
+.bd .f{background:#18e0cc;color:#012}
 .bd .r{margin-left:auto;color:var(--gold)}
 .cd.seen .im{filter:grayscale(.65) brightness(.6)}
 .seenmk{position:absolute;bottom:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--tq);color:#012;display:none;place-items:center}
@@ -159,8 +160,28 @@ textarea:focus{border-color:var(--tq)}
 .toast{position:fixed;z-index:80;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#012;font-weight:800;padding:10px 18px;border-radius:14px;opacity:0;transition:.25s;pointer-events:none;font-size:14px;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .load{padding:80px 16px;text-align:center;color:var(--mute)}
-@media(max-width:620px){.hero{min-height:0}.hin{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 16px 24px}.hero .pst{order:-1;width:132px}.hero .bg{filter:blur(18px) saturate(1.3) brightness(.6)}.stats{gap:6px}.st{padding:10px 8px}.st b{font-size:20px}.st span{font-size:11.5px}.btns .btn{flex:1 1 auto;justify-content:center}.dock button .t{display:none}.dock .add .t{display:inline}.logo span.full{display:none}}
+@media(max-width:620px){.tvb{display:none}.hero{min-height:0}.hin{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 16px 24px}.hero .pst{order:-1;width:132px}.hero .bg{filter:blur(18px) saturate(1.3) brightness(.6)}.stats{gap:6px}.st{padding:10px 8px}.st b{font-size:20px}.st span{font-size:11.5px}.btns .btn{flex:1 1 auto;justify-content:center}.dock button .t{display:none}.dock .add .t{display:inline}.logo span.full{display:none}}
 @media(max-width:420px){.hero h1{font-size:28px}.btn{height:44px;padding:0 14px}}
+.tvb{flex:none;height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:#0b1517;color:var(--mute);font-weight:800;display:flex;align-items:center;gap:6px}
+.tvb svg{width:20px;height:20px}.tvb[aria-pressed=true]{background:var(--tq);color:#012;border-color:var(--tq)}
+html.tv body{font-size:20px}
+html.tv .bar,html.tv nav.tabs,html.tv main,html.tv .hin,html.tv .stats{max-width:none;padding-left:48px;padding-right:48px}
+html.tv nav.tabs,html.tv main{margin-left:0;margin-right:0}
+html.tv .tab,html.tv .chip{height:50px;font-size:19px;padding:0 22px;border-radius:25px}
+html.tv .row{grid-auto-columns:clamp(180px,13vw,240px);gap:22px;padding:14px 6px 18px;margin:0 -6px;scroll-padding:0 60px}
+html.tv .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 22px}
+html.tv .cd h3{font-size:18px}html.tv .cd p{font-size:15px}
+html.tv .sec h2{font-size:28px}
+html.tv .hero h1{font-size:64px}html.tv .hero p.plot{font-size:21px}
+html.tv .btn{height:58px;font-size:19px;padding:0 26px}
+html.tv :focus{outline:none}
+html.tv .cd:focus .im{transform:scale(1.08);box-shadow:0 0 0 5px var(--tq),0 20px 50px #000}
+html.tv .cd:focus h3{color:var(--tq)}
+html.tv .btn:focus,html.tv .tab:focus,html.tv .chip:focus,html.tv .where a:focus,html.tv .lost button:focus,html.tv .tvb:focus,html.tv .x:focus,html.tv .dock button:focus,html.tv .search input:focus,html.tv .sec h2 button:focus{outline:4px solid var(--tq);outline-offset:3px;transform:scale(1.04)}
+html.tv .sheet{width:min(1100px,90vw)}
+html.tv .where{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+html.tv .where a{min-height:64px;font-size:18px}
+html.tv .dock{bottom:24px}html.tv .dock button{height:58px;font-size:17px}html.tv .dock button .t{display:inline}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -169,6 +190,7 @@ textarea:focus{border-color:var(--tq)}
   <div class="bar">
     <a class="logo" href="#"><i>▶</i><span>Abram <b>Sinema</b></span></a>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Film, serial, aktyor axtar…" autocomplete="off" enterkeyhint="search" aria-label="Axtar"></label>
+    <button class="tvb" id="tvb" aria-pressed="false" title="TV rejimi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg><span>TV</span></button>
   </div>
   <nav class="tabs" id="tabs"></nav>
 </header>
@@ -208,7 +230,7 @@ const enc=encodeURIComponent;
 const REG={us:'Hollivud',tr:'Türk',kr:'Koreya',ir:'İran',in:'Hindistan',eu:'Avropa',ru:'Rusiya',as:'Asiya',az:'Azərbaycan'};
 const GEN={Action:'Döyüş',Adventure:'Macəra',Animation:'Cizgi film',Biography:'Bioqrafiya',Comedy:'Komediya',Crime:'Kriminal',Documentary:'Sənədli',Drama:'Dram',Family:'Ailə',Fantasy:'Fantastika',History:'Tarix',Horror:'Qorxu',Music:'Musiqi',Musical:'Musiqili',Mystery:'Sirli',Romance:'Romantik','Sci-Fi':'Elmi-fantastik','Science Fiction':'Elmi-fantastik',Sport:'İdman',Thriller:'Triller',War:'Müharibə',Western:'Vestern'};
 const OFFER={flatrate:'Abunə ilə',free:'Pulsuz',ads:'Pulsuz (reklamlı)',rent:'Kirayə',buy:'Satın al'};
-const SVC=[['Netflix','N','#e50914',t=>'https://www.netflix.com/search?q='+enc(t)],['Prime Video','P','#00a8e1',t=>'https://www.primevideo.com/search/ref=atv_nb_sr?phrase='+enc(t)],['Disney+','D+','#113ccf',t=>'https://www.disneyplus.com/search?q='+enc(t)],['HBO Max','M','#5822b4',t=>'https://www.hbomax.com/search?q='+enc(t)],['Apple TV+','tv','#333',t=>'https://tv.apple.com/search?term='+enc(t)],['tabii','t','#e4002b',t=>'https://www.google.com/search?q='+enc('tabii '+t)],['YouTube','▶','#ff0033',t=>'https://www.youtube.com/results?search_query='+enc(t+' full movie')],['JustWatch','JW','#c8a400',t=>'https://www.justwatch.com/tr/arama?q='+enc(t)]];
+const SVC=[['Netflix','N','#e50914',t=>'https://www.netflix.com/search?q='+enc(t)],['Prime Video','P','#00a8e1',t=>'https://www.primevideo.com/search/ref=atv_nb_sr?phrase='+enc(t)],['Disney+','D+','#113ccf',t=>'https://www.disneyplus.com/search?q='+enc(t)],['HBO Max','M','#5822b4',t=>'https://www.hbomax.com/search?q='+enc(t)],['Apple TV+','tv','#333',t=>'https://tv.apple.com/search?term='+enc(t)],['tabii','t','#e4002b',t=>'https://www.google.com/search?q='+enc('tabii '+t),0,1],['YouTube','▶','#ff0033',t=>'https://www.youtube.com/results?search_query='+enc(t+' full movie'),0,1],['puhutv','p','#ff2d55',t=>'https://www.google.com/search?q='+enc('puhutv '+t),['tr'],1],['Viki','V','#1cb5e0',t=>'https://www.viki.com/search?q='+enc(t),['kr','as','in'],1],['Plex','▶','#e5a00d',t=>'https://watch.plex.tv/search?q='+enc(t),0,1],['JustWatch','JW','#c8a400',t=>'https://www.justwatch.com/tr/arama?q='+enc(t)]];
 let D={films:[],chunks:0},S={},ADDED={},db=null,view='home',tab='all',chip='',q='',heroId=null;
 const PCACHE={},PLOAD={};
 let store=null;try{store=window.localStorage}catch(e){}
@@ -219,6 +241,7 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 const all=()=>[...D.films,...Object.values(ADDED)].filter(f=>!(S[f.id]&&S[f.id].h));
 const st=f=>S[f.id]||{};
 const isSeen=f=>st(f).s==='seen';
+const isFree=f=>(f.where||[]).some(o=>o.t==='free'||o.t==='ads');
 const isUrg=f=>st(f).u!==undefined?st(f).u:f.urgent;
 const gl=f=>(f.genres||[]).map(g=>GEN[g]||g);
 const nm=s=>String(s||'').toLowerCase().replace(/ı/g,'i').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ə/g,'e').replace(/[^a-z0-9]+/g,' ').trim();
@@ -238,7 +261,7 @@ function filtered(){
   if(tab==='s')L=L.filter(f=>f.kind==='s');
   if(view==='want')L=L.filter(f=>!isSeen(f));
   if(view==='seen')L=L.filter(isSeen);
-  if(chip){const[k,v]=chip.split(':');L=L.filter(f=>k==='r'?f.reg===v:k==='g'?(f.genres||[]).includes(v):k==='u'?isUrg(f):true)}
+  if(chip){const[k,v]=chip.split(':');L=L.filter(f=>k==='r'?f.reg===v:k==='g'?(f.genres||[]).includes(v):k==='u'?isUrg(f):k==='p'?isFree(f):true)}
   if(q){const qq=nm(q);L=L.filter(f=>match(f,qq))}
   return L;
 }
@@ -259,7 +282,7 @@ const IDX={};const byId=id=>IDX[id]||ADDED[id];
 
 function card(f){
   const s=st(f),seen=s.s==='seen';
-  return `<button class="cd${seen?' seen':''}" data-open="${esc(f.id)}"><div class="im">${f.poster?`<img data-id="${esc(f.id)}" alt="" loading="lazy">`:''}<div class="ph">${esc(f.title)}</div><div class="bd">${isUrg(f)?'<span class="u">TƏCİLİ</span>':''}${f.kind==='s'?'<span class="s">SERIAL</span>':''}${f.rating?`<span class="r">★ ${esc(f.rating)}</span>`:''}</div><div class="seenmk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></div></div><h3>${esc(f.title)}</h3><p>${esc([yr(f),REG[f.reg],gl(f)[0]].filter(Boolean).join(' · '))}</p></button>`;
+  return `<button class="cd${seen?' seen':''}" data-open="${esc(f.id)}"><div class="im">${f.poster?`<img data-id="${esc(f.id)}" alt="" loading="lazy">`:''}<div class="ph">${esc(f.title)}</div><div class="bd">${isUrg(f)?'<span class="u">TƏCİLİ</span>':''}${isFree(f)?'<span class="f">PULSUZ</span>':''}${f.kind==='s'?'<span class="s">SERIAL</span>':''}${f.rating?`<span class="r">★ ${esc(f.rating)}</span>`:''}</div><div class="seenmk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></div></div><h3>${esc(f.title)}</h3><p>${esc([yr(f),REG[f.reg],gl(f)[0]].filter(Boolean).join(' · '))}</p></button>`;
 }
 const row=(t,L,sub,key)=>L.length?`<section class="sec"><h2>${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}${key?`<button data-chip="${esc(key)}">Hamısı ›</button>`:''}</h2><div class="row">${L.slice(0,24).map(card).join('')}</div></section>`:'';
 const byRating=(a,b)=>(+b.rating||0)-(+a.rating||0);
@@ -267,8 +290,8 @@ const byRating=(a,b)=>(+b.rating||0)-(+a.rating||0);
 function chips(){
   const L=all().filter(f=>tab==='all'||(tab==='s')===(f.kind==='s'));
   const rc={},gc={};L.forEach(f=>{rc[f.reg]=(rc[f.reg]||0)+1;(f.genres||[]).forEach(g=>{if(GEN[g])gc[g]=(gc[g]||0)+1})});
-  const u=L.filter(isUrg).length;
-  const C=[['','Hamısı',L.length],['u:1','🔥 Təcili',u],...Object.keys(REG).filter(r=>rc[r]).map(r=>['r:'+r,REG[r],rc[r]]),...Object.entries(gc).sort((a,b)=>b[1]-a[1]).map(([g,n])=>['g:'+g,GEN[g],n])];
+  const u=L.filter(isUrg).length,fr=L.filter(isFree).length;
+  const C=[['','Hamısı',L.length],['u:1','🔥 Təcili',u],...(fr?[['p:1','Pulsuz',fr]]:[]),...Object.keys(REG).filter(r=>rc[r]).map(r=>['r:'+r,REG[r],rc[r]]),...Object.entries(gc).sort((a,b)=>b[1]-a[1]).map(([g,n])=>['g:'+g,GEN[g],n])];
   return `<div class="chips" id="chips">${C.map(([k,l,n])=>`<button class="chip" data-chip="${esc(k)}" aria-pressed="${chip===k}">${esc(l)} <em>${n}</em></button>`).join('')}</div>`;
 }
 
@@ -300,6 +323,7 @@ function render(){
     const recent=[...Object.values(ADDED)].sort((a,b)=>(b.at||0)-(a.at||0));
     h+=row('Son əlavə etdiklərin',recent,'buradan əlavə olunan');
     h+=row('🔥 Təcili izlə',un.filter(isUrg),'sən qeyd etmisən','u:1');
+    h+=row('Pulsuz izlə',un.filter(isFree),'qanuni, reklamlı və ya pulsuz','p:1');
     h+=row('Koreya dizi və filmləri',un.filter(f=>f.reg==='kr'),'','r:kr');
     h+=row('Ən yüksək reytinq',[...un].filter(f=>+f.rating).sort(byRating),'IMDb');
     h+=row('Türk',un.filter(f=>f.reg==='tr'),'','r:tr');
@@ -327,11 +351,12 @@ function render(){
   paint();
 }
 
+const sk=n=>String(n).toLowerCase().replace(/^amazon /,'').replace(/^max$/,'hbo').split(/[ +]/)[0];
 function svcLinks(f){
   const t=f.title,hit={};
   let h='';
-  (f.where||[]).forEach(o=>{if(/^https:\/\//.test(o.u)){hit[o.n]=1;h+=`<a class="hit" href="${esc(o.u)}" target="_blank" rel="noopener"><i style="background:var(--tq2)">▶</i><div>${esc(o.n)}<small>${esc(OFFER[o.t]||o.t)} · var</small></div></a>`}});
-  SVC.forEach(([n,ic,c,u])=>{if(!hit[n])h+=`<a href="${esc(u(t))}" target="_blank" rel="noopener"><i style="background:${c}">${ic}</i><div>${n}<small>axtar</small></div></a>`});
+  (f.where||[]).forEach(o=>{if(/^https:\/\//.test(o.u)){hit[sk(o.n)]=1;h+=`<a class="hit" href="${esc(o.u)}" target="_blank" rel="noopener"><i style="background:var(--tq2)">▶</i><div>${esc(o.n)}<small>${esc(OFFER[o.t]||o.t)} · var</small></div></a>`}});
+  SVC.forEach(([n,ic,c,u,rg,fr])=>{if(!hit[sk(n)]&&(!rg||rg.includes(f.reg)))h+=`<a href="${esc(u(t))}" target="_blank" rel="noopener"><i style="background:${c}">${ic}</i><div>${n}<small>${fr?'pulsuz bölmə · axtar':'axtar'}</small></div></a>`});
   h+=`<a href="${esc('https://www.google.com/search?q='+enc(t+' '+(f.year||'')+(f.kind==='s'?' dizi':' film')+' izle'))}" target="_blank" rel="noopener"><i style="background:#1a73e8">G</i><div>Google<small>harada var</small></div></a>`;
   return h;
 }
@@ -344,7 +369,7 @@ function openFilm(id){
   ${f.guess?`<div class="note g"><b>Ehtimal</b>Bu adı “${esc(f.q)}” kimi başa düşdüm. Düz deyilsə, aşağıdan “Bu deyil” bas.</div>`:''}
   <div class="acts"><button class="btn s${s.s==='want'?' on':''}" data-want="${esc(f.id)}">${s.s==='want'?'✓ İzləyəcəm':'+ İzləyəcəm'}</button><button class="btn s${s.s==='seen'?' on':''}" data-seen="${esc(f.id)}">${s.s==='seen'?'✓ İzlədim':'İzlədim'}</button><button class="btn s${isUrg(f)?' on':''}" data-urg="${esc(f.id)}">🔥 Təcili</button></div>
   <h4>Harada izləyim</h4><div class="where">${trailerA(f,'')}${svcLinks(f)}${f.imdb&&/^tt\d+$/.test(f.imdb)?`<a href="https://www.imdb.com/title/${f.imdb}/" target="_blank" rel="noopener"><i style="background:#f5c518;color:#000">i</i><div>IMDb<small>ətraflı</small></div></a>`:''}</div>
-  <p class="foot">${f.where&&f.where.length?'Turkuaz olanlarda bu film hazırda var (Türkiyə kataloqu). ':''}Digərləri həmin platformada axtarışı açır.</p>
+  <p class="foot">${f.where&&f.where.length?'Turkuaz olanlarda bu film hazırda var (Türkiyə kataloqu). ':''}${isFree(f)?'“Pulsuz” yazılanda ödənişsiz izləyə bilərsən. ':''}Digərləri həmin platformada axtarışı açır; tabii, YouTube, puhutv, Viki və Plex-in pulsuz bölmələri var.</p>
   <div class="btns" style="margin-top:6px"><button class="btn s" data-fix="${esc(f.id)}">Bu deyil, düzəlt</button><button class="btn s" data-hide="${esc(f.id)}">Siyahıdan sil</button></div></div>`;
   const tr=$('#sheet .where>a:first-child');if(tr){tr.innerHTML='<i style="background:#ff0033">▶</i><div>Treyler<small>YouTube</small></div>'}
   openSheet('#sheet');paint($('#sheet'));
@@ -428,6 +453,37 @@ $('#scrim').addEventListener('click',closeSheets);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();if(q&&view!=='home')view='home';render()},180)});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur()}});
+
+/* ---------- TV ---------- */
+const TVUA=/SMART-TV|SmartTV|Tizen|Web0S|webOS|NetCast|BRAVIA|Android TV|GoogleTV|AFT[A-Z]|HbbTV|CrKey|Philips|VIDAA|Roku/i.test(navigator.userAgent);
+let tvOn=ls('as_tv');if(tvOn===null)tvOn=TVUA;
+function setTv(v){tvOn=v;ls('as_tv',v);document.documentElement.classList.toggle('tv',v);$('#tvb').setAttribute('aria-pressed',v);if(v)setTimeout(()=>{if(!document.activeElement||document.activeElement===document.body)$('#app .cd,#app .btn')?.focus()},300)}
+$('#tvb').addEventListener('click',()=>{setTv(!tvOn);toast(tvOn?'TV rejimi: pultun ox düymələri ilə gəz':'TV rejimi söndü')});
+const FOC='button:not([disabled]),a[href],input,textarea';
+function navTo(dir){
+  const root=document.querySelector('.sheet.on')||document;
+  const vis=[...root.querySelectorAll(FOC)].filter(e=>{if(!document.querySelector('.sheet.on')&&e.closest('.sheet'))return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'});
+  const cur=document.activeElement;
+  if(!cur||cur===document.body||!vis.includes(cur)){(vis.find(e=>e.matches('.cd'))||vis[0])?.focus();return}
+  const a=cur.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;
+  let best=null,bs=1e9;
+  for(const e of vis){if(e===cur)continue;const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,dx=x-ax,dy=y-ay;
+    let p,o;
+    if(dir==='r'){if(r.left<a.right-4)continue;p=dx;o=Math.abs(dy)}
+    else if(dir==='l'){if(r.right>a.left+4)continue;p=-dx;o=Math.abs(dy)}
+    else if(dir==='d'){if(r.top<a.bottom-4)continue;p=dy;o=Math.abs(dx)}
+    else{if(r.bottom>a.top+4)continue;p=-dy;o=Math.abs(dx)}
+    const sc=p+o*(dir==='l'||dir==='r'?3:0.6);if(sc<bs){bs=sc;best=e}}
+  if(best){best.focus({preventScroll:true});best.scrollIntoView({block:dir==='u'||dir==='d'?'center':'nearest',inline:'nearest',behavior:'smooth'})}
+}
+addEventListener('keydown',e=>{
+  if(!tvOn)return;
+  const k=e.key,c=e.keyCode,inField=/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'');
+  const dir={ArrowRight:'r',ArrowLeft:'l',ArrowDown:'d',ArrowUp:'u'}[k];
+  if(dir){if(inField&&(dir==='l'||dir==='r'))return;e.preventDefault();navTo(dir);return}
+  if(c===10009||c===461||(k==='Backspace'&&!inField)||k==='GoBack'||k==='BrowserBack'){e.preventDefault();if(document.querySelector('.sheet.on'))closeSheets();else if(chip||q||view!=='home'){chip='';q='';$('#q').value='';view='home';render();setTimeout(()=>navTo('d'),50)}}
+},true);
+setTv(!!tvOn);
 
 /* ---------- boot ---------- */
 fetch('data/films.json').then(r=>r.json()).then(j=>{D=j;D.films.forEach(f=>IDX[f.id]=f);render()}).catch(()=>{$('#app').innerHTML='<div class="load">Məlumat yüklənmədi. Səhifəni yenilə.</div>'});
