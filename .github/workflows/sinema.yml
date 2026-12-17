@@ -1,0 +1,31 @@
+name: Abram Sinema məlumatı
+on:
+  push:
+    paths: ["sinema/titles.txt", "sinema/enrich.py", ".github/workflows/sinema.yml"]
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Hamısını yenidən yüklə (1)"
+        default: "0"
+permissions:
+  contents: write
+concurrency: { group: sinema, cancel-in-progress: false }
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pillow
+      - name: Filmləri zənginləşdir
+        env: { REFRESH: "${{ github.event.inputs.refresh || '0' }}" }
+        run: python3 sinema/enrich.py
+      - name: Commit et
+        run: |
+          git config user.name "abram-sinema-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add sinema/data
+          git diff --cached --quiet || git commit -qm "Abram Sinema məlumatı yeniləndi $(date -u +%F)"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

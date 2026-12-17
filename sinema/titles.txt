@@ -1,0 +1,403 @@
+# Abram Sinema siyahısı. Format: axtarış|il|növ(m=film,s=serial)|region|bayraq(u=təcili,g=ehtimal)|sənin qeydin
+# region: us=Hollivud/ingilisdilli, tr=Türk, kr=Koreya, ir=İran, in=Hindistan, eu=Avropa, ru=Rusiya, as=Digər Asiya, az=Azərbaycan
+Uncharted|2022|m|us||Uncharted
+Forever|2014|s|us||Forever dizi
+The Words|2012|m|us||The words filmi
+Tomorrowland|2015|m|us||Tomorrowland izlw; Yarının dünyası
+The Longest Ride|2015|m|us||The longest ride
+My Teacher, My Obsession|2018|m|us||My teacher, my obsession
+Last Christmas|2019|m|us||Last christmas
+The Punisher|2017|s|us||Punisher
+The Sopranos|1999|s|us||Sopranos
+The Boy in the Striped Pyjamas|2008|m|eu||The boy in the stryped pyjamas
+Paddington|2014|m|eu||Paddington
+The Town|2010|m|us||The town; Hırsızlar şehri
+The Menu|2022|m|us||The menu
+A Bad Moms Christmas|2017|m|us||A bad moms christmas
+Sihirli Sayılar||m|tr|g|Sihirli sayılar
+Bored to Death|2009|s|us||Bored to death
+Key & Peele|2012|s|us||Key and peele
+The Darkest Minds|2018|m|us||Darkest minds
+Gone Girl|2014|m|us||Gone girl
+The Gambler|2014|m|us||The gamber
+Match Point|2005|m|eu||Matchpoint
+The Boys|2019|s|us||The boys
+New York Minute|2004|m|us||New york minute
+Fall|2022|m|us||Fall
+Forgetting Sarah Marshall|2008|m|us||Forgetting sarah marshall
+Trainwreck|2015|m|us||Trainwrecks
+Horns|2013|m|us||Horns
+John Q|2002|m|us||John Q.; Jhon q (denzel)
+Overdrive|2017|m|eu||Overdrive
+Triangle of Sadness|2022|m|eu||Triangle of sadness
+The Unbearable Weight of Massive Talent|2022|m|us||The Unbearable weight of massive
+Doctor Who|2005|s|eu||Doctor who
+Good Will Hunting|1997|m|us||Good vill hunting
+Real Steel|2011|m|us|g|Robot reeg
+Nuh Tepesi|2019|m|tr||Nuh tepesi
+Godfather of Harlem|2019|s|us||Godfather of harlem
+The Dream Seller|2016|m|eu||Dreamseller
+Fences|2016|m|us||Fences
+R.I.P.D.|2013|m|us||R.İ.P.D; Ripd 2013
+No Hard Feelings|2023|m|us||No hard feelings
+Wifelike|2022|m|us||Wifelike
+The Peripheral|2022|s|us||The peripheral
+The Electrical Life of Louis Wain|2021|m|eu||The electrical lifeof Louis Wain
+Love and Monsters|2020|m|us||Love and monsters
+Surrogates|2009|m|us||Surrogates
+That '70s Show|1998|s|us||Thats 70s show
+The Invention of Lying|2009|m|us||Yalanın icadı
+Killing Eve|2018|s|eu||Killing eve
+The Whale|2022|m|us||The Whale
+Knives Out|2019|m|us||Bıçaklar çükildi
+Tetris|2023|m|eu||Tetris
+Ghosted|2023|m|us||Ghosted
+Bullet Train|2022|m|us||Bullet train (brad pitt)
+The Fundamentals of Caring|2016|m|us||Fundamentals of caring
+Mad Dog|2017|s|kr|g|Mad dog
+The Originals|2013|s|us||The originals
+The Gentlemen|2019|m|eu||The gentlemen
+Just 6.5|2019|m|ir||6.5 metre (iran); Metry 6.5 (iran)
+Leyla ile Mecnun|2011|s|tr|g|Leyla majnoon (netflix)
+Khatoon|2021|s|ir|g|Once upon a time im iran (khatoon)
+Lottery|2018|m|ir||Lottery (iran)
+I'm Not Angry!|2014|m|ir||Asabani nistam (iran)
+Jeyran|2022|s|ir||Jeyraan (iran)
+Shahrzad|2015|s|ir|g|Sehrizad
+Baba|2022|s|tr||yenikaynak.com/bolum/baba-01
+The Last Bachelor||m|ir|g|Son bekar (iran)
+The Covenant|2023|m|eu||The covenant
+Knock Knock|2015|m|us||Knock knock (yanlış kapı)
+Tag|2018|m|us||Tag
+Young Sheldon|2017|s|us||Young sheldon
+Brooklyn Nine-Nine|2013|s|us||Brookyn 99
+Perfect Sense|2011|m|eu||Perfect sense
+Malcolm in the Middle|2000|s|us||Malcolm in the middle
+A Bronx Tale|1993|m|us||A bronx tale
+Pixels|2015|m|us||Pixels
+İtirazım Var|2014|m|tr||İtirazım var
+Dirty Grandpa|2016|m|us||Dirty grandpa
+Les Profs|2013|m|eu||Les profs
+Ted Lasso|2020|s|us||Ted Lasso
+The Interview|2014|m|us||The İnterview
+Come and See|1985|m|ru||Come and aee
+Prens|2023|s|tr||Prens (bluetv)
+Guns Akimbo|2019|m|eu||Guns akimbo
+The Bubble|2022|m|us||The bubble
+Movie 43|2013|m|us||Movie 43
+Pitch|2016|s|us|g|The pitch (2016)
+Measuring the World|2012|m|eu||Dünyayı ölçmek
+Joy|2015|m|us||Joy (bradley cooper)
+Shattered|2022|m|us||Shattered
+Honor Society|2022|m|us||Honor society
+Baskın Günü||m|tr|g|Baskın günü
+Burnt|2015|m|us||Burnt; Restaurant (B.Cooper)
+Creed III|2023|m|us||Creed 3
+Don't Worry Darling|2022|m|us||Don t worry darling
+Legion|2017|s|us||Legion
+Message from the King|2016|m|us|g|Kralın mesajı
+Gifted|2017|m|us||Gifted
+Manifest|2018|s|us||Manifest (serial)
+Katiller Çetesi||m|tr|g|Katiller çetesi
+The Judge|2014|m|us||The judge
+The Mentalist|2008|s|us||The mentalist (serial); Mentalist
+99 Homes|2014|m|us||99 homes
+Heart of Stone|2023|m|us||Heart of stones
+Five Feet Apart|2019|m|us|u|Five feet aparts; Five feet apart (romantic urgent)
+Eat Love Kill|2023|s|kr|g|Eat love kill (korean serial)
+The Boy Who Harnessed the Wind|2019|m|eu||Rüzgarı dizginleyen çocuk
+Tiny Times|2013|m|as||Tiny times
+Character|2021|m|as||Character
+Time Trap|2017|m|us||Zaman kapanı
+Büyük Kumar||m|tr|g|Büyük kumar
+The Guilty|2021|m|us||The giulty
+Vincenzo|2021|s|kr||Vincenzo (korea)
+A Million Miles Away|2023|m|us||A millions miles away
+Till Death|2021|m|us||Till death
+Son Moda Aşk||m|tr|g|Son moda aşk
+Entourage|2004|s|us||Entourage
+Mr Inbetween|2018|s|eu||Mr inbetvveen; Mr inbetween
+Death at a Funeral|2007|m|eu||Death at a funeral; Çılgın cenaze
+Body of Lies|2008|m|us||Body of lies
+Forgotten|2017|m|kr||Forgotten; Forgotten (korea)
+The Worst of Evil|2023|s|kr||The worst evil; şəkil: The worst of evil
+Argylle|2024|m|us||Agent Argyle
+Little White Lies 2|2019|m|eu||Nous finirons ensemble
+Extracurricular|2020|s|kr||Extracurricilar (netflix)
+We Are Your Friends|2015|m|us||We are your friends
+San Andreas|2015|m|us||San andreas
+Short Term 12|2013|m|us||Short term 11
+The Crowded Room|2023|s|us|u|Crowded room; The crowded room (urgent serial)
+Tulsa King|2022|s|us||Tulsa king
+Another Round|2020|m|eu||Another round; Druk – izlənməsi şiddətlə tövsiyə olunur
+Mahalleden Arkadaşlar||m|tr|g|Mahalleden arkadaşlar
+Liberal Arts|2012|m|us||Liberal arts
+Me Before You|2016|m|eu||Me before you
+The Other Zoey|2023|m|us||The other zoey
+Yellowstone|2018|s|us||Yellowstone
+The Gangster, the Cop, the Devil|2019|m|kr||The gangster, the cop, the devil
+Manchester by the Sea|2016|m|us||Manchester by the sea
+Çalıntı Hayat||m|tr|g|Çalıntı hayat
+Evolution|2001|m|us||Evolution (2001)
+Modern Love|2019|s|us||Modern love (john snovv); Modern love
+Commitment|2013|m|kr||Comittment 2013
+The Man Who Knew Infinity|2015|m|eu|g|Sonsuzluk teorisi
+I Am Sam|2001|m|us||I AM SAM
+Fathers and Daughters|2015|m|us||Fathers and daughters
+Obliterated|2023|s|us||Opliterated
+Rich Girls Buy Homeless||m|us|g|Rich girls buy homeless
+Strong Woman Do Bong Soon|2017|s|kr||Strong voman do bong soon
+Love Reset|2023|m|kr||Love reset
+Migration|2023|m|us||Ördeklerin göçü
+The Super Mario Bros. Movie|2023|m|us||Supermario kardeşleri
+The Lives of Others|2006|m|eu||The lives of others (movie deutch)
+İllegal Hayatlar||m|tr|g|İllegal hayatlar
+The Roundup|2022|m|kr||The roundup (korea)
+Soul|2020|m|us||Soul; Soul (animation)
+İlk ve Son|2021|s|tr||İlk ve son (salih bademci)
+The Good Doctor|2017|s|us||The good doctor
+7YÜZ|2017|s|tr||7yüz
+Reply 1988|2015|s|kr||Reply 1988 (korean)
+Shooter|2007|m|us||Shooter
+Celebrity|2023|s|kr||Celebrity (korean)
+End of Watch|2012|m|us||End of watch
+The Aeronauts|2019|m|eu|g|Balon pilotları
+Leave the World Behind|2023|m|us||Leave the world behind
+Fiza|2000|m|in||Fiza
+Jagga Jasoos|2017|m|in||Jaggo jasoos
+Var Bunlar|2022|m|tr|g|Var bunlar
+Amateur|2018|m|us||Ameteur
+12 Strong|2018|m|us||12 savaşçı/strong
+Phenomenon|1996|m|us||Phenomenon
+Fate: The Winx Saga|2021|s|eu||Fate winx saga
+Bursa Bülbülü|2023|m|tr||Bursa bülbülü
+Müjdemi İsterim|2022|m|tr|g|Müjdemi isterim
+Bize Müsaade|2018|m|tr|g|Bize müsaade
+Nasipse Olur|2023|m|tr|g|Nasipse olur
+Rüyanda Görürsün|2023|m|tr|g|Rüyanda görürsün
+The Nice Guys|2016|m|us||The nice guy; The nice guys (ryan gosling); Nice guys (ryan gosling)
+Daily Dose of Sunshine|2023|s|kr||Daily dose of sunshune
+Big Shot|2021|s|us||Big shot
+Bunker||m|us|g|Bunker
+Gallipoli|2015|s|eu||Gallipoli (dizi)
+Radio|2003|m|us||Radio 2003
+Prisoners|2013|m|us||Prisoners
+EuroTrip|2004|m|us||Eurotrip
+Tenet|2020|m|us||Tenet
+House of Hummingbird|2018|m|kr|g|Sinek kuşu (korean)
+Billy Elliot|2000|m|eu||Billy eliot
+Navillera|2021|s|kr||Navillera (korean)
+Yesterday|2019|m|eu||Yesterday (beatles)
+Puppy Love|2023|m|us||Puppy love
+Eternal Sunshine of the Spotless Mind|2004|m|us||Eternal sunshine of the spotles mind
+It's Okay to Not Be Okay|2020|s|kr||İt is okay not to be okay
+The Lost City|2022|m|us||Lost city; The lost city (funny brad pitt)
+The Experiment|2010|m|us||The experiment
+Güven Bana||m|tr|g|Güven bana (türk)
+Road House|2024|m|us||Road house; Road house (jake Gleynhall)
+No Reservations|2007|m|us||No reservation
+The 100|2014|s|us||The100
+The Edge of Heaven|2007|m|eu||Auf der anderen seite
+Trance|2013|m|eu||Trance (sience fiction)
+Lion|2016|m|eu||Lion film
+I Now Pronounce You Chuck & Larry|2007|m|us||Chucky and Larry (Adam Sandler)
+Hypnotic|2023|m|us||Hypnotic
+Düşman Hattı 8. Ekip||m|us|g|Düşman hattı 8. Ekip
+Where Hope Grows|2014|m|us|u|Where hope grows (urgent)
+The Professor|2018|m|us||The professor
+Tucker: The Man and His Dream|1988|m|us||Tucker:the man and his dream
+Fallout|2024|s|us|u|Fallout (amazon, urgent)
+Mira|2022|m|ru|g|Mira
+The Family Plan|2023|m|us||The family plan; Family plan
+Kolej Rüyası||m|us|g|Kolej rüyası
+Holidate|2020|m|us||Holidate
+This Is Where I Leave You|2014|m|us||This is where I leave you
+Efsane||s|tr|g|Efsane (a.kural)
+Yaşam Şifresi||m|us|g|Yaşam şifresi
+Grey's Anatomy|2005|s|us||Gray's anatomy (serie)
+Two Hearts|2020|m|us|g|2 kalp
+Under the Bridge|2024|s|us||Under the bridge
+Hidden Figures|2016|m|us||Hidden figures (Nasa)
+The Bikeriders|2023|m|us||Bike riders
+The Best of Me|2014|m|us||The best of me
+McFarland, USA|2015|m|us||Mc farland (usa)
+The Roundup: No Way Out|2023|m|kr||Beomjoidosi 3
+The Greatest Hits|2024|m|us||The greatest hits
+A Separation|2011|m|ir||Bir ayrılık (iran)
+A Discovery of Witches|2018|s|eu||Discovery of witchers
+The Peanut Butter Falcon|2019|m|us||Peanut butter falcon
+Cook Up a Storm|2017|m|as||Cook up a storm
+The Time Traveler's Wife|2009|m|us||Time travellers wife
+Road to Perdition|2002|m|us||Road to perdition
+Death Note|2006|s|as||Death note (anime)
+This Is 40|2012|m|us||This is 40; This is40 (megan fox)
+Gladiator|1992|m|us||Gladiator 1992
+Dream Scenario|2023|m|us||Dream scenario
+Weak Hero Class 1|2022|s|kr||Weak hero class (korean)
+Industry|2020|s|eu||İndustry
+Gece Bekçileri||s|tr|g|Gece bekçileri
+Acı Reçete||m|tr|g|Acı reçete
+Station 19|2018|s|us||Station 19
+Big Mouth|2022|s|kr||Big mouth (korean)
+The Usual Suspects|1995|m|us||Usual suspects
+Crazy Rich Asians|2018|m|us||Crazy rich asians
+Anyone But You|2023|m|us||Anyone but you
+Children of Heaven|1997|m|ir||Cennetin çocukları
+Üçlü Pürüz||m|tr|g|Üçlü pürüz
+Fractured|2019|m|us||Fractured
+The Whole Truth|2016|m|us||The whole truth
+The Gray Man|2022|m|us||The gray man
+A Shop for Killers|2024|s|kr||A shop for killers (korean)
+Her Şey Aşk İçin||m|tr|g|Her şey aşk için
+A Gentleman's Dignity|2012|s|kr||A gentlemans dignity (korean)
+Cem Karaca'nın Gözyaşları|2024|m|tr||Cem Karacanın gözyaşları
+It Ends with Us|2024|m|us||İts ends with us; (Romantic - Blake lively)
+Incendies|2010|m|eu||İncendies
+Creed|2015|m|us||Creed (sylvester stolone); Creed
+Subservience|2024|m|us||Subservience (megan)
+Game Night|2018|m|us||Game night
+Inside Man|2006|m|us||İnside man
+Yeraltı|2012|m|tr||Yeraltı (zeki demirkurbuz)
+The Mick|2017|s|us||The mick (dizi)
+The Odd Life of Timothy Green|2012|m|us||Timothy greenin sıradışı hayatı
+The Wild Robot|2024|m|us||The wild robot (animation)
+Storks|2016|m|us||Leylekler (2016)
+Suç Takımı||m|tr|g|Suç takımı
+The Art of Racing in the Rain|2019|m|us||Art of racing in the rain
+Red One|2024|m|us||Red one
+Modern Doğu Masalları||m|tr|g|Modern doğu masalları
+Free Guy|2021|m|us||Free guy
+The Banshees of Inisherin|2022|m|eu||Bansheehs of inisherin (oscar)
+We Live in Time|2024|m|eu||We live in time
+12 Angry Men|1957|m|us||12 angry men (1957)
+Unutulmuş Sevgi||m|tr|g|Unutulmuş sevgi
+Anora|2024|m|us||Anora
+The White Lotus|2021|s|us||White lotus
+Warrior|2011|m|us||Warrior (flix)
+The Man from Nowhere|2010|m|kr||The man from nowhere
+Resident Alien|2021|s|us||Resident alien (comedy)
+Black Panther|2018|m|us||Black panter
+Sinners|2025|m|us||Sinners (michael b. Jordan)
+Potato Lab|2025|s|kr||Potato lab
+Kovala||m|tr|g|Kovala
+Skin|2018|m|us||Skin
+Culpa Mía|2023|m|eu||Culpa mia
+Yıldızlar Bana Uzak||m|tr|g|Yıldızlar bana uzak
+Lovelace|2013|m|us||Lovelace
+The Salesman|2016|m|ir||Satıcı (iran)
+Uncle Drew|2018|m|us||Uncle drew (basketball)
+Descendants of the Sun|2016|s|kr||Descendants of sun (korean)
+11.22.63|2016|s|us||11.22.63 (kısa dizi)
+Front of the Class|2008|m|us||Front of the class (tourett syndrome)
+Rush|2013|m|us||Zafere hücum (niki louda)
+The Invisible Guest|2016|m|eu||Görünmeyen misafir (spain)
+Demolition|2015|m|us||Demolition
+River|2015|s|eu||River (serial)
+MobLand|2025|s|eu||Mobland (tom hardy)
+Gifted Hands: The Ben Carson Story|2009|m|us||The Ben Carson story
+The Day of the Jackal|2024|s|eu||The day of the Jackal
+The Ron Clark Story|2006|m|us||The ron clork story
+Race|2016|m|us||Race (atlet filmi izle)
+Angel-A|2005|m|eu||Angel A (french-2005)
+Redeeming Love|2022|m|us||Redeeming love
+The Upside|2017|m|us||Upside (kevin hart-heisenberg)
+Heat|1995|m|us||Heat(de niro, al paçino)
+Daisy Jones & the Six|2023|s|us||Daisy jones & the six
+Senna|2010|m|eu||Senna(biograpy f1)
+Ricky Stanicky|2024|m|us||Ricky stanicky
+Gangs of London|2020|s|eu||Gangs of london
+Defending Jacob|2020|s|us||Defending jacob
+Freedom Writers|2007|m|us||Özgürlük yazarları
+Black Bird|2022|s|us||Black bird (apple)
+Death's Game|2023|s|kr||Deaths game (korean)
+Divergent|2014|m|us||Divergent
+My Daughter Is a Zombie|2025|m|kr||My daughter is a zombie (korean)
+Magarsus||s|tr|g|Magarsus
+Pam & Tommy|2022|s|us||Pam & tommy
+Vacation Friends|2021|m|us||Vacation friends
+Mr. Sunshine|2018|s|kr||Mr. Sunshine (korean)
+Small Things Like These|2024|m|eu||Small things like these
+Without Remorse|2021|m|us||Without remorse
+When Life Gives You Tangerines|2025|s|kr||When life gives you tangerines
+Splitsville|2025|m|us||Splitvilles (dakota jhonson)
+İstihbarat Şefi||s|ru|g|İstihbarat şefi (rus agentləri)
+Sitaare Zameen Par|2025|m|in||Sitaare zameen par (aamir khan)
+Ex Aşkım||m|tr|g|Ex aşkım (gain)
+Babam|2017|m|tr|g|Babam (2017)
+Playdate|2025|m|us||Playdate (reacher)
+Kısa Söz Yok|2017|m|tr|g|Kısa söz yok (2017 kılıç kız cam alpinist boy)
+Wolfs|2024|m|us||Wolfs (2024 brad pitt)
+Sparta|2018|s|ru||Sparta (2018 russian)
+Caddo Lake|2024|m|us||Caddo lake (dylan obrien)
+Norsemen|2016|s|eu||Norseman (vikings comedy)
+The Roses|2025|m|us||The roses (benedict cumberbatch)
+The Wave|2008|m|eu||Die Welle (tha wave) german
+The Change-Up|2011|m|us||The change up (2011)
+The Secret in Their Eyes|2009|m|eu||El secreto de sus ojos (futbol ve aşk)
+Back in Action|2025|m|us||Back in action
+Undercover Miss Hong|2026|s|kr||Undercover miss hong (korean netflix)
+The Eternaut|2025|s|eu||Eternaut (netflix)
+Peacemaker|2022|s|us||Peacemaker (john cena izle)
+A Knight of the Seven Kingdoms|2026|s|us||Knight of seven kingdom
+IT: Welcome to Derry|2025|s|us||İT. Welcome to derry
+Nuremberg|2025|m|us||Nüremberg (russel crovve)
+War Dogs|2016|m|us||War dogs
+The Age of Adaline|2015|m|us|g|Adelina (blake lively)
+I Swear|2025|m|eu|u|I swear (2025 movie urgent)
+The Favourite|2018|m|eu||The favourite (2018)
+Superwho?|2021|m|eu|g|Superwho (comedy)
+1923|2022|s|us||1923 (priest)
+Ordinary Angels|2024|m|us||Ordinary angels
+Let's Be Cops|2014|m|us||Let s be cop (comedy)
+Snowden|2016|m|us||Snowden (nicolas cage)
+Project Hail Mary|2026|m|us||Project hail mary; Project Hail Mary (like interstellar)
+Boardwalk Empire|2010|s|us||Boardwalk empire (like peaky)
+Warrior|2019|s|us||Warrior (dizibox like peaky)
+Banshee|2013|s|us||Banshee (like peaky)
+The OA|2016|s|us||The OA (likr dark)
+The Man from U.N.C.L.E.|2015|m|us||The man from uncle (henry cavil)
+Big Mistakes||s|us|g|Big mistakes (boran kuzum)
+Palm Trees in the Snow|2015|m|eu|u|Kardaki palmiyeler (urgent)
+Ride On|2023|m|as||Rize on (jackie chan drama)
+Big World|2024|m|as|g|Big world (amazing actor drama)
+First Ride|2024|m|kr||First Ride (korean movie)
+Officer Black Belt|2024|m|kr||Officer black belt (2024 funny korean)
+The Painting Pool|2013|m|ir||Resim havuzu (howze naghasi -iranian drama)
+Twenty-Five Twenty-One|2022|s|kr||2521 (kdrama)
+Mr. Plankton|2024|s|kr||Mr Plankton (kdrama)
+Snowdrop|2021|s|kr||Snowdrop (kdrama)
+Unconditionally Fond||s|kr|g|Unconditionally fond (kdrama)
+Shooting Stars|2022|s|kr|g|Shooting stars
+Wonderfools|2026|s|kr||Wonderfools (korean)
+From|2022|s|us|u|From (dizi urgent)
+The Ministry of Ungentlemanly Warfare|2024|m|us||The ministry of ungentlemanly warfare (henry&alan)
+Hope|2013|m|kr|u|Hope (urgen movie drama cry)
+S.W.A.T.|2017|s|us||Swat
+Yodha|2024|m|in||Yodha (indian)
+Moon Knight|2022|s|us|g|Moonnight
+Seoul Busters|2024|s|kr||Seul busters (korean komedy)
+Aile Arasında|2017|m|tr||Aile arasında
+Fısıltı Adam||m|tr|g|Fısıltı adam
+Komşum Bir Ajan||m|us|g|Komşum bir ajan
+Runner||m|us|g|Runner (Allan Ritchinson)
+Isi & Ossi|2020|m|eu||İsi&Ossi (komedi)
+Manhunt: Unabomber|2017|s|us||Unabomber
+Slow Horses|2022|s|eu||Slow horses (dizi appke tv)
+Off Campus||s|us|g|Off campus
+Gomorrah|2014|s|eu||Gomorrah (like çukur)
+Southpaw|2015|m|us||Southpaw(boxing)
+Bleed for This|2016|m|us||Bleed for this (boxing)
+Mousetrap||s|kr|g|Mousetrap (korean)
+Shōgun|2024|s|us||Shogun (18 emmy)
+Antrenör||s|tr|g|Antrenör (tabii)
+Ghajini|2008|m|in||Ghagini (amir khan)
+Succession|2018|s|us||Succesion
+Gangnam B-Side|2024|s|kr||şəkil: Gangnam B side
+The Sound of Magic|2022|s|kr||şəkil: The sound of magic
+Welcome to Samdal-ri|2023|s|kr||şəkil: Welcome to samdal-ri
+The Manipulated|2025|s|kr||şəkil: The manipulated
+Empress Ki|2013|s|kr||şəkil: Empress - ki
+Bloodhounds|2023|s|kr||şəkil: Bloodhounds
+My Name|2021|s|kr||şəkil: My Name
+Mercy for None|2025|s|kr||şəkil: Mercy for None
+Trigger|2025|s|kr||şəkil: Trigger
