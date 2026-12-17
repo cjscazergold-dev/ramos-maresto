@@ -555,8 +555,9 @@ let found=[];
 async function search(text){
   text=text.trim();if(!text)return;
   const res=$('#addres');
-  if(!sample){res.innerHTML='<div class="ri no"><div class="mini">!</div><div><b>Axtarış bu görünüşdə işləmir</b><small>Səhifəni claude.ai-da aç. İndilik “Olduğu kimi əlavə et” işlədə bilərsən.</small></div></div>';return}
   const b=$('#addgo');b.disabled=true;b.innerHTML='<span class="spin"></span> Axtarıram…';
+  if(!sample)sample=await getSample(12000);
+  if(!sample){b.disabled=false;b.textContent='İnternetdə tap';res.innerHTML=`<div class="ri no"><div class="mini">!</div><div><b>Claude axtarışı burada açılmadı</b><small>Bu, tətbiqin içindəki kiçik önizləmədə olur. Saytı brauzerdə aç: claude.ai/artifact/6mKpne26qzrADhGxa4g2nK. İndilik Google-da axtar və ya adı olduğu kimi əlavə et.</small></div><a class="btn s" href="${esc('https://www.google.com/search?q='+enc(text.split('\n')[0]+' film imdb'))}" target="_blank" rel="noopener">Google</a></div>`;return}
   res.innerHTML='';
   try{
     const r=await sample(PROMPT+text.slice(0,4000),{webSearch:!!limits.webSearch,modelTier:'default'});
@@ -616,6 +617,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();if(q&&view!=='home')view='home';render()},180)});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(qt);q=e.target.value.trim();e.target.blur();if(q){view='home';render();if(!filtered().length)openAdd(q)}}});
 
+async function getSample(ms){
+  if(sample)return sample;if(!window.claude?.use)return null;
+  try{const s=await Promise.race([claude.use('sample'),new Promise(r=>setTimeout(()=>r(null),ms))]);if(s){sample=s;try{limits=await s.limits()||{}}catch(e){}}return s}catch(e){return null}
+}
 /* ---------- Azərbaycanca təsvir ---------- */
 let AZ=ls('as_az')||{};const azBusy=new Set();
 const plotOf=f=>f.added?(f.plot||''):(AZ[f.id]||f.plot||'');
