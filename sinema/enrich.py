@@ -166,11 +166,11 @@ def main():
     films, posters, seen = [], {}, {}
     refresh = os.environ.get("REFRESH") == "1"
     for i, e in enumerate(entries):
-        key = f'{e["q"]}|{e["y"]}|{e["k"]}'
+        key = f'{e["q"]}|{e["y"]}|{e["k"]}' + ("|x" if "x" in e["fl"] else "")
         c = None if refresh else cache.get(key)
         if c is None:
             print(f"[{i+1}/{len(entries)}] {e['q']}", flush=True)
-            it = imdb_search(e)
+            it = None if "x" in e["fl"] else imdb_search(e)
             c = {"imdb": None}
             if it:
                 tt = it["id"]

@@ -1,4 +1,5 @@
 # Abram Sinema siyahısı. Format: axtarış|il|növ(m=film,s=serial)|region|bayraq(u=təcili,g=ehtimal)|sənin qeydin
+# bayraq x = axtarma (tapılmadı kimi göstər)
 # region: us=Hollivud/ingilisdilli, tr=Türk, kr=Koreya, ir=İran, in=Hindistan, eu=Avropa, ru=Rusiya, as=Digər Asiya, az=Azərbaycan
 Uncharted|2022|m|us||Uncharted
 Forever|2014|s|us||Forever dizi
@@ -59,7 +60,7 @@ The Originals|2013|s|us||The originals
 The Gentlemen|2019|m|eu||The gentlemen
 Just 6.5|2019|m|ir||6.5 metre (iran); Metry 6.5 (iran)
 Leyla ile Mecnun|2011|s|tr|g|Leyla majnoon (netflix)
-Khatoon|2021|s|ir|g|Once upon a time im iran (khatoon)
+Khatoon|2021|s|ir|gx|Once upon a time im iran (khatoon)
 Lottery|2018|m|ir||Lottery (iran)
 I'm Not Angry!|2014|m|ir||Asabani nistam (iran)
 Jeyran|2022|s|ir||Jeyraan (iran)
@@ -77,7 +78,7 @@ A Bronx Tale|1993|m|us||A bronx tale
 Pixels|2015|m|us||Pixels
 İtirazım Var|2014|m|tr||İtirazım var
 Dirty Grandpa|2016|m|us||Dirty grandpa
-Les Profs|2013|m|eu||Les profs
+Les Profs|2013|m|eu|x|Les profs
 Ted Lasso|2020|s|us||Ted Lasso
 The Interview|2014|m|us||The İnterview
 Come and See|1985|m|ru||Come and aee
@@ -109,7 +110,7 @@ The Boy Who Harnessed the Wind|2019|m|eu||Rüzgarı dizginleyen çocuk
 Tiny Times|2013|m|as||Tiny times
 Character|2021|m|as||Character
 Time Trap|2017|m|us||Zaman kapanı
-Büyük Kumar||m|tr|g|Büyük kumar
+Büyük Kumar||m|tr|gx|Büyük kumar
 The Guilty|2021|m|us||The giulty
 Vincenzo|2021|s|kr||Vincenzo (korea)
 A Million Miles Away|2023|m|us||A millions miles away
@@ -130,7 +131,7 @@ Short Term 12|2013|m|us||Short term 11
 The Crowded Room|2023|s|us|u|Crowded room; The crowded room (urgent serial)
 Tulsa King|2022|s|us||Tulsa king
 Another Round|2020|m|eu||Another round; Druk – izlənməsi şiddətlə tövsiyə olunur
-Mahalleden Arkadaşlar||m|tr|g|Mahalleden arkadaşlar
+Mahalleden Arkadaşlar||m|tr|gx|Mahalleden arkadaşlar
 Liberal Arts|2012|m|us||Liberal arts
 Me Before You|2016|m|eu||Me before you
 The Other Zoey|2023|m|us||The other zoey
@@ -145,7 +146,7 @@ The Man Who Knew Infinity|2015|m|eu|g|Sonsuzluk teorisi
 I Am Sam|2001|m|us||I AM SAM
 Fathers and Daughters|2015|m|us||Fathers and daughters
 Obliterated|2023|s|us||Opliterated
-Rich Girls Buy Homeless||m|us|g|Rich girls buy homeless
+Rich Girls Buy Homeless||m|us|gx|Rich girls buy homeless
 Strong Woman Do Bong Soon|2017|s|kr||Strong voman do bong soon
 Love Reset|2023|m|kr||Love reset
 Migration|2023|m|us||Ördeklerin göçü
@@ -209,7 +210,7 @@ Tucker: The Man and His Dream|1988|m|us||Tucker:the man and his dream
 Fallout|2024|s|us|u|Fallout (amazon, urgent)
 Mira|2022|m|ru|g|Mira
 The Family Plan|2023|m|us||The family plan; Family plan
-Kolej Rüyası||m|us|g|Kolej rüyası
+Kolej Rüyası||m|us|gx|Kolej rüyası
 Holidate|2020|m|us||Holidate
 This Is Where I Leave You|2014|m|us||This is where I leave you
 Efsane||s|tr|g|Efsane (a.kural)
@@ -257,15 +258,15 @@ Creed|2015|m|us||Creed (sylvester stolone); Creed
 Subservience|2024|m|us||Subservience (megan)
 Game Night|2018|m|us||Game night
 Inside Man|2006|m|us||İnside man
-Yeraltı|2012|m|tr||Yeraltı (zeki demirkurbuz)
+Yeralti|2012|m|tr||Yeraltı (zeki demirkurbuz)
 The Mick|2017|s|us||The mick (dizi)
 The Odd Life of Timothy Green|2012|m|us||Timothy greenin sıradışı hayatı
 The Wild Robot|2024|m|us||The wild robot (animation)
 Storks|2016|m|us||Leylekler (2016)
-Suç Takımı||m|tr|g|Suç takımı
+Suç Takımı||m|tr|gx|Suç takımı
 The Art of Racing in the Rain|2019|m|us||Art of racing in the rain
 Red One|2024|m|us||Red one
-Modern Doğu Masalları||m|tr|g|Modern doğu masalları
+Modern Doğu Masalları||m|tr|gx|Modern doğu masalları
 Free Guy|2021|m|us||Free guy
 The Banshees of Inisherin|2022|m|eu||Bansheehs of inisherin (oscar)
 We Live in Time|2024|m|eu||We live in time
@@ -281,7 +282,7 @@ Sinners|2025|m|us||Sinners (michael b. Jordan)
 Potato Lab|2025|s|kr||Potato lab
 Kovala||m|tr|g|Kovala
 Skin|2018|m|us||Skin
-Culpa Mía|2023|m|eu||Culpa mia
+My Fault|2023|m|eu||Culpa mia
 Yıldızlar Bana Uzak||m|tr|g|Yıldızlar bana uzak
 Lovelace|2013|m|us||Lovelace
 The Salesman|2016|m|ir||Satıcı (iran)
@@ -323,7 +324,7 @@ Splitsville|2025|m|us||Splitvilles (dakota jhonson)
 İstihbarat Şefi||s|ru|g|İstihbarat şefi (rus agentləri)
 Sitaare Zameen Par|2025|m|in||Sitaare zameen par (aamir khan)
 Ex Aşkım||m|tr|g|Ex aşkım (gain)
-Babam|2017|m|tr|g|Babam (2017)
+Babam|2017|m|tr|gx|Babam (2017)
 Playdate|2025|m|us||Playdate (reacher)
 Kısa Söz Yok|2017|m|tr|g|Kısa söz yok (2017 kılıç kız cam alpinist boy)
 Wolfs|2024|m|us||Wolfs (2024 brad pitt)
